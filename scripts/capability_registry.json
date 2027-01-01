@@ -6,7 +6,9 @@
       "label": "ONNX Runtime",
       "version": "1.28.0",
       "coordinate": "com.microsoft.onnxruntime:onnxruntime-android",
-      "catalogKeys": ["onnxruntime"],
+      "catalogKeys": [
+        "onnxruntime"
+      ],
       "purpose": "Whisper ASR and LaMa inpainting",
       "publicStatus": "bundled",
       "notice": {
@@ -22,7 +24,9 @@
       "label": "MediaPipe",
       "version": "1.0.0",
       "coordinate": "com.google.mediapipe:tasks-vision",
-      "catalogKeys": ["mediapipe"],
+      "catalogKeys": [
+        "mediapipe"
+      ],
       "purpose": "Selfie segmentation and smart reframe",
       "publicStatus": "bundled",
       "notice": {
@@ -38,7 +42,9 @@
       "label": "Lottie Compose",
       "version": "6.7.1",
       "coordinate": "com.airbnb.android:lottie-compose",
-      "catalogKeys": ["lottieCompose"],
+      "catalogKeys": [
+        "lottieCompose"
+      ],
       "purpose": "Animated title templates",
       "publicStatus": "bundled",
       "notice": {
@@ -54,7 +60,9 @@
       "label": "OkHttp",
       "version": "5.5.1",
       "coordinate": "com.squareup.okhttp3:okhttp",
-      "catalogKeys": ["okhttp"],
+      "catalogKeys": [
+        "okhttp"
+      ],
       "purpose": "Model downloads and future opt-in provider calls",
       "publicStatus": "bundled",
       "notice": {
@@ -70,7 +78,9 @@
       "label": "Media3",
       "version": "1.11.1",
       "coordinate": "androidx.media3",
-      "catalogKeys": ["media3"],
+      "catalogKeys": [
+        "media3"
+      ],
       "purpose": "Transformer, ExoPlayer, effects, and muxing",
       "publicStatus": "bundled",
       "notice": {
@@ -86,7 +96,9 @@
       "label": "Coil Compose",
       "version": "3.5.0",
       "coordinate": "io.coil-kt.coil3:coil-compose",
-      "catalogKeys": ["coil"],
+      "catalogKeys": [
+        "coil"
+      ],
       "purpose": "Image and video thumbnails",
       "publicStatus": "bundled",
       "notice": {
@@ -102,7 +114,9 @@
       "label": "Hilt / Dagger",
       "version": "2.60.1",
       "coordinate": "com.google.dagger:hilt-android",
-      "catalogKeys": ["hilt"],
+      "catalogKeys": [
+        "hilt"
+      ],
       "purpose": "Dependency injection",
       "publicStatus": "bundled",
       "notice": {
@@ -118,7 +132,9 @@
       "label": "Android DeepFilterNet",
       "version": "0.0.8",
       "coordinate": "io.github.kaleyravideo:android-deepfilternet",
-      "catalogKeys": ["deepfilternet"],
+      "catalogKeys": [
+        "deepfilternet"
+      ],
       "purpose": "On-device voiceover noise reduction",
       "publicStatus": "bundled",
       "notice": {
@@ -153,7 +169,10 @@
       "label": "AndroidX Benchmark/ProfileInstaller",
       "version": "1.5.0-beta01 / 1.4.1",
       "coordinate": "androidx.benchmark:benchmark-macro-junit4 / androidx.profileinstaller:profileinstaller",
-      "catalogKeys": ["androidxBenchmark", "androidxProfileInstaller"],
+      "catalogKeys": [
+        "androidxBenchmark",
+        "androidxProfileInstaller"
+      ],
       "purpose": "Baseline profile generation and installation",
       "publicStatus": "bundled"
     },
@@ -184,7 +203,15 @@
       "onDevice": "Yes",
       "status": "available",
       "reachability": "model_gated",
-      "evidence": [{"path": "app/src/main/java/com/novacut/editor/engine/AiToolRequirements.kt", "terms": ["Tool.AUTO_CAPTIONS", "Availability.MODEL_DOWNLOAD_REQUIRED"]}]
+      "evidence": [
+        {
+          "path": "app/src/main/java/com/ruakstudio/arkeditor/engine/AiToolRequirements.kt",
+          "terms": [
+            "Tool.AUTO_CAPTIONS",
+            "Availability.MODEL_DOWNLOAD_REQUIRED"
+          ]
+        }
+      ]
     },
     {
       "id": "background_removal",
@@ -193,16 +220,15 @@
       "onDevice": "Yes",
       "status": "available",
       "reachability": "model_gated",
-      "evidence": [{"path": "app/src/main/java/com/novacut/editor/engine/AiToolRequirements.kt", "terms": ["Tool.REMOVE_BACKGROUND", "Availability.MODEL_DOWNLOAD_REQUIRED"]}]
-    },
-    {
-      "id": "ai_green_screen",
-      "name": "AI Green Screen",
-      "engine": "Planned: RobustVideoMatting requires model integration",
-      "onDevice": "Planned",
-      "status": "planned",
-      "reachability": "dependency_missing",
-      "evidence": [{"path": "app/src/main/java/com/novacut/editor/engine/AiToolRequirements.kt", "terms": ["Tool.AI_BACKGROUND", "Availability.DEPENDENCY_MISSING"]}]
+      "evidence": [
+        {
+          "path": "app/src/main/java/com/ruakstudio/arkeditor/engine/AiToolRequirements.kt",
+          "terms": [
+            "Tool.REMOVE_BACKGROUND",
+            "Availability.MODEL_DOWNLOAD_REQUIRED"
+          ]
+        }
+      ]
     },
     {
       "id": "object_removal",
@@ -212,37 +238,30 @@
       "status": "available",
       "reachability": "model_gated",
       "evidence": [
-        {"path": "app/src/main/java/com/novacut/editor/engine/AiToolRequirements.kt", "terms": ["Tool.OBJECT_REMOVE", "Availability.MODEL_DOWNLOAD_REQUIRED"]},
-        {"path": "app/src/main/java/com/novacut/editor/engine/InpaintingEngine.kt", "terms": ["fun inpaintFrame", "fun inpaintVideo", "encodeImageSequenceWithAudio"]},
-        {"path": "app/src/main/java/com/novacut/editor/ui/editor/AiToolsDelegate.kt", "terms": ["getSelectedMask", "inpaintingEngine.inpaintVideo", "inpaintingEngine.inpaintFrame"]}
+        {
+          "path": "app/src/main/java/com/ruakstudio/arkeditor/engine/AiToolRequirements.kt",
+          "terms": [
+            "Tool.OBJECT_REMOVE",
+            "Availability.MODEL_DOWNLOAD_REQUIRED"
+          ]
+        },
+        {
+          "path": "app/src/main/java/com/ruakstudio/arkeditor/engine/InpaintingEngine.kt",
+          "terms": [
+            "fun inpaintFrame",
+            "fun inpaintVideo",
+            "encodeImageSequenceWithAudio"
+          ]
+        },
+        {
+          "path": "app/src/main/java/com/ruakstudio/arkeditor/ui/editor/AiToolsDelegate.kt",
+          "terms": [
+            "getSelectedMask",
+            "inpaintingEngine.inpaintVideo",
+            "inpaintingEngine.inpaintFrame"
+          ]
+        }
       ]
-    },
-    {
-      "id": "video_upscaling",
-      "name": "Video Upscaling",
-      "engine": "Planned: Real-ESRGAN requires model integration",
-      "onDevice": "Planned",
-      "status": "planned",
-      "reachability": "dependency_missing",
-      "evidence": [{"path": "app/src/main/java/com/novacut/editor/engine/AiToolRequirements.kt", "terms": ["Tool.AI_UPSCALE", "Availability.DEPENDENCY_MISSING"]}]
-    },
-    {
-      "id": "frame_interpolation",
-      "name": "Frame Interpolation",
-      "engine": "Planned: RIFE v4.6 requires the NCNN dependency",
-      "onDevice": "Planned",
-      "status": "planned",
-      "reachability": "dependency_missing",
-      "evidence": [{"path": "app/src/main/java/com/novacut/editor/engine/AiToolRequirements.kt", "terms": ["Tool.FRAME_INTERP", "Availability.DEPENDENCY_MISSING"]}]
-    },
-    {
-      "id": "style_transfer",
-      "name": "Style Transfer",
-      "engine": "Planned: AnimeGANv2 and Fast NST require model integration",
-      "onDevice": "Planned",
-      "status": "planned",
-      "reachability": "dependency_missing",
-      "evidence": [{"path": "app/src/main/java/com/novacut/editor/engine/AiToolRequirements.kt", "terms": ["Tool.AI_STYLE", "Availability.DEPENDENCY_MISSING"]}]
     },
     {
       "id": "stabilization",
@@ -252,9 +271,29 @@
       "status": "available",
       "reachability": "reachable",
       "evidence": [
-        {"path": "app/src/main/java/com/novacut/editor/engine/AiToolRequirements.kt", "terms": ["Tool.AI_STABILIZE", "modelDisplayName = \"ClearCut offline motion analysis\"", "availability = Availability.READY"]},
-        {"path": "app/src/main/java/com/novacut/editor/engine/StabilizationEngine.kt", "terms": ["class StabilizationEngine", "suspend fun analyzeMotion"]},
-        {"path": "app/src/main/java/com/novacut/editor/ui/editor/AiToolsDelegate.kt", "terms": ["StabilizationPreview", "StabilizationData", "EffectKind.STABILIZATION_LOCAL"]}
+        {
+          "path": "app/src/main/java/com/ruakstudio/arkeditor/engine/AiToolRequirements.kt",
+          "terms": [
+            "Tool.AI_STABILIZE",
+            "modelDisplayName = \"ClearCut offline motion analysis\"",
+            "availability = Availability.READY"
+          ]
+        },
+        {
+          "path": "app/src/main/java/com/ruakstudio/arkeditor/engine/StabilizationEngine.kt",
+          "terms": [
+            "class StabilizationEngine",
+            "suspend fun analyzeMotion"
+          ]
+        },
+        {
+          "path": "app/src/main/java/com/ruakstudio/arkeditor/ui/editor/AiToolsDelegate.kt",
+          "terms": [
+            "StabilizationPreview",
+            "StabilizationData",
+            "EffectKind.STABILIZATION_LOCAL"
+          ]
+        }
       ]
     },
     {
@@ -264,16 +303,14 @@
       "onDevice": "Yes",
       "status": "available",
       "reachability": "reachable",
-      "evidence": [{"path": "app/src/main/java/com/novacut/editor/ui/editor/EditorViewModel.kt", "terms": ["smartReframeEngine.analyzeForReframe"]}]
-    },
-    {
-      "id": "tap_to_segment",
-      "name": "Tap-to-Segment",
-      "engine": "Planned: SAM 2.1 Hiera Tiny with a MobileSAM fallback",
-      "onDevice": "Planned",
-      "status": "planned",
-      "reachability": "dependency_missing",
-      "evidence": [{"path": "app/src/main/java/com/novacut/editor/engine/AiToolRequirements.kt", "terms": ["Tool.TAP_SEGMENT", "Availability.DEPENDENCY_MISSING"]}]
+      "evidence": [
+        {
+          "path": "app/src/main/java/com/ruakstudio/arkeditor/ui/editor/EditorViewModel.kt",
+          "terms": [
+            "smartReframeEngine.analyzeForReframe"
+          ]
+        }
+      ]
     },
     {
       "id": "scene_detection",
@@ -282,7 +319,14 @@
       "onDevice": "Yes",
       "status": "available",
       "reachability": "reachable",
-      "evidence": [{"path": "app/src/main/java/com/novacut/editor/ai/AiFeatures.kt", "terms": ["suspend fun detectScenes"]}]
+      "evidence": [
+        {
+          "path": "app/src/main/java/com/ruakstudio/arkeditor/ai/AiFeatures.kt",
+          "terms": [
+            "suspend fun detectScenes"
+          ]
+        }
+      ]
     },
     {
       "id": "auto_color",
@@ -291,7 +335,14 @@
       "onDevice": "Yes",
       "status": "available",
       "reachability": "reachable",
-      "evidence": [{"path": "app/src/main/java/com/novacut/editor/ui/editor/AiToolsDelegate.kt", "terms": ["aiFeatures.autoColorCorrect"]}]
+      "evidence": [
+        {
+          "path": "app/src/main/java/com/ruakstudio/arkeditor/ui/editor/AiToolsDelegate.kt",
+          "terms": [
+            "aiFeatures.autoColorCorrect"
+          ]
+        }
+      ]
     },
     {
       "id": "hdr_encode_feature_gate",
@@ -300,7 +351,16 @@
       "onDevice": "Yes",
       "status": "available",
       "reachability": "reachable",
-      "evidence": [{"path": "app/src/main/java/com/novacut/editor/engine/EncoderCapabilityProbe.kt", "terms": ["FEATURE_HdrEditing", "FEATURE_HlgEditing", "isFeatureSupported"]}]
+      "evidence": [
+        {
+          "path": "app/src/main/java/com/ruakstudio/arkeditor/engine/EncoderCapabilityProbe.kt",
+          "terms": [
+            "FEATURE_HdrEditing",
+            "FEATURE_HlgEditing",
+            "isFeatureSupported"
+          ]
+        }
+      ]
     },
     {
       "id": "motion_tracking",
@@ -309,7 +369,14 @@
       "onDevice": "Yes",
       "status": "available",
       "reachability": "reachable",
-      "evidence": [{"path": "app/src/main/java/com/novacut/editor/ui/editor/TimelineEditing.kt", "terms": ["splitMotionTracking"]}]
+      "evidence": [
+        {
+          "path": "app/src/main/java/com/ruakstudio/arkeditor/ui/editor/TimelineEditing.kt",
+          "terms": [
+            "splitMotionTracking"
+          ]
+        }
+      ]
     },
     {
       "id": "audio_denoise",
@@ -318,7 +385,15 @@
       "onDevice": "Yes",
       "status": "available",
       "reachability": "reachable",
-      "evidence": [{"path": "app/src/main/java/com/novacut/editor/engine/NoiseReductionEngine.kt", "terms": ["class NoiseReductionEngine", "DeepFilterNet 3"]}]
+      "evidence": [
+        {
+          "path": "app/src/main/java/com/ruakstudio/arkeditor/engine/NoiseReductionEngine.kt",
+          "terms": [
+            "class NoiseReductionEngine",
+            "DeepFilterNet 3"
+          ]
+        }
+      ]
     }
   ]
 }

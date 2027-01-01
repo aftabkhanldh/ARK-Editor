@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Simplified Chinese. Translated by zhaoyang7617-eng (github.com/zhaoyang7617-eng/ClearCut, MIT); strings added since were translated for ClearCut. -->
+<!-- Simplified Chinese. Translated by zhaoyang7617-eng (github.com/zhaoyang7617-eng/ARK Editor, MIT); strings added since were translated for ARK Editor. -->
 <resources>
-    <string name="app_name">ClearCut</string>
+    <string name="app_name">ARK Editor</string>
     <string name="cut_list_import_empty">没有可导入的内容。请先粘贴时间范围或标记。</string>
     <string name="cut_list_import_no_valid_rows">没有有效行。请先修正 %1$d 行。</string>
     <string name="cut_list_imported_summary">已导入 %1$d 个标记和 %2$d 个剪切段（跳过 %3$d 个）</string>
@@ -38,7 +38,7 @@
     <string name="export_quick_presets">快捷预设</string>
     <string name="export_presets_description">先从适配平台的预设开始；如本次导出有特殊需求，再微调参数。</string>
     <string name="export_more_presets">更多预设</string>
-    <string name="export_preset_reframe_disclosure">此预设会将输出画布从 %1$s 改为 %2$s。ClearCut 会让源素材适配该交付画幅；导出前请检查构图。</string>
+    <string name="export_preset_reframe_disclosure">此预设会将输出画布从 %1$s 改为 %2$s。ARK Editor 会让源素材适配该交付画幅；导出前请检查构图。</string>
     <string name="export_audio_only">仅音频</string>
     <string name="export_audio_only_description">跳过视频渲染，仅导出一份音频母版。</string>
     <string name="export_resolution">分辨率</string>
@@ -61,13 +61,13 @@
     <string name="export_start_again">重新开始</string>
     <string name="export_interrupted_resumable_note">后台处理时间用完后，Android 停止了这次导出。已保留部分文件，点“继续”会从停下的位置接着导出。</string>
     <string name="export_interrupted_restart_note">后台处理时间用完后，Android 停止了这次导出。这次导出无法继续，点“重新开始”会从头渲染。</string>
-    <string name="export_service_start_refused">Android 没有允许导出开始，通常是因为 ClearCut 在后台，或已用完后台处理时间。没有渲染任何内容。请在打开 ClearCut 时重新开始。</string>
-    <string name="batch_export_interrupted_summary">Android 停止了批量导出，已完成 %1$d 个。请在打开 ClearCut 时继续导出其余项目。</string>
+    <string name="export_service_start_refused">Android 没有允许导出开始，通常是因为 ARK Editor 在后台，或已用完后台处理时间。没有渲染任何内容。请在打开 ARK Editor 时重新开始。</string>
+    <string name="batch_export_interrupted_summary">Android 停止了批量导出，已完成 %1$d 个。请在打开 ARK Editor 时继续导出其余项目。</string>
     <string name="export_smart_render_title">智能渲染预估</string>
     <string name="export_smart_render_detail">时间线中有 %1$d%% 可直接通过。%2$d 个范围可直接复制；%3$d 个范围需要重新编码。</string>
     <string name="export_delivery_summary">输出摘要</string>
     <string name="export_delivery_options">输出选项</string>
-    <string name="export_delivery_options_description">调整 ClearCut 本次导出所使用的参数。</string>
+    <string name="export_delivery_options_description">调整 ARK Editor 本次导出所使用的参数。</string>
     <string name="export_target_size">目标文件大小</string>
     <string name="export_target_size_description">限制输出大小以满足平台上传上限。将自动选择码率。</string>
     <string name="export_estimated_size_format">预计文件大小：%1$s</string>
@@ -87,7 +87,7 @@
     <string name="settings_project_color_new_default">SDR · Rec. 709</string>
     <string name="color_plan_no_hdr_clips">“保留 HDR”已开启，但时间线上没有 HDR 片段，因此这次导出为 SDR。</string>
     <string name="color_plan_mixed_hdr_transfers">这条时间线同时包含 HLG 和 PQ 片段。导出会使用第一个片段的 HDR 格式，并转换其他片段。</string>
-    <string name="color_plan_uninspected_clips">有些片段是在 ClearCut 检查色彩之前导入的，因此无法确认它们是否为 HDR。导出时会检查它们。</string>
+    <string name="color_plan_uninspected_clips">有些片段是在 ARK Editor 检查色彩之前导入的，因此无法确认它们是否为 HDR。导出时会检查它们。</string>
     <string name="color_plan_hdr_read_as_sdr">HDR 片段会被当作 SDR 读取，画面会显得发灰。</string>
     <string name="color_plan_sdr_mixed_with_hdr">“保留 HDR”要求视频轨道上的所有内容都是 HDR，且不能有空隙、照片或 SDR 片段。请移除它们，或关闭“保留 HDR”，将 HDR 片段色调映射为 SDR。</string>
     <string name="color_plan_stacked_hdr">“保留 HDR”只支持一条视频轨道。叠放的视频轨道中有 HDR 片段时无法以 HDR 合成，请关闭“保留 HDR”，或把所有内容移到一条轨道上。</string>
@@ -143,7 +143,7 @@
     <string name="export_range_end_exclusive_note">结束位置是不包含该帧的边界，因此相邻区间不会重复同一帧。</string>
     <string name="export_range_invalid">所选导出范围不完整，或超出项目时间线。</string>
     <string name="export_color_confidence_title">色彩 / HDR 兼容性</string>
-    <string name="export_color_confidence_description">导出前，ClearCut 会检查所选编码器、元数据意图以及设备声明的能力限制。</string>
+    <string name="export_color_confidence_description">导出前，ARK Editor 会检查所选编码器、元数据意图以及设备声明的能力限制。</string>
     <string name="compound_breadcrumb_root">项目</string>
     <string name="compound_breadcrumb_separator">▸</string>
     <string name="compound_breadcrumb_fallback_format">分组 %1$d</string>
@@ -193,13 +193,13 @@
     <string name="installed_packs_restored_previous_message">已恢复 %1$s 的上一版本。</string>
     <string name="installed_packs_restore_failed_message">无法恢复 %1$s，没有任何更改。</string>
     <string name="settings_privacy_section_title">隐私</string>
-    <string name="settings_privacy_section_description">查看 ClearCut 在设备上保存哪些数据，以及哪些数据绝不会发送出去。</string>
+    <string name="settings_privacy_section_description">查看 ARK Editor 在设备上保存哪些数据，以及哪些数据绝不会发送出去。</string>
     <string name="settings_privacy_open_label">打开隐私面板</string>
-    <string name="settings_privacy_open_description">查看 ClearCut 收集的各类数据、存储位置和控制方式。</string>
+    <string name="settings_privacy_open_description">查看 ARK Editor 收集的各类数据、存储位置和控制方式。</string>
     <string name="settings_privacy_open_action">打开</string>
     <string name="settings_privacy_close">关闭</string>
     <string name="privacy_dashboard_title">隐私</string>
-    <string name="privacy_dashboard_subtitle">查看 ClearCut 收集什么、存在哪里，以及如何控制。</string>
+    <string name="privacy_dashboard_subtitle">查看 ARK Editor 收集什么、存在哪里，以及如何控制。</string>
     <string name="privacy_dashboard_section_cloud">云端与遥测</string>
     <string name="privacy_dashboard_section_on_device">保存在此设备上</string>
     <string name="privacy_dashboard_section_opt_in">需主动开启的功能（默认关闭）</string>
@@ -249,7 +249,7 @@
     <string name="export_ai_use_empty">此项目没有记录 AI 辅助操作。</string>
     <string name="export_ai_use_disclose_title">披露 AI 使用情况</string>
     <string name="export_ai_use_sidecar_title">写入 AI 使用侧车文件</string>
-    <string name="export_ai_use_sidecar_description">创建 .ai-use.json 和一个未签名、不可验证的 .c2pa-draft-manifest.json。此版本的 ClearCut 不会嵌入 Content Credentials。</string>
+    <string name="export_ai_use_sidecar_description">创建 .ai-use.json 和一个未签名、不可验证的 .c2pa-draft-manifest.json。此版本的 ARK Editor 不会嵌入 Content Credentials。</string>
     <string name="export_ai_ledger_clear_button">清除 AI 记录</string>
     <string name="export_ai_ledger_clear_title">清除 AI 记录？</string>
     <string name="export_ai_ledger_clear_message">这会删除本项目用于默认披露和侧车导出的 AI 使用记录。</string>
@@ -344,7 +344,7 @@
     <string name="ai_remove_segmentation_message">这会移除本地背景分割文件，并在重新下载前禁用 AI 高质量蒙版。已有编辑不会受影响。</string>
     <string name="ai_whisper_removed_toast">Whisper 模型已移除，随时可以重新下载。</string>
     <string name="ai_segmentation_removed_toast">分割模型已移除，随时可以重新下载。</string>
-    <string name="ai_model_remove_failed_toast">ClearCut 无法移除该模型。请从“AI 工具”中重试。</string>
+    <string name="ai_model_remove_failed_toast">ARK Editor 无法移除该模型。请从“AI 工具”中重试。</string>
     <string name="ai_whisper_downloading_toast">正在下载 Whisper 语音模型…</string>
     <string name="ai_whisper_ready_toast">Whisper 模型已就绪。</string>
     <string name="ai_segmentation_downloading_toast">正在下载分割模型…</string>
@@ -492,7 +492,7 @@
     <string name="color_lut_import_failed_toast">LUT 导入失败。请检查文件后重试。</string>
     <string name="color_lut_too_large_toast">LUT 文件过大，上限为 32 MB。</string>
     <string name="export_video_failed_message">导出失败。请检查时间线后重试。</string>
-    <string name="export_storage_unknown_size">ClearCut 无法可靠估算此次导出的存储空间需求。%1$s</string>
+    <string name="export_storage_unknown_size">ARK Editor 无法可靠估算此次导出的存储空间需求。%1$s</string>
     <string name="export_storage_insufficient">%1$s不足：需要 %2$s，可用 %3$s。%4$s</string>
     <string name="export_storage_location_output">导出目标位置的空间</string>
     <string name="export_storage_location_cache">临时存储空间</string>
@@ -631,7 +631,7 @@
     <string name="ai_requirement_body_ready">模型已安装在此设备上。点击即可运行。</string>
     <string name="ai_requirement_body_download_format">%1$s 需要下载约 %2$d MB。模型在本机运行，不会上传任何内容。</string>
     <string name="ai_requirement_body_dependency">此版本尚未内置 %1$s。我们会在后续版本中加入。</string>
-    <string name="ai_requirement_body_cloud_format">%1$s 会将画面帧发送到云服务。只有你在此确认后，ClearCut 才会发起网络请求。</string>
+    <string name="ai_requirement_body_cloud_format">%1$s 会将画面帧发送到云服务。只有你在此确认后，ARK Editor 才会发起网络请求。</string>
     <string name="ai_requirement_size_format">下载大小 · %1$d MB</string>
     <string name="ai_requirement_license_format">许可证 · %1$s</string>
     <string name="ai_requirement_runtime_on_device">在本机运行</string>
@@ -644,7 +644,7 @@
     <string name="noise_reduction_description">分析音频以检测噪声类型（嘶声、嗡声、宽带噪声），并自动应用最合适的 DSP 滤波器。</string>
     <string name="noise_reduction_analyzing">正在分析噪声特征…</string>
     <string name="noise_reduction_analyze_button">分析并修复噪声</string>
-    <string name="noise_reduction_subtitle">分析嘶声、嗡声和宽带噪声，在最终混音前让 ClearCut 自动清理轨道。</string>
+    <string name="noise_reduction_subtitle">分析嘶声、嗡声和宽带噪声，在最终混音前让 ARK Editor 自动清理轨道。</string>
     <string name="noise_reduction_profile_title">噪声特征</string>
     <string name="noise_reduction_profile_ready">特征已就绪</string>
     <string name="noise_reduction_awaiting_scan">等待分析</string>
@@ -657,7 +657,7 @@
     <string name="noise_reduction_type_broadband">宽带噪声</string>
     <string name="noise_reduction_cleanup_applied">已应用降噪</string>
     <string name="noise_reduction_no_result_title">暂无分析结果</string>
-    <string name="noise_reduction_no_result_description">运行一次分析后，ClearCut 会在这里显示检测到的噪声特征，方便判断清理方向是否合适。</string>
+    <string name="noise_reduction_no_result_description">运行一次分析后，ARK Editor 会在这里显示检测到的噪声特征，方便判断清理方向是否合适。</string>
     <string name="audio_norm_title">音频响度标准化</string>
     <string name="audio_norm_description">将音频电平调整到目标响度标准</string>
     <string name="audio_norm_target">目标</string>
@@ -673,7 +673,7 @@
     <string name="audio_norm_custom">自定义</string>
     <string name="audio_norm_subtitle">导出或叠加更多效果前，让片段响度匹配交付目标。</string>
     <string name="audio_norm_loudness_target_title">响度目标</string>
-    <string name="audio_norm_loudness_target_description">选择交付方案，ClearCut 会围绕该 LUFS 目标重新平衡所选片段。</string>
+    <string name="audio_norm_loudness_target_description">选择交付方案，ARK Editor 会围绕该 LUFS 目标重新平衡所选片段。</string>
     <string name="audio_norm_current_percent">当前 %1$d%%</string>
     <string name="audio_norm_profiles_title">标准化方案</string>
     <string name="audio_norm_custom_description">需要匹配既有交付规范或音频链路时，可精确设置目标值。</string>
@@ -685,7 +685,7 @@
     <string name="audio_norm_recommended_for">推荐用于 %1$s</string>
     <string name="audio_norm_lufs_format">%1$d LUFS</string>
     <string name="settings_title">设置</string>
-    <string name="settings_subtitle">按你的习惯配置 ClearCut。</string>
+    <string name="settings_subtitle">按你的习惯配置 ARK Editor。</string>
     <string name="settings_export_defaults">导出默认设置</string>
     <string name="settings_export_defaults_description">设置新建导出任务时默认使用的参数。</string>
     <string name="settings_default_resolution">默认分辨率</string>
@@ -695,7 +695,7 @@
     <string name="settings_default_aspect_ratio">默认宽高比</string>
     <string name="settings_default_aspect_ratio_description">新建项目或模板时使用。</string>
     <string name="settings_default_codec">默认编码格式</string>
-    <string name="settings_default_codec_description">设置 ClearCut 优先推荐的输出编码。</string>
+    <string name="settings_default_codec_description">设置 ARK Editor 优先推荐的输出编码。</string>
     <string name="settings_project_color_policy">项目色彩</string>
     <string name="settings_project_color_policy_description">每个项目都有自己的色彩设置，可在导出面板中通过“保留 HDR”选择。新项目默认使用 SDR。</string>
     <string name="settings_export_notifications">导出通知</string>
@@ -705,7 +705,7 @@
     <string name="settings_export_notifications_off">已关闭</string>
     <string name="settings_export_notifications_not_required">无需授权</string>
     <string name="settings_export_notifications_enabled_description">Android 可以显示导出通知，应用内仍会显示进度。</string>
-    <string name="settings_export_notifications_off_description">导出仍可运行，但启用通知前建议保持 ClearCut 在前台以查看进度和取消操作。</string>
+    <string name="settings_export_notifications_off_description">导出仍可运行，但启用通知前建议保持 ARK Editor 在前台以查看进度和取消操作。</string>
     <string name="settings_export_notifications_not_required_description">当前 Android 版本无需单独授权即可显示导出通知。</string>
     <string name="settings_export_notifications_open">打开通知设置</string>
     <string name="settings_timeline">时间线</string>
@@ -751,7 +751,7 @@
     <string name="settings_diagnostics">诊断</string>
     <string name="settings_diagnostics_description">仅在你选择分享时创建本地支持诊断包。</string>
     <string name="settings_appearance">外观</string>
-    <string name="settings_appearance_description">选择编辑器对比度。ClearCut 使用深色方案以保持视频画布中性且易读。</string>
+    <string name="settings_appearance_description">选择编辑器对比度。ARK Editor 使用深色方案以保持视频画布中性且易读。</string>
     <string name="settings_appearance_mode">外观模式</string>
     <string name="settings_appearance_mode_description">深色为标准深色画布；高对比度深色会增强边框、标签和文字指示。</string>
     <string name="settings_appearance_dark">深色</string>
@@ -773,24 +773,6 @@
     <string name="settings_diagnostic_export_create_failed">无法创建诊断 ZIP，请重试。</string>
     <string name="settings_diagnostic_export_share_failed">无法从此设备分享诊断 ZIP。</string>
     <string name="settings_reset_notice_message">由于偏好设置文件无法读取，设置已恢复为默认值。诊断 ZIP 中将包含一份已脱敏的重置报告。</string>
-    <string name="settings_updates_section_title">更新</string>
-    <string name="settings_updates_section_description">仅适用于侧载和 GitHub Release 安装。ClearCut 不会自动下载或安装更新。</string>
-    <string name="settings_update_check_label">检查更新</string>
-    <string name="settings_update_check_description">开启后，ClearCut 会向 GitHub Releases 发起一次安全请求以检查新版本。默认关闭。</string>
-    <string name="settings_update_check_now_label">立即检查</string>
-    <string name="settings_update_check_now_description">比较当前安装版本与 GitHub 最新版本。</string>
-    <string name="settings_update_check_now_action">检查</string>
-    <string name="settings_update_checking_action">正在检查…</string>
-    <string name="settings_update_up_to_date">ClearCut 已是最新版本。</string>
-    <string name="settings_update_enable_prompt">开启更新检查后即可查找新版本。</string>
-    <string name="settings_update_check_failed">无法检查更新，请稍后重试。</string>
-    <string name="settings_update_offline">当前无网络，连接网络后再检查更新。</string>
-    <string name="settings_update_available_label">发现新版本：%1$s</string>
-    <string name="settings_update_available_description">打开 GitHub Releases 页面下载新版本。</string>
-    <string name="settings_update_view_action">查看</string>
-    <string name="settings_update_download_action">下载</string>
-    <string name="settings_update_asset_description">适用于此设备（%1$s）的版本：%2$s，%3$s。</string>
-    <string name="settings_update_universal_description">没有适用于此设备 ABI（%1$s）的版本，请下载通用版：%2$s，%3$s。</string>
     <string name="settings_build_abi">已安装版本</string>
     <string name="settings_build_abi_universal">通用版（%1$s）</string>
     <string name="settings_abi_unknown">未知</string>
@@ -842,7 +824,7 @@
     <string name="preview_resume_at">内容从 %1$s 继续</string>
     <string name="preview_jump_to_content">跳到内容</string>
     <string name="preview_unavailable_title">无法预览</string>
-    <string name="preview_unavailable_body">ClearCut 无法加载此源文件进行实时预览。</string>
+    <string name="preview_unavailable_body">ARK Editor 无法加载此源文件进行实时预览。</string>
     <string name="preview_playback_error_title">无法播放此片段</string>
     <string name="preview_playback_error_body">源文件可能已移动、无法读取，或使用了此设备无法解码的格式。</string>
     <string name="preview_open_media_manager">打开媒体管理器</string>
@@ -907,9 +889,9 @@
         <item quantity="many">%1$d 个片段设置为播放右声道，但其素材只有一个声道。请设置为“双声道”或“仅左声道”。</item>
     </plurals>
     <string name="audio_mic_permission_required">录制旁白需要麦克风权限。</string>
-    <string name="voiceover_mic_explain">ClearCut 需要使用麦克风来录制旁白。只会在录制时收音。</string>
+    <string name="voiceover_mic_explain">ARK Editor 需要使用麦克风来录制旁白。只会在录制时收音。</string>
     <string name="voiceover_mic_allow">允许使用麦克风</string>
-    <string name="voiceover_mic_blocked">ClearCut 的麦克风权限已关闭。请在设置中开启，返回后即开始录制。</string>
+    <string name="voiceover_mic_blocked">ARK Editor 的麦克风权限已关闭。请在设置中开启，返回后即开始录制。</string>
     <string name="voiceover_mic_open_settings">打开设置</string>
     <string name="audio_cancel">取消</string>
     <string name="panel_audio_subtitle">无需离开剪辑界面即可调整片段混音、淡入淡出和旁白。</string>
@@ -923,7 +905,7 @@
     <string name="audio_select_clip_description">选择时间线片段后，可在这里查看波形、淡入淡出、电平控制和旁白选项。</string>
     <string name="audio_waveform_ready">波形已就绪</string>
     <string name="audio_waveform_pending">波形等待生成</string>
-    <string name="audio_waveform_pending_description">ClearCut 解码该片段音频后会显示波形预览。</string>
+    <string name="audio_waveform_pending_description">ARK Editor 解码该片段音频后会显示波形预览。</string>
     <string name="audio_voiceover_description">无需离开音频工作区，即可直接在当前剪辑上录制旁白。</string>
     <string name="audio_voiceover_close_cd">关闭旁白录制器</string>
     <string name="color_grading_title">调色</string>
@@ -1090,7 +1072,7 @@
     <string name="batch_export_suffix_audio_only">仅音频</string>
     <string name="batch_export_suffix_stems">分轨</string>
     <string name="batch_export_queue_title">交付队列</string>
-    <string name="batch_export_queue_description">建立导出队列，可移动项目调整优先级，让 ClearCut 按顺序连续处理。</string>
+    <string name="batch_export_queue_description">建立导出队列，可移动项目调整优先级，让 ARK Editor 按顺序连续处理。</string>
     <string name="batch_export_add_targets_description">点击任意预设将其加入队列；如有需要，还可继续加入仅音频或分轨等实用导出。</string>
     <string name="batch_export_source_cuts_title">源文件区间</string>
     <string name="batch_export_source_cuts_description">将现有时间线片段作为独立源范围加入队列。每个区间都会使用当前交付设置导出为独立文件。</string>
@@ -1100,7 +1082,7 @@
     <string name="batch_export_empty_title">队列暂时为空</string>
     <string name="batch_export_empty_description">保持添加面板打开，点击想要加入的目标即可叠加到队列中。</string>
     <string name="batch_export_run_title">开始批量导出</string>
-    <string name="batch_export_run_description">ClearCut 会按保存的顺序依次执行。暂停时会保留符合条件的未完成视频以便继续；不支持暂停的编码器会从头重新开始。</string>
+    <string name="batch_export_run_description">ARK Editor 会按保存的顺序依次执行。暂停时会保留符合条件的未完成视频以便继续；不支持暂停的编码器会从头重新开始。</string>
     <string name="batch_export_status_ready">就绪</string>
     <string name="batch_export_status_queued">已排队</string>
     <string name="batch_export_status_in_progress">正在导出</string>
@@ -1176,13 +1158,13 @@
     <string name="media_picker_multi_description">一次选择多张照片或多个视频。</string>
     <string name="media_picker_record_video">打开相机应用</string>
     <string name="media_picker_capture_title">调用外部相机</string>
-    <string name="media_picker_capture_description">ClearCut 会打开设备相机应用，仅接收返回的视频片段；此调用不会向 ClearCut 请求相机权限。</string>
+    <string name="media_picker_capture_description">ARK Editor 会打开设备相机应用，仅接收返回的视频片段；此调用不会向 ARK Editor 请求相机权限。</string>
     <string name="media_picker_source_photo_picker">系统照片选择器</string>
     <string name="media_picker_source_files">文件选择器</string>
     <string name="media_picker_source_audio">音频文件</string>
     <string name="media_picker_source_kept_local">导入后可离线使用</string>
-    <string name="media_picker_local_copy_failed">ClearCut 无法在本机保留该媒体。请重新选择。</string>
-    <string name="media_picker_camera_handoff_failed">ClearCut 无法打开相机应用。请改为从媒体库导入视频片段。</string>
+    <string name="media_picker_local_copy_failed">ARK Editor 无法在本机保留该媒体。请重新选择。</string>
+    <string name="media_picker_camera_handoff_failed">ARK Editor 无法打开相机应用。请改为从媒体库导入视频片段。</string>
     <string name="media_picker_camera_empty_capture">相机应用返回了空片段。请重新录制，或从媒体库导入。</string>
     <string name="media_picker_some_imports_failed">部分媒体无法保存在本机。已成功添加其余文件。</string>
     <string name="media_picker_importing_batch_title">正在准备媒体</string>
@@ -1199,7 +1181,7 @@
     <string name="audio_conformance_mixed_channels">片段声道布局不一致。导出时会统一处理音频。</string>
     <string name="media_picker_audio_only">该文件不是音频。请选择 .mp3、.m4a、.wav、.ogg 或 .flac 文件。</string>
     <string name="media_sequence_review_title">检查初始序列</string>
-    <string name="media_sequence_review_description">在 ClearCut 将这些本地文件作为一个可撤销序列添加前，先选择顺序。</string>
+    <string name="media_sequence_review_description">在 ARK Editor 将这些本地文件作为一个可撤销序列添加前，先选择顺序。</string>
     <string name="media_sequence_review_reorder_hint">拖动项目重新排序，或使用箭头按钮。</string>
     <string name="media_sequence_review_capture_time">拍摄时间</string>
     <string name="media_sequence_review_name">名称</string>
@@ -1212,7 +1194,7 @@
     <string name="media_sequence_review_move_down_cd">将 %1$s 下移</string>
     <string name="media_sequence_review_capture_unknown">拍摄时间不可用</string>
     <string name="media_sequence_review_item_detail">%1$s • 拍摄于 %2$s</string>
-    <string name="projects_app_title">ClearCut</string>
+    <string name="projects_app_title">ARK Editor</string>
     <string name="projects_count">%1$d 个项目%2$s</string>
     <string name="projects_settings">设置</string>
     <string name="projects_headline">更高效地完成更利落的剪辑。</string>
@@ -1304,14 +1286,14 @@
     <string name="projects_operation_template_delete_title">正在删除模板</string>
     <string name="projects_operation_template_delete_body">正在移除已保存设置，同时保留现有项目。</string>
     <string name="project_duplicate_success">项目已复制</string>
-    <string name="project_import_invalid_video">ClearCut 无法导入该视频。请选择可正常读取的视频文件后重试。</string>
-    <string name="project_import_invalid_media">ClearCut 无法导入该共享媒体。请选择可正常读取的视频、图片或音频文件后重试。</string>
+    <string name="project_import_invalid_video">ARK Editor 无法导入该视频。请选择可正常读取的视频文件后重试。</string>
+    <string name="project_import_invalid_media">ARK Editor 无法导入该共享媒体。请选择可正常读取的视频、图片或音频文件后重试。</string>
     <string name="project_import_partial_success">已导入 %1$d / %2$d 个共享文件。</string>
     <string name="project_imported_default_name">已导入</string>
     <string name="project_template_import_success">已导入模板：%1$s</string>
     <string name="project_template_import_partial_warning">警告：模板中已省略 %1$s。</string>
     <string name="project_template_import_failed">模板导入失败</string>
-    <string name="project_template_import_incompatible">模板需要更新版本的 ClearCut，或使用了当前不支持的工具。</string>
+    <string name="project_template_import_incompatible">模板需要更新版本的 ARK Editor，或使用了当前不支持的工具。</string>
     <string name="project_template_import_invalid">模板文件无法读取。</string>
     <string name="project_template_import_too_large">模板文件过大。</string>
     <string name="project_document_import_confirm">导入</string>
@@ -1389,7 +1371,7 @@
     <string name="editor_timeline">时间线</string>
     <string name="editor_toggle_timeline">显示/隐藏时间线</string>
     <string name="editor_share_video">分享视频</string>
-    <string name="editor_share_location_failed">ClearCut 无法为该文件创建安全分享链接。请重新导出后再尝试分享。</string>
+    <string name="editor_share_location_failed">ARK Editor 无法为该文件创建安全分享链接。请重新导出后再尝试分享。</string>
     <string name="editor_select_clip_effects">请选择片段后使用特效</string>
     <string name="editor_select_clip_color_grade">请选择片段后进行调色</string>
     <string name="editor_select_clip_keyframes">请选择片段后设置关键帧</string>
@@ -1613,7 +1595,7 @@
     <string name="undo_history_stack_empty_summary">本次会话尚未记录可撤销操作。</string>
     <string name="undo_history_stack_ready_summary">高亮行是当前状态。点击任意较早步骤即可一次回退时间线。</string>
     <string name="undo_history_empty_title">还没有可回退的编辑</string>
-    <string name="undo_history_empty_body">开始裁剪、移动或调整时间线内容后，ClearCut 会在这里保留这些步骤，方便可靠恢复到较早状态。</string>
+    <string name="undo_history_empty_body">开始裁剪、移动或调整时间线内容后，ARK Editor 会在这里保留这些步骤，方便可靠恢复到较早状态。</string>
     <string name="undo_history_live_state">当前状态</string>
     <string name="undo_history_step_format">步骤 %1$d</string>
     <string name="undo_history_newer_count">后续 %1$d 步</string>
@@ -1752,7 +1734,7 @@
     <string name="snapshot_status_empty">暂无快照</string>
     <string name="snapshot_status_ready">还原点已就绪</string>
     <string name="snapshot_restore_title">恢复快照？</string>
-    <string name="snapshot_restore_body">恢复“%1$s”？这会用该检查点替换当前时间线、叠加层、标记、绘图、章节和播放头。ClearCut 会先保存一个撤销点。</string>
+    <string name="snapshot_restore_body">恢复“%1$s”？这会用该检查点替换当前时间线、叠加层、标记、绘图、章节和播放头。ARK Editor 会先保存一个撤销点。</string>
     <string name="snapshot_restore_confirm">恢复快照</string>
     <string name="snapshot_restored_success">已恢复快照：%1$s</string>
     <string name="snapshot_restore_failed">无法恢复快照</string>
@@ -1891,7 +1873,7 @@
     <string name="beat_sync_apply">应用节拍同步</string>
     <string name="beat_sync_subtitle">找到节奏、标记脉冲并将剪切点吸附到节拍，无需手动反复拖动。</string>
     <string name="beat_sync_rhythm_overview_title">节奏概览</string>
-    <string name="beat_sync_overview_ready">ClearCut 已生成节拍图。提交到时间线前可以手动微调节奏点。</string>
+    <string name="beat_sync_overview_ready">ARK Editor 已生成节拍图。提交到时间线前可以手动微调节奏点。</string>
     <string name="beat_sync_overview_empty">先运行节拍检测，或在预览播放时实时点击打拍。</string>
     <string name="beat_sync_no_beat_map">暂无节拍图</string>
     <string name="beat_sync_bpm_value">%1$d BPM</string>
@@ -1903,7 +1885,7 @@
     <string name="beat_sync_playback_hint">第一次分析后开始播放，即可实时打拍。</string>
     <string name="beat_sync_timeline_title">节拍时间线</string>
     <string name="beat_sync_timeline_ready">应用到剪辑决策前请检查检测到的节奏。</string>
-    <string name="beat_sync_timeline_empty">ClearCut 映射节奏后，检测到的标记会显示在这里。</string>
+    <string name="beat_sync_timeline_empty">ARK Editor 映射节奏后，检测到的标记会显示在这里。</string>
     <string name="beat_sync_no_markers">暂无标记</string>
     <string name="beat_sync_bpm_placeholder">不可用</string>
     <string name="beat_sync_apply_title">应用节拍同步</string>
@@ -1918,7 +1900,7 @@
     <string name="render_preview_play_cd">播放渲染预览</string>
     <string name="render_preview_subtitle">查看哪些区间可原样直通，哪些镜头仍需要完整渲染。</string>
     <string name="render_preview_outlook_empty_title">暂无可分析内容</string>
-    <string name="render_preview_outlook_empty_body">向时间线添加片段后，ClearCut 会标出可直接复制的范围和仍需渲染的范围。</string>
+    <string name="render_preview_outlook_empty_body">向时间线添加片段后，ARK Editor 会标出可直接复制的范围和仍需渲染的范围。</string>
     <string name="render_preview_outlook_instant_title">可使用快速路径</string>
     <string name="render_preview_outlook_instant_body">所有已分析区间都可原样直通，因此此次导出更接近文件复制，而不是完整渲染。</string>
     <string name="render_preview_outlook_mixed_title">混合智能渲染路径</string>
@@ -1927,9 +1909,9 @@
     <string name="render_preview_outlook_full_body">所有已分析区间都需要处理，因此此次导出会按传统完整渲染方式执行。</string>
     <string name="render_speedup_instant">即时</string>
     <string name="render_speedup_value">%1$.1fx</string>
-    <string name="render_preview_segments_description">每个区块会显示 ClearCut 可直接复制该范围，还是必须重新渲染。</string>
+    <string name="render_preview_segments_description">每个区块会显示 ARK Editor 可直接复制该范围，还是必须重新渲染。</string>
     <string name="render_preview_empty_title">暂无区间</string>
-    <string name="render_preview_empty_body">时间线上加入片段后，ClearCut 会在这里将序列拆分为流复制区间和重新编码区间。</string>
+    <string name="render_preview_empty_body">时间线上加入片段后，ARK Editor 会在这里将序列拆分为流复制区间和重新编码区间。</string>
     <string name="render_preview_actions_title">渲染选项</string>
     <string name="render_preview_actions_body">可先生成轻量检查预览，也可使用当前设置直接进入完整导出流程。</string>
     <string name="render_actions_disabled_hint">至少添加一个片段后才能使用预览和导出操作。</string>
@@ -1972,7 +1954,7 @@
         <item quantity="many">%1$d 个空项</item>
     </plurals>
     <string name="media_manager_scanning_title">正在检查已链接媒体</string>
-    <string name="media_manager_scanning_body">ClearCut 正在检查时间线上的每个源文件，以便在导出前发现缺失素材和可清理项。</string>
+    <string name="media_manager_scanning_body">ARK Editor 正在检查时间线上的每个源文件，以便在导出前发现缺失素材和可清理项。</string>
     <string name="media_manager_scan_cancel">取消扫描</string>
     <string name="media_manager_scan_retry">重新扫描</string>
     <string name="media_manager_scan_failed_title">媒体扫描失败</string>
@@ -2047,7 +2029,7 @@
     <string name="media_manager_empty_body">只要时间线上加入了导入的片段、照片或音频，它们就会显示在这里。</string>
     <string name="media_manager_cleanup_title">时间线清理</string>
     <string name="media_manager_cleanup_ready">当前没有多余的非默认空轨道。</string>
-    <string name="media_manager_cleanup_needs_trim">ClearCut 找到了一些可移除的非默认空轨道，可用于精简编辑结构。</string>
+    <string name="media_manager_cleanup_needs_trim">ARK Editor 找到了一些可移除的非默认空轨道，可用于精简编辑结构。</string>
     <plurals name="media_manager_empty_tracks_count">
         <item quantity="one">%1$d 条空轨道</item>
         <item quantity="other">%1$d 条空轨道</item>
@@ -2107,7 +2089,7 @@
     <string name="smart_reframe_close_cd">关闭智能重构图</string>
     <string name="smart_reframe_subtitle">为不同平台重新适配画面，同时让主体保持在视觉焦点。</string>
     <string name="smart_reframe_current_frame_title">当前交付画幅</string>
-    <string name="smart_reframe_current_frame_description">选择目标宽高比，ClearCut 会为该平台重新生成裁剪。</string>
+    <string name="smart_reframe_current_frame_description">选择目标宽高比，ARK Editor 会为该平台重新生成裁剪。</string>
     <string name="smart_reframe_processing">正在重构图</string>
     <string name="smart_reframe_targets_count">%1$d 个目标</string>
     <string name="smart_reframe_destination_title">目标宽高比</string>
@@ -2220,7 +2202,7 @@
     <string name="mixer_param_bandwidth">带宽</string>
     <string name="mixer_param_generic">%1$s</string>
     <string name="panel_cloud_backup_title">归档传输</string>
-    <string name="panel_cloud_backup_description">将便携项目归档导出到 Downloads/ClearCut/。之后可在你控制的设备上导入并恢复此剪辑。</string>
+    <string name="panel_cloud_backup_description">将便携项目归档导出到 Downloads/ARK Editor/。之后可在你控制的设备上导入并恢复此剪辑。</string>
     <string name="panel_cloud_backup_estimated_size">预计大小</string>
     <string name="panel_cloud_backup_size_at_least">至少 %1$s</string>
     <plurals name="panel_cloud_backup_unreadable_files">
@@ -2240,13 +2222,13 @@
     <string name="panel_cloud_backup_status_empty_title">尚未保存归档</string>
     <string name="panel_cloud_backup_status_empty_body">进行高风险修改前先创建项目归档，获得一个可随项目移动的干净回退点。</string>
     <string name="panel_cloud_backup_status_exporting_title">正在准备项目归档</string>
-    <string name="panel_cloud_backup_status_exporting_body">ClearCut 正在将时间线、已链接媒体引用和当前项目状态打包成便携归档。</string>
+    <string name="panel_cloud_backup_status_exporting_body">ARK Editor 正在将时间线、已链接媒体引用和当前项目状态打包成便携归档。</string>
     <string name="panel_cloud_backup_status_importing_title">正在恢复项目归档</string>
-    <string name="panel_cloud_backup_status_importing_body">ClearCut 正在解包归档、重新连接随包媒体并重建时间线状态。</string>
+    <string name="panel_cloud_backup_status_importing_body">ARK Editor 正在解包归档、重新连接随包媒体并重建时间线状态。</string>
     <string name="panel_cloud_backup_status_ready_title">便携归档已就绪</string>
     <string name="panel_cloud_backup_status_ready_body">重大修改、换设备或客户审片前，建议保留一份最新归档。</string>
     <string name="panel_cloud_backup_archive_title">便携项目归档</string>
-    <string name="panel_cloud_backup_archive_body">归档会导出到 Downloads/ClearCut，方便分享、转移到其他设备，或作为重大编辑前的回退点。</string>
+    <string name="panel_cloud_backup_archive_body">归档会导出到 Downloads/ARK Editor，方便分享、转移到其他设备，或作为重大编辑前的回退点。</string>
     <string name="panel_cloud_backup_archive_include_title">归档包含内容</string>
     <string name="panel_cloud_backup_archive_include_body">每份归档会保留剪辑、托管媒体、LUT、自定义字体和水印素材，无需烘焙成成片。缺失的外部引用仍会保留以便重新链接。</string>
     <string name="panel_cloud_backup_include_timeline">时间线结构</string>
@@ -2256,7 +2238,7 @@
     <string name="panel_cloud_backup_actions_body">高风险修改前创建新归档，或导入归档以在此设备恢复整个项目。</string>
     <string name="panel_cloud_backup_actions_busy">当前操作完成后，归档操作会重新可用。</string>
     <string name="panel_cloud_backup_import_confirm_title">替换当前时间线？</string>
-    <string name="panel_cloud_backup_import_confirm_body">这会把所选归档导入当前项目，并替换现有时间线、叠加层、标记、绘图、节拍和转写文本。恢复前 ClearCut 会先保存一个撤销点。</string>
+    <string name="panel_cloud_backup_import_confirm_body">这会把所选归档导入当前项目，并替换现有时间线、叠加层、标记、绘图、节拍和转写文本。恢复前 ARK Editor 会先保存一个撤销点。</string>
     <string name="panel_cloud_backup_import_confirm_action">替换时间线</string>
     <string name="panel_chroma_key_title">色度键</string>
     <string name="panel_chroma_key_alpha_matte">Alpha 蒙版</string>
@@ -2377,9 +2359,9 @@
     <string name="video_scopes_status_analyzing">正在分析</string>
     <string name="video_scopes_status_ready">实时</string>
     <string name="video_scopes_waiting_title">暂无可用画面</string>
-    <string name="video_scopes_waiting_body">停在有画面的帧，或拖动时间线，让 ClearCut 分析当前图像。</string>
+    <string name="video_scopes_waiting_body">停在有画面的帧，或拖动时间线，让 ARK Editor 分析当前图像。</string>
     <string name="video_scopes_loading_title">正在分析画面</string>
-    <string name="video_scopes_loading_body">ClearCut 正在对当前图像取样以生成所选示波器。</string>
+    <string name="video_scopes_loading_body">ARK Editor 正在对当前图像取样以生成所选示波器。</string>
     <plurals name="blend_mode_modes_count">
         <item quantity="one">%1$d 种模式</item>
         <item quantity="other">%1$d 种模式</item>
@@ -2523,11 +2505,11 @@
     <string name="cd_preview_image_overlay_missing">图片叠加源缺失</string>
     <string name="projects_empty_title">还没有项目</string>
     <string name="projects_empty_subtitle">点击 + 按钮创建第一个视频项目。</string>
-    <string name="project_create_failed">ClearCut 暂时无法创建该项目。请检查可用存储空间后重试。</string>
-    <string name="project_duplicate_failed">ClearCut 暂时无法复制该项目。</string>
+    <string name="project_create_failed">ARK Editor 暂时无法创建该项目。请检查可用存储空间后重试。</string>
+    <string name="project_duplicate_failed">ARK Editor 暂时无法复制该项目。</string>
     <string name="project_delete_success">已删除项目：%1$s</string>
-    <string name="project_delete_failed">ClearCut 暂时无法删除该项目。</string>
-    <string name="project_import_copy_failed">ClearCut 无法将该媒体复制到本地存储。</string>
+    <string name="project_delete_failed">ARK Editor 暂时无法删除该项目。</string>
+    <string name="project_import_copy_failed">ARK Editor 无法将该媒体复制到本地存储。</string>
     <string name="cd_smart_reframe">智能重构图</string>
     <string name="cd_clip_thumbnail">片段缩略图</string>
     <string name="cd_clip_source_missing">片段源文件缺失</string>
@@ -2544,7 +2526,7 @@
     <string name="settings_default_track_height">默认轨道高度</string>
     <string name="settings_default_track_height_description">设置新轨道的默认高度。</string>
     <string name="settings_default_mode">默认模式</string>
-    <string name="settings_default_mode_description">选择 ClearCut 默认打开的编辑模式。</string>
+    <string name="settings_default_mode_description">选择 ARK Editor 默认打开的编辑模式。</string>
     <string name="settings_mode_easy">简单</string>
     <string name="settings_mode_pro">专业</string>
     <string name="settings_haptic_feedback">触觉反馈</string>
@@ -2622,7 +2604,7 @@
     <string name="media_status_missing">缺失</string>
     <string name="media_status_unverified">未验证</string>
     <string name="media_source_unavailable">此设备上缺少该源文件。导出前请重新链接，避免预览和渲染出现缺失媒体。</string>
-    <string name="media_source_unverified">ClearCut 无法验证此源 URI。导出前请重新链接，确保预览和渲染使用已确认文件。</string>
+    <string name="media_source_unverified">ARK Editor 无法验证此源 URI。导出前请重新链接，确保预览和渲染使用已确认文件。</string>
     <string name="cd_media_goto">跳到片段</string>
     <string name="cd_media_missing">缺失</string>
     <string name="export_eta_remaining">约剩余 %1$s</string>
@@ -2669,9 +2651,9 @@
     </plurals>
     <string name="recovery_media_proxy_title">预览代理后备</string>
     <plurals name="recovery_media_proxy_body">
-        <item quantity="one">%1$d 个预览代理缺失或为空。代理重建期间，ClearCut 会使用源媒体。</item>
-        <item quantity="other">%1$d 个预览代理缺失或为空。代理重建期间，ClearCut 会使用源媒体。</item>
-        <item quantity="many">%1$d 个预览代理缺失或为空。代理重建期间，ClearCut 会使用源媒体。</item>
+        <item quantity="one">%1$d 个预览代理缺失或为空。代理重建期间，ARK Editor 会使用源媒体。</item>
+        <item quantity="other">%1$d 个预览代理缺失或为空。代理重建期间，ARK Editor 会使用源媒体。</item>
+        <item quantity="many">%1$d 个预览代理缺失或为空。代理重建期间，ARK Editor 会使用源媒体。</item>
     </plurals>
     <string name="recovery_media_warning_title">发现媒体警告</string>
     <plurals name="recovery_media_warning_body">
@@ -2704,22 +2686,22 @@
     <string name="notif_export_failed_default">导出失败</string>
     <string name="export_media_processing_timeout_error">由于 Android 达到媒体处理后台时限，导出已停止。请在设备允许更多处理时间时重新开始导出。</string>
     <string name="export_notification_permission_title">保持显示导出进度</string>
-    <string name="export_notification_permission_message">ClearCut 使用导出通知显示后台进度、完成状态、错误、温度警告和取消控制。如果跳过，请保持编辑器打开以在应用内查看并取消导出。</string>
+    <string name="export_notification_permission_message">ARK Editor 使用导出通知显示后台进度、完成状态、错误、温度警告和取消控制。如果跳过，请保持编辑器打开以在应用内查看并取消导出。</string>
     <string name="export_notification_permission_allow">允许通知</string>
     <string name="export_notification_permission_not_now">暂不</string>
-    <string name="export_notification_permission_fallback">导出通知已关闭。请保持 ClearCut 打开以查看进度和取消控制。</string>
+    <string name="export_notification_permission_fallback">导出通知已关闭。请保持 ARK Editor 打开以查看进度和取消控制。</string>
     <string name="notif_export_thermal_progress_light">设备升温，继续导出</string>
     <string name="notif_export_thermal_progress_heavy">设备较热，继续导出</string>
     <string name="notif_export_thermal_progress_cooling">建议降温，继续导出</string>
     <string name="notif_export_thermal_progress_stop">正在停止</string>
     <string name="notif_export_thermal_light_title">设备正在升温，导出继续</string>
-    <string name="notif_export_thermal_light_text">设备温度正在上升。导出会保持当前设置继续，ClearCut 会持续监控温度。</string>
+    <string name="notif_export_thermal_light_text">设备温度正在上升。导出会保持当前设置继续，ARK Editor 会持续监控温度。</string>
     <string name="notif_export_thermal_heavy_title">设备温度较高，导出继续</string>
     <string name="notif_export_thermal_heavy_text">设备温度较高。此编码器无法安全降低负载，因此导出保持当前设置继续。请尽量让设备降温。</string>
     <string name="notif_export_thermal_cooling_title">建议降温，导出继续</string>
-    <string name="notif_export_thermal_cooling_text">Android 报告严重热压力。此编码器无法安全暂停，因此导出继续。只有 Android 报告关机风险时，ClearCut 才会取消导出。</string>
+    <string name="notif_export_thermal_cooling_text">Android 报告严重热压力。此编码器无法安全暂停，因此导出继续。只有 Android 报告关机风险时，ARK Editor 才会取消导出。</string>
     <string name="notif_export_thermal_stop_title">为保护设备已停止导出</string>
-    <string name="notif_export_thermal_stop_text">Android 报告达到关机级热压力，因此 ClearCut 已取消导出。</string>
+    <string name="notif_export_thermal_stop_text">Android 报告达到关机级热压力，因此 ARK Editor 已取消导出。</string>
     <string name="cd_smart_reframe_close">关闭智能重构图</string>
     <string name="cd_sticker_import">从相册导入贴纸</string>
     <string name="cd_sticker_import_gallery">从相册导入</string>
@@ -2921,7 +2903,7 @@
     <string name="cd_dropdown">下拉菜单</string>
     <string name="cd_library_add">选择媒体</string>
     <string name="cd_camera">录制视频</string>
-    <string name="cd_app_logo">ClearCut</string>
+    <string name="cd_app_logo">ARK Editor</string>
     <string name="cd_video_library">视频库</string>
     <string name="cd_movie_placeholder">项目缩略图</string>
     <string name="cd_duplicate_project">复制项目</string>
@@ -2973,7 +2955,7 @@
     <string name="v369_check_last_export">检查最近导出</string>
     <string name="v369_direct_publish_title">平台交接</string>
     <string name="v369_direct_publish_subtitle">使用建议发布文字，在其他应用中打开最近导出。</string>
-    <string name="v369_direct_publish_handoff_hint">ClearCut 只分享文件和建议文字。发布、可见性、定时和平台 AI 披露设置仍由所选应用控制。</string>
+    <string name="v369_direct_publish_handoff_hint">ARK Editor 只分享文件和建议文字。发布、可见性、定时和平台 AI 披露设置仍由所选应用控制。</string>
     <string name="v369_publish_title_label">标题</string>
     <string name="v369_open_target_format">打开 %1$s</string>
     <string name="v369_flash_safety_title">闪烁安全（WCAG）</string>
@@ -3414,7 +3396,7 @@
     <string name="partial_restore_keep">保留当前恢复结果</string>
     <string name="partial_restore_use_backup">尝试上一个自动保存</string>
     <string name="vm_recovery_partial_toast">部分项目数据无法恢复（%1$s）。为避免将丢失内容写回，保存已暂停。请选择后续操作。</string>
-    <string name="vm_recovery_future_schema_toast">此自动保存由更新版本的 ClearCut 创建。为避免丢失编辑内容，文件未被修改。</string>
+    <string name="vm_recovery_future_schema_toast">此自动保存由更新版本的 ARK Editor 创建。为避免丢失编辑内容，文件未被修改。</string>
     <string name="vm_recovery_corrupt_toast">无法读取自动保存。文件保持不变，以便以后再次尝试恢复。</string>
     <string name="vm_recovery_not_found_toast">未找到自动保存的恢复数据，将改为打开已保存项目。</string>
     <string name="vm_partial_restore_keep_toast">已保留恢复后的项目。保存已恢复；%1$s 仍然缺失。</string>
@@ -3456,7 +3438,7 @@
     <string name="export_failure_stalled">导出长时间无进展，已取消。</string>
     <string name="export_failure_stalled_fix">请关闭其他应用后重试。设备较热时，较长的 4K 时间线可能耗尽编码器资源。</string>
     <string name="export_failure_service_timeout">导出在后台运行时间过长，Android 已停止任务。</string>
-    <string name="export_failure_service_timeout_fix">导出时请让 ClearCut 保持前台，或改为导出更短范围。</string>
+    <string name="export_failure_service_timeout_fix">导出时请让 ARK Editor 保持前台，或改为导出更短范围。</string>
     <string name="export_failure_storage">无法将导出文件写入存储空间。</string>
     <string name="export_failure_storage_fix">请释放空间或选择其他输出文件夹后重试。</string>
     <string name="export_failure_audio_encode">无法编码音频轨道。</string>
@@ -3474,7 +3456,7 @@
     <string name="export_failure_unknown_fix">请重试；若再次发生，可在导出错误卡片中使用“复制报告”。</string>
     <string name="vm_snapshot_deleted_toast">快照“%1$s”已删除，现在可以恢复。</string>
     <string name="vm_snapshot_restored_toast">快照“%1$s”已恢复。</string>
-    <string name="vm_snapshot_future_schema_toast">该快照由更新版本的 ClearCut 创建，因此未应用。</string>
+    <string name="vm_snapshot_future_schema_toast">该快照由更新版本的 ARK Editor 创建，因此未应用。</string>
     <string name="vm_ai_ledger_cleared_toast">AI 使用记录已清除。可撤销以恢复。</string>
     <string name="project_template_restore_success">已恢复“%1$s”。</string>
     <string name="project_template_restore_success_generic">模板已恢复。</string>
@@ -3505,12 +3487,12 @@
     <string name="ai_requirement_unmet_dependency">此版本未包含 %1$s，因此无法在这里运行该工具。</string>
     <string name="ai_requirement_unmet_generic">%1$s 尚未就绪，因此该工具无法运行。</string>
     <string name="ai_requirement_unknown_tool_title">此工具需要未列出的组件</string>
-    <string name="ai_requirement_unknown_tool_body">ClearCut 没有为该工具配置需求条目，因此无法判断缺少什么。请打开 AI 工具查看已安装模型。</string>
-    <string name="crash_notice_crash">ClearCut 于 %1$s 意外关闭。</string>
-    <string name="crash_notice_not_responding">ClearCut 于 %1$s 停止响应，已被 Android 关闭。</string>
-    <string name="crash_notice_low_memory">由于手机内存不足，Android 于 %1$s 关闭了 ClearCut。</string>
-    <string name="crash_notice_memory_limit">由于 ClearCut 超出了 Android 为每个应用设定的内存上限，Android 于 %1$s 关闭了它。</string>
-    <string name="crash_notice_resource_limit">由于 ClearCut 占用了过多手机资源，Android 于 %1$s 关闭了它。</string>
+    <string name="ai_requirement_unknown_tool_body">ARK Editor 没有为该工具配置需求条目，因此无法判断缺少什么。请打开 AI 工具查看已安装模型。</string>
+    <string name="crash_notice_crash">ARK Editor 于 %1$s 意外关闭。</string>
+    <string name="crash_notice_not_responding">ARK Editor 于 %1$s 停止响应，已被 Android 关闭。</string>
+    <string name="crash_notice_low_memory">由于手机内存不足，Android 于 %1$s 关闭了 ARK Editor。</string>
+    <string name="crash_notice_memory_limit">由于 ARK Editor 超出了 Android 为每个应用设定的内存上限，Android 于 %1$s 关闭了它。</string>
+    <string name="crash_notice_resource_limit">由于 ARK Editor 占用了过多手机资源，Android 于 %1$s 关闭了它。</string>
     <string name="crash_notice_body">报告有助于查明原因。除非你分享，否则它只保存在你的手机上。</string>
     <string name="crash_notice_save_report">保存报告</string>
     <string name="crash_notice_copy_summary">复制摘要</string>
@@ -3518,9 +3500,9 @@
     <string name="crash_notice_report_saved">报告已保存。如果想发送，可以把它附加到 GitHub 议题中。</string>
     <string name="crash_notice_report_failed">无法保存报告。请重试。</string>
     <string name="crash_notice_summary_copied">摘要已复制。请粘贴到新的 GitHub 议题中。</string>
-    <string name="crash_notice_clip_label">ClearCut 崩溃摘要</string>
+    <string name="crash_notice_clip_label">ARK Editor 崩溃摘要</string>
     <string name="settings_diagnostic_heap_dump">包含最近一次内存转储</string>
-    <string name="settings_diagnostic_heap_dump_description">在 Android 17 及更高版本上，当 ClearCut 内存耗尽或超出内存上限时，Android 会保存一份内存快照。开启后，最新的一份会加入你在这里导出的诊断 ZIP，但绝不会加入项目页面上的崩溃报告。默认关闭：它包含当时打开的所有内容，包括项目名称、字幕和文件路径，且无法脱敏。它也可能有数百 MB。</string>
+    <string name="settings_diagnostic_heap_dump_description">在 Android 17 及更高版本上，当 ARK Editor 内存耗尽或超出内存上限时，Android 会保存一份内存快照。开启后，最新的一份会加入你在这里导出的诊断 ZIP，但绝不会加入项目页面上的崩溃报告。默认关闭：它包含当时打开的所有内容，包括项目名称、字幕和文件路径，且无法脱敏。它也可能有数百 MB。</string>
     <string name="export_contract_exact">已检查：与你的要求一致</string>
     <string name="export_contract_fallback">已检查：使用了备用编码器或路径</string>
     <string name="export_contract_degraded">已检查：与你的要求不一致</string>
@@ -3543,7 +3525,7 @@
     <string name="export_contract_companion">%1$s：%2$s</string>
     <string name="export_contract_fallback_also">也使用了备用编码器或路径</string>
     <string name="timeline_export_blocked_title">%1$s 导出被阻止</string>
-    <string name="timeline_export_blocked_body">ClearCut 发现了一个会让交接不可靠的时间线问题。</string>
+    <string name="timeline_export_blocked_body">ARK Editor 发现了一个会让交接不可靠的时间线问题。</string>
     <string name="timeline_export_notes_title">%1$s 已导出，附有说明</string>
     <string name="timeline_export_notes_body">文件已写入，但接收的剪辑软件可能需要一些整理。分享文件即可传到电脑上。</string>
     <string name="timeline_export_done_title">%1$s 已导出</string>

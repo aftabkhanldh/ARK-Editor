@@ -24,8 +24,8 @@ from typing import Iterable
 OTIO_ROOT_SCHEMA = "Timeline.1"
 SUPPORTED_OTIO_SCHEMA_VERSIONS = {"0.15", "0.16"}
 OTIO_ADAPTER_RANGE = "0.15-0.16"
-OTIO_SCHEMA_METADATA_KEY = "clearcut_otio_schema_version"
-OTIO_ADAPTER_METADATA_KEY = "clearcut_otio_adapter_range"
+OTIO_SCHEMA_METADATA_KEY = "arkeditor_otio_schema_version"
+OTIO_ADAPTER_METADATA_KEY = "arkeditor_otio_adapter_range"
 
 
 def load_otio():
@@ -154,7 +154,7 @@ def _time_range(start: float, duration: float, rate: float) -> dict:
     }
 
 
-def clearcut_export_fixture(rate: float = 24.0) -> dict:
+def arkeditor_export_fixture(rate: float = 24.0) -> dict:
     """A timeline shaped like a real ClearCut export.
 
     The gate used to self-test against a Timeline whose stack had no children, which
@@ -178,7 +178,7 @@ def clearcut_export_fixture(rate: float = 24.0) -> dict:
                 "available_range": _time_range(0, 240, rate),
                 "metadata": {},
             },
-            "metadata": {"clearcut_clip_id": name},
+            "metadata": {"arkeditor_clip_id": name},
         }
 
     speed = {
@@ -202,19 +202,19 @@ def clearcut_export_fixture(rate: float = 24.0) -> dict:
         "transition_type": "SMPTE_Dissolve",
         "in_offset": _rational_time(12, rate),
         "out_offset": _rational_time(12, rate),
-        "metadata": {"clearcut_transition_role": "tail"},
+        "metadata": {"arkeditor_transition_role": "tail"},
     }
 
     return {
         "OTIO_SCHEMA": "Timeline.1",
         "name": "ClearCut OTIO gate fixture",
         "metadata": {
-            "clearcut_version": "3.0.0",
+            "arkeditor_version": "3.0.0",
             "export_format": "otio",
             OTIO_SCHEMA_METADATA_KEY: "0.15",
             OTIO_ADAPTER_METADATA_KEY: OTIO_ADAPTER_RANGE,
-            "clearcut_timebase_numerator": 24,
-            "clearcut_timebase_denominator": 1,
+            "arkeditor_timebase_numerator": 24,
+            "arkeditor_timebase_denominator": 1,
         },
         "tracks": {
             "OTIO_SCHEMA": "Stack.1",
@@ -225,14 +225,14 @@ def clearcut_export_fixture(rate: float = 24.0) -> dict:
                     "name": "Track 1",
                     "kind": "Video",
                     "children": [clip("opening", []), gap, transition, clip("closing", [speed])],
-                    "metadata": {"clearcut_track_type": "VIDEO"},
+                    "metadata": {"arkeditor_track_type": "VIDEO"},
                 },
                 {
                     "OTIO_SCHEMA": "Track.1",
                     "name": "Track 2",
                     "kind": "Audio",
                     "children": [clip("voiceover", [])],
-                    "metadata": {"clearcut_track_type": "AUDIO"},
+                    "metadata": {"arkeditor_track_type": "AUDIO"},
                 },
             ],
         },
@@ -242,7 +242,7 @@ def clearcut_export_fixture(rate: float = 24.0) -> dict:
 def self_test(otio) -> None:
     with tempfile.TemporaryDirectory(prefix="clearcut-otio-") as directory:
         path = Path(directory) / "fixture.otio"
-        path.write_text(json.dumps(clearcut_export_fixture(), indent=2), encoding="utf-8")
+        path.write_text(json.dumps(arkeditor_export_fixture(), indent=2), encoding="utf-8")
         validate_file(otio, path)
 
         # Prove the round-trip comparison can actually fail. A gate that only ever

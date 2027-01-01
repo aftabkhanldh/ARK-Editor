@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "publicProductName": "ClearCut",
+  "publicProductName": "ARK Editor",
   "retiredPublicProductName": "NovaCut",
-  "applicationId": "com.novacut.editor",
-  "namespace": "com.novacut.editor",
-  "sourcePackage": "com.novacut.editor",
+  "applicationId": "com.ruakstudio.arkeditor",
+  "namespace": "com.ruakstudio.arkeditor",
+  "sourcePackage": "com.ruakstudio.arkeditor",
   "migrationPolicy": {
     "applicationId": "retain-existing-lineage",
     "namespace": "retain-existing-lineage",
-    "signingCertificate": "retain-pinned-release-identity",
+    "signingCertificate": "user-managed-keystore",
     "identityChange": "new-install-with-explicit-export-import"
   },
   "nonReleaseVariants": {
@@ -22,17 +22,17 @@
     "${applicationId}.fileprovider"
   ],
   "shortcutTarget": {
-    "package": "com.novacut.editor",
-    "class": "com.novacut.editor.MainActivity",
+    "package": "com.ruakstudio.arkeditor",
+    "class": "com.ruakstudio.arkeditor.MainActivity",
     "actions": [
-      "com.novacut.editor.action.NEW_PROJECT",
-      "com.novacut.editor.action.OPEN_RECENT"
+      "com.ruakstudio.arkeditor.action.NEW_PROJECT",
+      "com.ruakstudio.arkeditor.action.OPEN_RECENT"
     ]
   },
   "archiveAssociations": {
     "extensions": [
-      ".clearcut",
-      ".clearcut-template"
+      ".arkproj",
+      ".arktemplate"
     ],
     "mimeTypes": [
       "application/octet-stream",
@@ -50,8 +50,8 @@
     "app/src/main/res/values-es/strings.xml"
   ],
   "readmePolicyPhrases": [
-    "### Package identity and upgrade policy",
-    "`com.novacut.editor`",
-    "new install with an explicit export/import path"
+    "### Package identity",
+    "`com.ruakstudio.arkeditor`",
+    "Ruak Studio"
   ]
 }

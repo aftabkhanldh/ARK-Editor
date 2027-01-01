@@ -109,7 +109,7 @@ def validate_registry_shape(data: dict[str, Any]) -> None:
     associations = data.get("archiveAssociations")
     if not isinstance(associations, dict):
         raise PackageIdentityError("archiveAssociations must be an object")
-    if associations.get("extensions") != [".clearcut", ".clearcut-template"]:
+    if associations.get("extensions") != [".arkproj", ".arktemplate"]:
         raise PackageIdentityError("ClearCut archive extensions must remain stable")
     if associations.get("mimeTypes") != [
         "application/octet-stream",
@@ -220,8 +220,8 @@ def validate_archive_parser(root: Path, registry: dict[str, Any]) -> None:
     parser_sources = "\n".join(
         read_text(root / relative, root)
         for relative in (
-            "app/src/main/java/com/novacut/editor/engine/IncomingDocumentIntentParser.kt",
-            "app/src/main/java/com/novacut/editor/engine/PluginRegistry.kt",
+            "app/src/main/java/com/ruakstudio/arkeditor/engine/IncomingDocumentIntentParser.kt",
+            "app/src/main/java/com/ruakstudio/arkeditor/engine/PluginRegistry.kt",
         )
     ).lower()
     for extension in registry["archiveAssociations"]["extensions"]:
@@ -278,7 +278,7 @@ def run_self_test(root: Path = ROOT) -> None:
     validate_registry_shape(registry)
 
     broken = copy.deepcopy(registry)
-    broken["applicationId"] = "com.clearcut.editor"
+    broken["applicationId"] = "com.ruakstudio.arkeditor.editor"
     try:
         validate_registry_shape(broken)
     except PackageIdentityError:

@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-    namespace = "com.clearcut.baselineprofile"
+    namespace = "com.ruakstudio.arkeditor.baselineprofile"
     compileSdk = 37
     targetProjectPath = ":app"
 

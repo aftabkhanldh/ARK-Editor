@@ -46,6 +46,15 @@ import com.ruakstudio.arkeditor.ui.projects.ProjectListScreen
 import com.ruakstudio.arkeditor.ui.settings.SettingsScreen
 import com.ruakstudio.arkeditor.ui.theme.ClearCutTheme
 import dagger.hilt.android.AndroidEntryPoint
+import android.os.SystemClock
+import android.provider.Settings
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.layout.Box
+import com.ruakstudio.arkeditor.ui.splash.ArkSplashScreen
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.collect
@@ -88,8 +97,40 @@ class MainActivity : ComponentActivity() {
             handleIncomingIntent(intent)
         }
 
+        val shouldShowSplash = savedInstanceState == null && shouldShowLaunchSplash(intent)
         setContent {
             val settings by settingsRepository.settings.collectAsStateWithLifecycle(initialValue = AppSettings())
+            var showSplash by remember { mutableStateOf(shouldShowSplash) }
+            var startupProgress by remember { mutableStateOf(if (shouldShowSplash) 0.12f else 1f) }
+            val systemRemoveAnimations = remember {
+                runCatching {
+                    Settings.Global.getFloat(contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f
+                }.getOrDefault(false)
+            }
+
+            if (showSplash) {
+                LaunchedEffect(Unit) {
+                    val startMs = SystemClock.uptimeMillis()
+                    // Real startup work: warm DataStore preferences + Room project list.
+                    withContext(Dispatchers.IO) {
+                        runCatching { settingsRepository.settings.first() }
+                    }
+                    startupProgress = 0.55f
+                    withContext(Dispatchers.IO) {
+                        runCatching { projectDao.getAllProjectsSnapshot() }
+                    }
+                    startupProgress = 0.88f
+                    val elapsed = SystemClock.uptimeMillis() - startMs
+                    val minVisibleMs = if (systemRemoveAnimations) 250L else 1050L
+                    val maxCapMs = 1500L
+                    val targetWait = (minVisibleMs - elapsed).coerceIn(0L, (maxCapMs - elapsed).coerceAtLeast(0L))
+                    if (targetWait > 0L) delay(targetWait)
+                    startupProgress = 1f
+                    delay(if (systemRemoveAnimations) 80L else 180L)
+                    showSplash = false
+                }
+            }
+
             ClearCutTheme(appearanceMode = settings.appearanceMode) {
                 val navController = rememberNavController()
                 val currentBackStackEntry by navController.currentBackStackEntryAsState()
@@ -152,74 +193,86 @@ class MainActivity : ComponentActivity() {
                     pendingEditorOpen = null
                 }
 
-                CompositionLocalProvider(LocalTabletopPosture provides isTabletopPosture) {
-                    NavHost(
-                        navController = navController,
-                        startDestination = "projects",
-                        modifier = rootModifier
-                    ) {
-                        composable("projects") {
-                            ProjectListScreen(
-                                onProjectSelected = { projectId ->
-                                    navController.navigate("editor/${Uri.encode(projectId)}?expectRecovery=false")
-                                },
-                                onSettings = { navController.navigate("settings") },
-                                openNewProject = pendingNewProjectShortcut,
-                                onNewProjectOpened = { pendingNewProjectShortcut = false },
-                                pendingImportItems = pendingIncomingMedia,
-                                onPendingImportHandled = { pendingIncomingMedia = emptyList() },
-                                pendingDocumentItems = pendingIncomingDocuments,
-                                onPendingDocumentImportHandled = { pendingIncomingDocuments = emptyList() }
-                            )
-                        }
-                        composable("settings") {
-                            SettingsScreen(
-                                onBack = { navController.popBackStack() },
-                                onReplayTutorial = {
-                                    lifecycleScope.launch {
-                                        val projectId = withContext(Dispatchers.IO) {
-                                            projectDao.getAllProjectsSnapshot()
-                                                .maxByOrNull { it.updatedAt }
-                                                ?.id
+                Box(modifier = Modifier.fillMaxSize()) {
+                    CompositionLocalProvider(LocalTabletopPosture provides isTabletopPosture) {
+                        NavHost(
+                            navController = navController,
+                            startDestination = "projects",
+                            modifier = rootModifier
+                        ) {
+                            composable("projects") {
+                                ProjectListScreen(
+                                    onProjectSelected = { projectId ->
+                                        navController.navigate("editor/${Uri.encode(projectId)}?expectRecovery=false")
+                                    },
+                                    onSettings = { navController.navigate("settings") },
+                                    openNewProject = pendingNewProjectShortcut,
+                                    onNewProjectOpened = { pendingNewProjectShortcut = false },
+                                    pendingImportItems = pendingIncomingMedia,
+                                    onPendingImportHandled = { pendingIncomingMedia = emptyList() },
+                                    pendingDocumentItems = pendingIncomingDocuments,
+                                    onPendingDocumentImportHandled = { pendingIncomingDocuments = emptyList() }
+                                )
+                            }
+                            composable("settings") {
+                                SettingsScreen(
+                                    onBack = { navController.popBackStack() },
+                                    onReplayTutorial = {
+                                        lifecycleScope.launch {
+                                            val projectId = withContext(Dispatchers.IO) {
+                                                projectDao.getAllProjectsSnapshot()
+                                                    .maxByOrNull { it.updatedAt }
+                                                    ?.id
+                                            }
+                                            val route = projectId?.let {
+                                                "editor/${Uri.encode(it)}?expectRecovery=false&replayTutorial=true"
+                                            } ?: "editor/tutorial?replayTutorial=true"
+                                            navController.navigate(route)
                                         }
-                                        val route = projectId?.let {
-                                            "editor/${Uri.encode(it)}?expectRecovery=false&replayTutorial=true"
-                                        } ?: "editor/tutorial?replayTutorial=true"
-                                        navController.navigate(route)
                                     }
-                                }
-                            )
+                                )
+                            }
+                            composable(
+                                route = "editor/tutorial?replayTutorial={replayTutorial}",
+                                arguments = listOf(
+                                    navArgument("replayTutorial") {
+                                        type = NavType.BoolType
+                                        defaultValue = true
+                                    }
+                                )
+                            ) {
+                                EditorScreen(
+                                    onBack = { navController.popBackStack() }
+                                )
+                            }
+                            composable(
+                                route = "editor/{projectId}?expectRecovery={expectRecovery}&replayTutorial={replayTutorial}",
+                                arguments = listOf(
+                                    navArgument("expectRecovery") {
+                                        type = NavType.BoolType
+                                        defaultValue = false
+                                    },
+                                    navArgument("replayTutorial") {
+                                        type = NavType.BoolType
+                                        defaultValue = false
+                                    }
+                                )
+                            ) {
+                                EditorScreen(
+                                    onBack = { navController.popBackStack() }
+                                )
+                            }
                         }
-                        composable(
-                            route = "editor/tutorial?replayTutorial={replayTutorial}",
-                            arguments = listOf(
-                                navArgument("replayTutorial") {
-                                    type = NavType.BoolType
-                                    defaultValue = true
-                                }
-                            )
-                        ) {
-                            EditorScreen(
-                                onBack = { navController.popBackStack() }
-                            )
-                        }
-                        composable(
-                            route = "editor/{projectId}?expectRecovery={expectRecovery}&replayTutorial={replayTutorial}",
-                            arguments = listOf(
-                                navArgument("expectRecovery") {
-                                    type = NavType.BoolType
-                                    defaultValue = false
-                                },
-                                navArgument("replayTutorial") {
-                                    type = NavType.BoolType
-                                    defaultValue = false
-                                }
-                            )
-                        ) {
-                            EditorScreen(
-                                onBack = { navController.popBackStack() }
-                            )
-                        }
+                    }
+
+                    AnimatedVisibility(
+                        visible = showSplash,
+                        exit = fadeOut(animationSpec = tween(durationMillis = if (systemRemoveAnimations) 1 else 260)),
+                    ) {
+                        ArkSplashScreen(
+                            startupProgress = startupProgress,
+                            reduceMotion = systemRemoveAnimations,
+                        )
                     }
                 }
             }
@@ -412,4 +465,22 @@ internal fun projectShortcutRoute(action: String?): ProjectShortcutRoute = when 
 internal fun shouldProcessLaunchIntent(isRecreation: Boolean, intentFlags: Int): Boolean {
     if (isRecreation) return false
     return (intentFlags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) == 0
+}
+
+/**
+ * Show the animated brand splash only on normal launcher cold starts; skip it
+ * immediately when the user shares media/documents or uses an app shortcut.
+ */
+internal fun shouldShowLaunchSplash(intent: Intent?): Boolean {
+    val action = intent?.action ?: return true
+    if (projectShortcutRoute(action) != ProjectShortcutRoute.NONE) return false
+    return when (action) {
+        Intent.ACTION_VIEW,
+        Intent.ACTION_SEND,
+        Intent.ACTION_SEND_MULTIPLE,
+        ProjectShortcutPlanner.ACTION_RESUME_RECOVERED,
+        ProjectShortcutPlanner.ACTION_OPEN_LAST_PROJECT,
+        -> false
+        else -> true
+    }
 }

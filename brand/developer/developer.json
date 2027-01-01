@@ -1,0 +1,46 @@
+{
+ "name": "Aftab Khan",
+ "studio": "Ruak Studio",
+ "title": "Systems Architect • Full-Stack & Cybersecurity",
+ "badges": [
+  "BSc CS",
+  "INTJ • 136 IQ",
+  "BREAK. LEARN."
+ ],
+ "about": "Turning raw futuristic and philosophical concepts into tangible digital systems—from full-stack platforms and native Android apps to analytical engines and digital archives.",
+ "photo": "profile.jpg",
+ "github": "https://github.com/aftabkhanldh",
+ "ecosystem": [
+  {
+   "name": "The Aftab Archive",
+   "url": "https://the-aftab-archive.vercel.app",
+   "quote": "From Singularity to Consciousness — A Mind, A Universe.",
+   "description": "Digital legacy platform preserving philosophy and human consciousness."
+  },
+  {
+   "name": "Personal Portfolio",
+   "url": "https://aftab-portfolio-eta.vercel.app",
+   "description": "2050 cyber-architect interactive portfolio and identity vault."
+  },
+  {
+   "name": "Orbit-AI",
+   "url": null,
+   "status": "ACTIVE",
+   "description": "Active AI analytics & tactical console ecosystem."
+  },
+  {
+   "name": "Aftab Art Blog",
+   "url": "https://aftab.art.blog",
+   "description": "Personal dark-philosophy and independent writing publication."
+  },
+  {
+   "name": "Ruak Agent",
+   "url": "https://github.com/aftabkhanldh/My-Ai-Agent",
+   "description": "Ruak Studio's AI agent app for Android."
+  }
+ ],
+ "instagram": {
+  "handle": "@aftab.khan.in",
+  "url": "https://www.instagram.com/aftab.khan.in/"
+ }
+}

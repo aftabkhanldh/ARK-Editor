@@ -46,6 +46,7 @@ research/
 # docs/privacy-policy.md is the app's published privacy policy, so it must be
 # tracked and reachable on GitHub.
 *.md
+!PROGRESS.md
 !README.md
 !CHANGELOG.md
 !docs/models.md
@@ -54,6 +55,8 @@ research/
 !docs/interchange.md
 !docs/export.md
 !docs/effects-and-color.md
+!docs/tool-matrix.md
+!docs/qa-checklist.md
 
 # AI config
 CODEX_CHANGELOG.md

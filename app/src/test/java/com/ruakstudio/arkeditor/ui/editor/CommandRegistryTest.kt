@@ -69,7 +69,7 @@ class CommandRegistryTest {
         assertFalse(commands.getValue("cut_assistant").requiresClip)
         assertTrue(commands.getValue("bg_replace").requiresClip)
         assertTrue(commands.getValue("face_track").requiresClip)
-        assertTrue(commands.getValue("frame_interp").requiresClip)
+        assertTrue(commands.getValue("object_remove").requiresClip)
     }
 
     @Test

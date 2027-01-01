@@ -1,6 +1,8 @@
 package com.ruakstudio.arkeditor.ui.export
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -43,8 +45,11 @@ import com.ruakstudio.arkeditor.ui.theme.Radius
 import com.ruakstudio.arkeditor.ui.theme.TouchTarget
 
 private val featuredPresets = listOf(
-    PlatformPreset.YOUTUBE_1080,
+    PlatformPreset.WHATSAPP_STATUS,
+    PlatformPreset.INSTAGRAM_REEL,
+    PlatformPreset.YOUTUBE_SHORTS,
     PlatformPreset.TIKTOK,
+    PlatformPreset.YOUTUBE_1080,
 )
 
 private val overflowPresets = PlatformPreset.entries.filterNot(featuredPresets::contains)
@@ -61,21 +66,20 @@ internal fun ExportQuickPresetSelector(
     var showOverflowPresets by remember { mutableStateOf(false) }
 
     Row(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+            .fillMaxWidth()
+            .horizontalScroll(rememberScrollState()),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         featuredPresets.forEach { preset ->
             FilterChip(
-                modifier = Modifier
-                    .weight(1f)
-                    .heightIn(min = TouchTarget.minimum),
+                modifier = Modifier.heightIn(min = TouchTarget.minimum),
                 onClick = { onConfigChanged(config.withPlatformPreset(preset)) },
                 label = {
                     Text(
                         text = preset.displayName,
                         style = MaterialTheme.typography.labelMedium,
-                        textAlign = TextAlign.Center,
-                        modifier = Modifier.fillMaxWidth(),
+                        maxLines = 1,
                     )
                 },
                 selected = config.platformPreset == preset,
@@ -88,19 +92,16 @@ internal fun ExportQuickPresetSelector(
             )
         }
 
-        Box(modifier = Modifier.weight(1f)) {
+        Box {
             FilterChip(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = TouchTarget.minimum),
+                modifier = Modifier.heightIn(min = TouchTarget.minimum),
                 onClick = { showOverflowPresets = true },
                 label = {
                     Text(
                         text = overflowSelection?.displayName
                             ?: stringResource(R.string.export_more_presets),
                         style = MaterialTheme.typography.labelMedium,
-                        textAlign = TextAlign.Center,
-                        maxLines = 2,
+                        maxLines = 1,
                     )
                 },
                 selected = overflowSelection != null,

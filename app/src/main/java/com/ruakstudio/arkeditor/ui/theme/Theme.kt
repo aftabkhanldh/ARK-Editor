@@ -391,15 +391,78 @@ private val ClearCutShapes = Shapes(
 @Composable
 fun ClearCutTheme(
     appearanceMode: AppearanceMode = AppearanceMode.DARK,
+    themePreset: com.ruakstudio.arkeditor.engine.ArkThemePreset = com.ruakstudio.arkeditor.engine.ArkThemePreset.AURORA_GLASS,
+    accentOverrideHex: String = "",
+    glassIntensity: Float = 0.72f,
+    blurStrength: Float = 0.65f,
+    cornerStyle: com.ruakstudio.arkeditor.engine.ArkCornerStyle = com.ruakstudio.arkeditor.engine.ArkCornerStyle.SOFT,
+    reduceTransparency: Boolean = false,
+    animationLevel: com.ruakstudio.arkeditor.engine.ArkAnimationLevel = com.ruakstudio.arkeditor.engine.ArkAnimationLevel.FULL,
+    hapticStrength: com.ruakstudio.arkeditor.engine.ArkHapticStrength = com.ruakstudio.arkeditor.engine.ArkHapticStrength.MEDIUM,
+    uiSoundsEnabled: Boolean = false,
+    allowGlassEffects: Boolean = true,
+    systemAnimationsEnabled: Boolean = true,
+    pauseAmbientMotion: Boolean = false,
     content: @Composable () -> Unit
 ) {
     val resolvedMode = ClearCutThemeDefaults.resolveMode(appearanceMode)
-    CompositionLocalProvider(LocalClearCutColors provides ClearCutThemeDefaults.colorsFor(resolvedMode)) {
+    val highContrast = resolvedMode == AppearanceMode.HIGH_CONTRAST_DARK
+    val spec = ArkThemeCatalog.forPreset(themePreset)
+    val accent = ArkThemeCatalog.parseColorOrNull(accentOverrideHex) ?: spec.primary
+    val runtime = ArkRuntimeTheme(
+        spec = spec,
+        accent = accent,
+        glassIntensity = glassIntensity.coerceIn(0f, 1f),
+        blurStrength = blurStrength.coerceIn(0f, 1f),
+        cornerStyle = cornerStyle,
+        reduceTransparency = reduceTransparency,
+        animationLevel = animationLevel,
+        hapticStrength = hapticStrength,
+        uiSoundsEnabled = uiSoundsEnabled,
+        allowGlassEffects = allowGlassEffects,
+        systemAnimationsEnabled = systemAnimationsEnabled,
+        pauseAmbientMotion = pauseAmbientMotion,
+    )
+    val semanticColors = ClearCutSemanticColors(
+        mode = resolvedMode,
+        highContrast = highContrast,
+        background = if (highContrast) Color(0xFF03040A) else spec.background,
+        backgroundMid = if (highContrast) Color(0xFF070A12) else spec.backgroundDeep,
+        panel = if (highContrast) Color(0xFF070A12) else spec.panel,
+        panelRaised = if (highContrast) Color(0xFF101727) else spec.panelRaised,
+        panelHighest = if (highContrast) Color(0xFF182236) else spec.panelHighest,
+        cardStroke = if (highContrast) Color(0xFFBAC2DE) else spec.cardStroke,
+        cardStrokeStrong = if (highContrast) Color.White else spec.cardStrokeStrong,
+        text = if (highContrast) Color.White else spec.text,
+        subtext = if (highContrast) Color(0xFFF4F7FF) else spec.subtext,
+        subtextStrong = if (highContrast) Color.White else spec.subtextStrong,
+        disabledText = spec.subtext.copy(alpha = 0.6f),
+        accent = accent,
+        accentSecondary = spec.secondary,
+        success = spec.success,
+        warning = spec.warning,
+        danger = spec.danger,
+        focusRing = if (highContrast) Color.White else accent,
+        canvas = Color(0xFF000000),
+        selectedSurface = if (highContrast) accent else accent.copy(alpha = 0.22f),
+        disabledSurface = spec.panelRaised.copy(alpha = 0.52f),
+        surfaceBase = spec.background,
+        surfaceLow = spec.panel,
+        surface = spec.panelRaised,
+        surfaceHigh = spec.panelHighest,
+        overlay = spec.cardStroke,
+        overlayStrong = spec.cardStrokeStrong,
+        onAccent = spec.onPrimary,
+    )
+    CompositionLocalProvider(
+        LocalArkTheme provides runtime,
+        LocalClearCutColors provides semanticColors,
+    ) {
         MaterialTheme(
-            colorScheme = ClearCutThemeDefaults.colorSchemeFor(resolvedMode),
-            typography = ClearCutTypography,
-            shapes = ClearCutShapes,
-            content = content
+            colorScheme = arkColorScheme(spec, accent, highContrast),
+            typography = arkTypography(),
+            shapes = arkShapes(runtime),
+            content = content,
         )
     }
 }

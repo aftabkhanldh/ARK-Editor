@@ -1780,6 +1780,13 @@ private fun effectAccent(category: EffectCategory): Color = when (category) {
     EffectCategory.DISTORTION -> ClearCutAccents.Peach
     EffectCategory.KEYING -> ClearCutAccents.Green
     EffectCategory.SPEED -> ClearCutAccents.Yellow
+    EffectCategory.GLITCH -> ClearCutAccents.Red
+    EffectCategory.RETRO -> ClearCutAccents.Peach
+    EffectCategory.LIGHT -> ClearCutAccents.Yellow
+    EffectCategory.MOTION -> ClearCutAccents.Sky
+    EffectCategory.LENS -> ClearCutAccents.Sapphire
+    EffectCategory.ART -> ClearCutAccents.Mauve
+    EffectCategory.ATMOSPHERE -> ClearCutAccents.Teal
 }
 
 private fun effectIcon(category: EffectCategory): ImageVector = when (category) {
@@ -1789,6 +1796,13 @@ private fun effectIcon(category: EffectCategory): ImageVector = when (category) 
     EffectCategory.DISTORTION -> Icons.Default.Waves
     EffectCategory.KEYING -> Icons.Default.Wallpaper
     EffectCategory.SPEED -> Icons.Default.Speed
+    EffectCategory.GLITCH -> Icons.Default.BrokenImage
+    EffectCategory.RETRO -> Icons.Default.FilterVintage
+    EffectCategory.LIGHT -> Icons.Default.WbSunny
+    EffectCategory.MOTION -> Icons.Default.DirectionsRun
+    EffectCategory.LENS -> Icons.Default.Camera
+    EffectCategory.ART -> Icons.Default.Brush
+    EffectCategory.ATMOSPHERE -> Icons.Default.AutoAwesome
 }
 
 private fun transitionIcon(type: TransitionType): ImageVector = when (type) {

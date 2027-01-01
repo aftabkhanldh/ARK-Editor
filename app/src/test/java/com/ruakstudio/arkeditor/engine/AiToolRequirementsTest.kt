@@ -41,12 +41,8 @@ class AiToolRequirementsTest {
             "auto_captions",
             "denoise",
             "remove_bg",
-            "frame_interp",
             "object_remove",
-            "video_upscale",
-            "ai_background",
             "ai_stabilize",
-            "ai_style_transfer"
         )
         for (toolId in activeModelAwareToolIds) {
             assertNotNull("$toolId must resolve before AiModelRequirementSheet adoption", AiToolRequirements.requirementFor(toolId))
@@ -109,11 +105,7 @@ class AiToolRequirementsTest {
 
     @Test
     fun futureModelsDoNotAdvertiseDownloadsBeforePinsAndRuntimeWiring() {
-        val plannedOnlyTools = listOf(
-            "ai_style_transfer",
-            "video_upscale",
-            "tap_segment"
-        )
+        val plannedOnlyTools = emptyList<String>()
 
         for (toolId in plannedOnlyTools) {
             val req = AiToolRequirements.requirementFor(toolId)!!

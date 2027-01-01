@@ -72,17 +72,51 @@ data class AppSettings(
     // the gate's CONSENT_VERSION forces re-consent after a material disclosure
     // change. Off by default; all non-MediaPipe editing works without it.
     val mediaPipeConsentVersion: Int = 0,
-)
+    // ARK Editor v1.0 — Liquid Glass, Theme Lab, Layout, Editor, Export, Hub
+    val themePreset: ArkThemePreset = ArkThemePreset.AURORA_GLASS,
+    val accentOverrideHex: String = "",
+    val glassIntensity: Float = 0.72f,
+    val blurStrength: Float = 0.65f,
+    val cornerStyle: ArkCornerStyle = ArkCornerStyle.SOFT,
+    val reduceTransparency: Boolean = false,
+    val animationLevel: ArkAnimationLevel = ArkAnimationLevel.FULL,
+    val hapticStrength: ArkHapticStrength = ArkHapticStrength.MEDIUM,
+    val uiSoundsEnabled: Boolean = false,
+    val handedness: ArkHandedness = ArkHandedness.RIGHT,
+    val showDockLabels: Boolean = true,
+    val pinnedDockTools: String = DEFAULT_PINNED_DOCK_TOOLS,
+    val uiDensity: ArkUiDensity = ArkUiDensity.COMFORTABLE,
+    val defaultPhotoDurationMs: Long = 3_000L,
+    val defaultTransitionType: String = "NONE",
+    val snappingEnabled: Boolean = true,
+    val keepScreenOn: Boolean = true,
+    val confirmBeforeDelete: Boolean = true,
+    val undoLimit: Int = 50,
+    val defaultExportPreset: String = "REELS",
+    val exportFileNamePattern: String = "ARK_{date}_{time}",
+    val exportSaveFolder: String = "Movies/ARKEditor",
+    val exportWatermarkEnabled: Boolean = false,
+    val exportFinishNotification: Boolean = true,
+    val cacheLimitMb: Int = 512,
+    val favoritePrompts: Set<String> = emptySet(),
+    val favoriteTemplates: Set<String> = emptySet(),
+) {
+    companion object {
+        const val DEFAULT_PINNED_DOCK_TOOLS = "edit,audio,text,effects,filters,adjust,overlay,captions"
+    }
+}
+
+enum class ArkThemePreset { AURORA_GLASS, GOLDEN_HOUR, NEON_REEL }
+enum class ArkCornerStyle { SOFT, ROUND, SHARP }
+enum class ArkAnimationLevel { FULL, REDUCED, OFF }
+enum class ArkHapticStrength { OFF, LIGHT, MEDIUM, STRONG }
+enum class ArkHandedness { RIGHT, LEFT }
+enum class ArkUiDensity { COMFORTABLE, COMPACT }
 
 enum class DesktopOverride { AUTO, FORCE_ON, FORCE_OFF }
 
 /**
- * The appearance schemes ClearCut actually implements.
- *
- * There is no "System" entry: only dark colour schemes exist, so offering it made the
- * control a labelled no-op that read the platform preference and ignored it. A stored
- * "SYSTEM" value from an older build no longer parses and falls back to [DARK], which
- * is what it always resolved to anyway.
+ * The appearance schemes ARK Editor implements.
  */
 enum class AppearanceMode {
     DARK,
@@ -118,6 +152,33 @@ internal object SettingsPreferenceKeys {
     val INCLUDE_DIAGNOSTIC_HEAP_DUMP = booleanPreferencesKey("include_diagnostic_heap_dump")
     val APPEARANCE_MODE = stringPreferencesKey("appearance_mode")
     val MEDIA_PIPE_CONSENT_VERSION = intPreferencesKey("mediapipe_consent_version")
+    val THEME_PRESET = stringPreferencesKey("ark_theme_preset")
+    val ACCENT_OVERRIDE_HEX = stringPreferencesKey("ark_accent_override_hex")
+    val GLASS_INTENSITY = floatPreferencesKey("ark_glass_intensity")
+    val BLUR_STRENGTH = floatPreferencesKey("ark_blur_strength")
+    val CORNER_STYLE = stringPreferencesKey("ark_corner_style")
+    val REDUCE_TRANSPARENCY = booleanPreferencesKey("ark_reduce_transparency")
+    val ANIMATION_LEVEL = stringPreferencesKey("ark_animation_level")
+    val HAPTIC_STRENGTH = stringPreferencesKey("ark_haptic_strength")
+    val UI_SOUNDS_ENABLED = booleanPreferencesKey("ark_ui_sounds_enabled")
+    val HANDEDNESS = stringPreferencesKey("ark_handedness")
+    val SHOW_DOCK_LABELS = booleanPreferencesKey("ark_show_dock_labels")
+    val PINNED_DOCK_TOOLS = stringPreferencesKey("ark_pinned_dock_tools")
+    val UI_DENSITY = stringPreferencesKey("ark_ui_density")
+    val DEFAULT_PHOTO_DURATION_MS = longPreferencesKey("ark_default_photo_duration_ms")
+    val DEFAULT_TRANSITION_TYPE = stringPreferencesKey("ark_default_transition_type")
+    val SNAPPING_ENABLED = booleanPreferencesKey("ark_snapping_enabled")
+    val KEEP_SCREEN_ON = booleanPreferencesKey("ark_keep_screen_on")
+    val CONFIRM_BEFORE_DELETE = booleanPreferencesKey("ark_confirm_before_delete")
+    val UNDO_LIMIT = intPreferencesKey("ark_undo_limit")
+    val DEFAULT_EXPORT_PRESET = stringPreferencesKey("ark_default_export_preset")
+    val EXPORT_FILENAME_PATTERN = stringPreferencesKey("ark_export_filename_pattern")
+    val EXPORT_SAVE_FOLDER = stringPreferencesKey("ark_export_save_folder")
+    val EXPORT_WATERMARK_ENABLED = booleanPreferencesKey("ark_export_watermark_enabled")
+    val EXPORT_FINISH_NOTIFICATION = booleanPreferencesKey("ark_export_finish_notification")
+    val CACHE_LIMIT_MB = intPreferencesKey("ark_cache_limit_mb")
+    val FAVORITE_PROMPTS = stringSetPreferencesKey("ark_favorite_prompts")
+    val FAVORITE_TEMPLATES = stringSetPreferencesKey("ark_favorite_templates")
 }
 
 internal fun mapPreferencesToAppSettings(prefs: Preferences): AppSettings = AppSettings(
@@ -160,6 +221,43 @@ internal fun mapPreferencesToAppSettings(prefs: Preferences): AppSettings = AppS
     appearanceMode = prefs[SettingsPreferenceKeys.APPEARANCE_MODE]?.enumOrNull<AppearanceMode>()
         ?: AppearanceMode.DARK,
     mediaPipeConsentVersion = prefs[SettingsPreferenceKeys.MEDIA_PIPE_CONSENT_VERSION]?.takeIf { it >= 0 } ?: 0,
+    themePreset = prefs[SettingsPreferenceKeys.THEME_PRESET]?.enumOrNull<ArkThemePreset>()
+        ?: ArkThemePreset.AURORA_GLASS,
+    accentOverrideHex = prefs[SettingsPreferenceKeys.ACCENT_OVERRIDE_HEX] ?: "",
+    glassIntensity = prefs[SettingsPreferenceKeys.GLASS_INTENSITY]?.coerceIn(0f, 1f) ?: 0.72f,
+    blurStrength = prefs[SettingsPreferenceKeys.BLUR_STRENGTH]?.coerceIn(0f, 1f) ?: 0.65f,
+    cornerStyle = prefs[SettingsPreferenceKeys.CORNER_STYLE]?.enumOrNull<ArkCornerStyle>()
+        ?: ArkCornerStyle.SOFT,
+    reduceTransparency = prefs[SettingsPreferenceKeys.REDUCE_TRANSPARENCY] ?: false,
+    animationLevel = prefs[SettingsPreferenceKeys.ANIMATION_LEVEL]?.enumOrNull<ArkAnimationLevel>()
+        ?: ArkAnimationLevel.FULL,
+    hapticStrength = prefs[SettingsPreferenceKeys.HAPTIC_STRENGTH]?.enumOrNull<ArkHapticStrength>()
+        ?: ArkHapticStrength.MEDIUM,
+    uiSoundsEnabled = prefs[SettingsPreferenceKeys.UI_SOUNDS_ENABLED] ?: false,
+    handedness = prefs[SettingsPreferenceKeys.HANDEDNESS]?.enumOrNull<ArkHandedness>()
+        ?: ArkHandedness.RIGHT,
+    showDockLabels = prefs[SettingsPreferenceKeys.SHOW_DOCK_LABELS] ?: true,
+    pinnedDockTools = prefs[SettingsPreferenceKeys.PINNED_DOCK_TOOLS]?.takeIf { it.isNotBlank() }
+        ?: AppSettings.DEFAULT_PINNED_DOCK_TOOLS,
+    uiDensity = prefs[SettingsPreferenceKeys.UI_DENSITY]?.enumOrNull<ArkUiDensity>()
+        ?: ArkUiDensity.COMFORTABLE,
+    defaultPhotoDurationMs = prefs[SettingsPreferenceKeys.DEFAULT_PHOTO_DURATION_MS]?.takeIf { it in 500L..15_000L }
+        ?: 3_000L,
+    defaultTransitionType = prefs[SettingsPreferenceKeys.DEFAULT_TRANSITION_TYPE] ?: "NONE",
+    snappingEnabled = prefs[SettingsPreferenceKeys.SNAPPING_ENABLED] ?: true,
+    keepScreenOn = prefs[SettingsPreferenceKeys.KEEP_SCREEN_ON] ?: true,
+    confirmBeforeDelete = prefs[SettingsPreferenceKeys.CONFIRM_BEFORE_DELETE] ?: true,
+    undoLimit = prefs[SettingsPreferenceKeys.UNDO_LIMIT]?.takeIf { it in 10..200 } ?: 50,
+    defaultExportPreset = prefs[SettingsPreferenceKeys.DEFAULT_EXPORT_PRESET] ?: "REELS",
+    exportFileNamePattern = prefs[SettingsPreferenceKeys.EXPORT_FILENAME_PATTERN]?.takeIf { it.isNotBlank() }
+        ?: "ARK_{date}_{time}",
+    exportSaveFolder = prefs[SettingsPreferenceKeys.EXPORT_SAVE_FOLDER]?.takeIf { it.isNotBlank() }
+        ?: "Movies/ARKEditor",
+    exportWatermarkEnabled = prefs[SettingsPreferenceKeys.EXPORT_WATERMARK_ENABLED] ?: false,
+    exportFinishNotification = prefs[SettingsPreferenceKeys.EXPORT_FINISH_NOTIFICATION] ?: true,
+    cacheLimitMb = prefs[SettingsPreferenceKeys.CACHE_LIMIT_MB]?.takeIf { it in 64..4096 } ?: 512,
+    favoritePrompts = prefs[SettingsPreferenceKeys.FAVORITE_PROMPTS] ?: emptySet(),
+    favoriteTemplates = prefs[SettingsPreferenceKeys.FAVORITE_TEMPLATES] ?: emptySet(),
 )
 
 internal fun createClearCutSettingsDataStore(
@@ -376,6 +474,127 @@ class SettingsRepository internal constructor(
         // DataStore file.
         val sanitised = value.trim().take(64)
         dataStore.edit { it[SettingsPreferenceKeys.ACOUSTID_KEY] = sanitised }
+    }
+
+    suspend fun updateThemePreset(value: ArkThemePreset) {
+        dataStore.edit { it[SettingsPreferenceKeys.THEME_PRESET] = value.name }
+    }
+
+    suspend fun updateAccentOverrideHex(value: String) {
+        dataStore.edit { it[SettingsPreferenceKeys.ACCENT_OVERRIDE_HEX] = value.trim().take(9) }
+    }
+
+    suspend fun updateGlassIntensity(value: Float) {
+        dataStore.edit { it[SettingsPreferenceKeys.GLASS_INTENSITY] = value.coerceIn(0f, 1f) }
+    }
+
+    suspend fun updateBlurStrength(value: Float) {
+        dataStore.edit { it[SettingsPreferenceKeys.BLUR_STRENGTH] = value.coerceIn(0f, 1f) }
+    }
+
+    suspend fun updateCornerStyle(value: ArkCornerStyle) {
+        dataStore.edit { it[SettingsPreferenceKeys.CORNER_STYLE] = value.name }
+    }
+
+    suspend fun updateReduceTransparency(value: Boolean) {
+        dataStore.edit { it[SettingsPreferenceKeys.REDUCE_TRANSPARENCY] = value }
+    }
+
+    suspend fun updateAnimationLevel(value: ArkAnimationLevel) {
+        dataStore.edit { it[SettingsPreferenceKeys.ANIMATION_LEVEL] = value.name }
+    }
+
+    suspend fun updateHapticStrength(value: ArkHapticStrength) {
+        dataStore.edit { it[SettingsPreferenceKeys.HAPTIC_STRENGTH] = value.name }
+        dataStore.edit { it[SettingsPreferenceKeys.HAPTIC_ENABLED] = value != ArkHapticStrength.OFF }
+    }
+
+    suspend fun updateUiSoundsEnabled(value: Boolean) {
+        dataStore.edit { it[SettingsPreferenceKeys.UI_SOUNDS_ENABLED] = value }
+    }
+
+    suspend fun updateHandedness(value: ArkHandedness) {
+        dataStore.edit { it[SettingsPreferenceKeys.HANDEDNESS] = value.name }
+    }
+
+    suspend fun updateShowDockLabels(value: Boolean) {
+        dataStore.edit { it[SettingsPreferenceKeys.SHOW_DOCK_LABELS] = value }
+    }
+
+    suspend fun updatePinnedDockTools(value: String) {
+        dataStore.edit { it[SettingsPreferenceKeys.PINNED_DOCK_TOOLS] = value.trim().ifBlank { AppSettings.DEFAULT_PINNED_DOCK_TOOLS } }
+    }
+
+    suspend fun updateUiDensity(value: ArkUiDensity) {
+        dataStore.edit { it[SettingsPreferenceKeys.UI_DENSITY] = value.name }
+    }
+
+    suspend fun updateDefaultPhotoDurationMs(value: Long) {
+        dataStore.edit { it[SettingsPreferenceKeys.DEFAULT_PHOTO_DURATION_MS] = value.coerceIn(500L, 15_000L) }
+    }
+
+    suspend fun updateDefaultTransitionType(value: String) {
+        dataStore.edit { it[SettingsPreferenceKeys.DEFAULT_TRANSITION_TYPE] = value.trim().ifBlank { "NONE" } }
+    }
+
+    suspend fun updateSnappingEnabled(value: Boolean) {
+        dataStore.edit { it[SettingsPreferenceKeys.SNAPPING_ENABLED] = value }
+    }
+
+    suspend fun updateKeepScreenOn(value: Boolean) {
+        dataStore.edit { it[SettingsPreferenceKeys.KEEP_SCREEN_ON] = value }
+    }
+
+    suspend fun updateConfirmBeforeDelete(value: Boolean) {
+        dataStore.edit { it[SettingsPreferenceKeys.CONFIRM_BEFORE_DELETE] = value }
+    }
+
+    suspend fun updateUndoLimit(value: Int) {
+        dataStore.edit { it[SettingsPreferenceKeys.UNDO_LIMIT] = value.coerceIn(10, 200) }
+    }
+
+    suspend fun updateDefaultExportPreset(value: String) {
+        dataStore.edit { it[SettingsPreferenceKeys.DEFAULT_EXPORT_PRESET] = value.trim().ifBlank { "REELS" } }
+    }
+
+    suspend fun updateExportFileNamePattern(value: String) {
+        dataStore.edit { it[SettingsPreferenceKeys.EXPORT_FILENAME_PATTERN] = value.trim().take(64).ifBlank { "ARK_{date}_{time}" } }
+    }
+
+    suspend fun updateExportSaveFolder(value: String) {
+        dataStore.edit { it[SettingsPreferenceKeys.EXPORT_SAVE_FOLDER] = value.trim().take(96).ifBlank { "Movies/ARKEditor" } }
+    }
+
+    suspend fun updateExportWatermarkEnabled(value: Boolean) {
+        dataStore.edit { it[SettingsPreferenceKeys.EXPORT_WATERMARK_ENABLED] = value }
+    }
+
+    suspend fun updateExportFinishNotification(value: Boolean) {
+        dataStore.edit { it[SettingsPreferenceKeys.EXPORT_FINISH_NOTIFICATION] = value }
+    }
+
+    suspend fun updateCacheLimitMb(value: Int) {
+        dataStore.edit { it[SettingsPreferenceKeys.CACHE_LIMIT_MB] = value.coerceIn(64, 4096) }
+    }
+
+    suspend fun toggleFavoritePrompt(promptId: String) {
+        dataStore.edit { prefs ->
+            val current = prefs[SettingsPreferenceKeys.FAVORITE_PROMPTS] ?: emptySet()
+            prefs[SettingsPreferenceKeys.FAVORITE_PROMPTS] =
+                if (promptId in current) current - promptId else current + promptId
+        }
+    }
+
+    suspend fun toggleFavoriteTemplate(templateId: String) {
+        dataStore.edit { prefs ->
+            val current = prefs[SettingsPreferenceKeys.FAVORITE_TEMPLATES] ?: emptySet()
+            prefs[SettingsPreferenceKeys.FAVORITE_TEMPLATES] =
+                if (templateId in current) current - templateId else current + templateId
+        }
+    }
+
+    suspend fun resetAllSettings() {
+        dataStore.edit { it.clear() }
     }
 
     fun latestSettingsResetReport(): SettingsResetReport? =

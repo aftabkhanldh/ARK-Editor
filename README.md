@@ -20,7 +20,7 @@ ARK Editor is a free, open-source, privacy-first multi-track video editor for An
 - **Text, Captions & Stickers**: Animated text styles, captions, subtitle export (SRT/VTT/ASS), and on-device Whisper auto-captions (explicit model download).
 - **Offline Templates & AI Prompt Hub**: Built-in editable JSON video templates and an offline 100-prompt AI video prompt library.
 - **Export**: H.264, HEVC, AV1, and VP9 (hardware capability gated), 480p to 4K, platform presets, GIF, frame grab, audio/stem export, and post-export verification.
-- **Languages**: English, Spanish, Simplified Chinese, and Hindi.
+- **Languages**: English, Spanish, Simplified Chinese, and Hindi (starter core strings).
 
 ## Build from Source
 

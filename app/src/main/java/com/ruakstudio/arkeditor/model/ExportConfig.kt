@@ -347,6 +347,12 @@ enum class PlatformPreset(
     ),
     THREADS(
         "Threads", Resolution.FHD_1080P, AspectRatio.RATIO_9_16, 30, VideoCodec.H264
+    ),
+    WHATSAPP_STATUS(
+        "WhatsApp Status", Resolution.HD_720P, AspectRatio.RATIO_9_16, 30, VideoCodec.H264
+    ),
+    YOUTUBE_SHORTS(
+        "YouTube Shorts", Resolution.FHD_1080P, AspectRatio.RATIO_9_16, 60, VideoCodec.H264
     )
 }
 

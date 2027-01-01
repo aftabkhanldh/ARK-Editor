@@ -325,6 +325,10 @@ internal object EffectBuilder {
                 EffectShaders.lightLeak(intensity)
             }
             EffectType.SPEED, EffectType.REVERSE -> null
+            else -> {
+                val intensity = effect.params.safeParam("intensity", 0.65f, 0f, 1f)
+                ArkTrendingShaders.build(effect.type, intensity, degradationLedger)
+            }
         }
         return if (built is ShaderEffect && degradationLedger != null) {
             built.withDegradationLedger(degradationLedger, effect.type.name)

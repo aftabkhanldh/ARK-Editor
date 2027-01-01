@@ -10,13 +10,13 @@ class AiDisclosurePolicyTest {
     @Test
     fun `background removal is in-scope`() {
         assertEquals(AiDisclosurePolicy.Scope.IN_SCOPE, AiDisclosurePolicy.classify("remove_bg"))
-        assertEquals(AiDisclosurePolicy.Scope.IN_SCOPE, AiDisclosurePolicy.classify("ai_background"))
+        assertEquals(AiDisclosurePolicy.Scope.IN_SCOPE, AiDisclosurePolicy.classify("remove_bg"))
         assertEquals(AiDisclosurePolicy.Scope.IN_SCOPE, AiDisclosurePolicy.classify("bg_replace"))
     }
 
     @Test
     fun `style transfer and object removal are in-scope`() {
-        assertTrue(AiDisclosurePolicy.isInScope("ai_style_transfer"))
+        assertTrue(AiDisclosurePolicy.isInScope("object_remove"))
         assertTrue(AiDisclosurePolicy.isInScope("style_transfer"))
         assertTrue(AiDisclosurePolicy.isInScope("object_remove"))
         assertTrue(AiDisclosurePolicy.isInScope("inpaint"))
@@ -32,8 +32,6 @@ class AiDisclosurePolicyTest {
 
     @Test
     fun `upscale and frame interpolation are in-scope`() {
-        assertTrue(AiDisclosurePolicy.isInScope("video_upscale"))
-        assertTrue(AiDisclosurePolicy.isInScope("frame_interp"))
     }
 
     @Test

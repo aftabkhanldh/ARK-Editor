@@ -53,6 +53,12 @@ import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.layout.Box
 import com.ruakstudio.arkeditor.ui.splash.ArkSplashScreen
+import com.ruakstudio.arkeditor.ui.about.AboutScreen
+import com.ruakstudio.arkeditor.ui.developer.DeveloperScreen
+import com.ruakstudio.arkeditor.ui.glass.isBatterySaverActive
+import com.ruakstudio.arkeditor.ui.glass.shouldEnableGlassEffects
+import com.ruakstudio.arkeditor.ui.home.ArkHomeScreen
+import com.ruakstudio.arkeditor.engine.ProjectAutoSave
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.Dispatchers
@@ -70,6 +76,9 @@ class MainActivity : ComponentActivity() {
 
     @Inject
     lateinit var projectDao: ProjectDao
+
+    @Inject
+    lateinit var projectAutoSave: ProjectAutoSave
 
     private var pendingIncomingMedia by mutableStateOf<List<IncomingMediaItem>>(emptyList())
     private var pendingIncomingDocuments by mutableStateOf<List<IncomingDocumentItem>>(emptyList())
@@ -131,7 +140,21 @@ class MainActivity : ComponentActivity() {
                 }
             }
 
-            ClearCutTheme(appearanceMode = settings.appearanceMode) {
+            ClearCutTheme(
+                appearanceMode = settings.appearanceMode,
+                themePreset = settings.themePreset,
+                accentOverrideHex = settings.accentOverrideHex,
+                glassIntensity = settings.glassIntensity,
+                blurStrength = settings.blurStrength,
+                cornerStyle = settings.cornerStyle,
+                reduceTransparency = settings.reduceTransparency,
+                animationLevel = settings.animationLevel,
+                hapticStrength = settings.hapticStrength,
+                uiSoundsEnabled = settings.uiSoundsEnabled,
+                allowGlassEffects = remember { shouldEnableGlassEffects() },
+                systemAnimationsEnabled = !systemRemoveAnimations,
+                pauseAmbientMotion = remember { isBatterySaverActive() },
+            ) {
                 val navController = rememberNavController()
                 val currentBackStackEntry by navController.currentBackStackEntryAsState()
                 val currentRoute = currentBackStackEntry?.destination?.route
@@ -193,6 +216,20 @@ class MainActivity : ComponentActivity() {
                     pendingEditorOpen = null
                 }
 
+                val openTutorial: () -> Unit = {
+                    lifecycleScope.launch {
+                        val projectId = withContext(Dispatchers.IO) {
+                            projectDao.getAllProjectsSnapshot()
+                                .maxByOrNull { it.updatedAt }
+                                ?.id
+                        }
+                        val route = projectId?.let {
+                            "editor/${Uri.encode(it)}?expectRecovery=false&replayTutorial=true"
+                        } ?: "editor/tutorial?replayTutorial=true"
+                        navController.navigate(route)
+                    }
+                }
+
                 Box(modifier = Modifier.fillMaxSize()) {
                     CompositionLocalProvider(LocalTabletopPosture provides isTabletopPosture) {
                         NavHost(
@@ -201,11 +238,18 @@ class MainActivity : ComponentActivity() {
                             modifier = rootModifier
                         ) {
                             composable("projects") {
-                                ProjectListScreen(
+                                ArkHomeScreen(
+                                    settings = settings,
+                                    settingsRepository = settingsRepository,
+                                    projectDao = projectDao,
+                                    projectAutoSave = projectAutoSave,
                                     onProjectSelected = { projectId ->
                                         navController.navigate("editor/${Uri.encode(projectId)}?expectRecovery=false")
                                     },
-                                    onSettings = { navController.navigate("settings") },
+                                    onOpenAbout = { navController.navigate("about") },
+                                    onOpenDeveloper = { navController.navigate("developer") },
+                                    onOpenEngineSettings = { navController.navigate("settings") },
+                                    onReplayTutorial = openTutorial,
                                     openNewProject = pendingNewProjectShortcut,
                                     onNewProjectOpened = { pendingNewProjectShortcut = false },
                                     pendingImportItems = pendingIncomingMedia,
@@ -214,22 +258,22 @@ class MainActivity : ComponentActivity() {
                                     onPendingDocumentImportHandled = { pendingIncomingDocuments = emptyList() }
                                 )
                             }
+                            composable("about") {
+                                AboutScreen(
+                                    onBack = { navController.popBackStack() },
+                                    onOpenDeveloper = { navController.navigate("developer") },
+                                    onOpenNotices = { navController.navigate("settings") },
+                                )
+                            }
+                            composable("developer") {
+                                DeveloperScreen(
+                                    onBack = { navController.popBackStack() },
+                                )
+                            }
                             composable("settings") {
                                 SettingsScreen(
                                     onBack = { navController.popBackStack() },
-                                    onReplayTutorial = {
-                                        lifecycleScope.launch {
-                                            val projectId = withContext(Dispatchers.IO) {
-                                                projectDao.getAllProjectsSnapshot()
-                                                    .maxByOrNull { it.updatedAt }
-                                                    ?.id
-                                            }
-                                            val route = projectId?.let {
-                                                "editor/${Uri.encode(it)}?expectRecovery=false&replayTutorial=true"
-                                            } ?: "editor/tutorial?replayTutorial=true"
-                                            navController.navigate(route)
-                                        }
-                                    }
+                                    onReplayTutorial = openTutorial,
                                 )
                             }
                             composable(

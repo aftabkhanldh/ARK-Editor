@@ -31,7 +31,7 @@ class EditorDomainStateTest {
 
     @Test
     fun domainProjectionCarriesRepresentativeStateFromEachDomain() {
-        val requirement = AiToolRequirements.requirementFor("video_upscale")
+        val requirement = AiToolRequirements.requirementFor("object_remove")
         val prompt = AiRequirementPrompt(
             title = "Model required",
             body = "Download before running",
@@ -88,7 +88,7 @@ class EditorDomainStateTest {
             ai = EditorAiState(
                 requirementPrompt = prompt,
                 modelRequirement = requirement,
-                processingTool = "video_upscale",
+                processingTool = "object_remove",
                 suggestion = suggestion,
                 isReframing = true,
                 isAutoEditing = true,
@@ -120,7 +120,7 @@ class EditorDomainStateTest {
         assertEquals(1234L, domains.export.startTime)
         assertSame(prompt, domains.ai.requirementPrompt)
         assertSame(requirement, domains.ai.modelRequirement)
-        assertEquals("video_upscale", domains.ai.processingTool)
+        assertEquals("object_remove", domains.ai.processingTool)
         assertSame(suggestion, domains.ai.suggestion)
         assertTrue(domains.ai.isReframing)
         assertTrue(domains.ai.isAutoEditing)

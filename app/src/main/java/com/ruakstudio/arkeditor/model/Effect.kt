@@ -75,7 +75,82 @@ enum class EffectType(val displayName: String, val category: EffectCategory) {
 
     // Speed
     SPEED("Speed", EffectCategory.SPEED),
-    REVERSE("Reverse", EffectCategory.SPEED);
+    REVERSE("Reverse", EffectCategory.SPEED),
+
+    // Adjust & Retouch (Phase 5 / 5B)
+    WHITES("Whites", EffectCategory.COLOR),
+    BLACKS("Blacks", EffectCategory.COLOR),
+    FADE("Fade", EffectCategory.COLOR),
+    RETOUCH("Retouch", EffectCategory.COLOR),
+
+    // Glitch (7)
+    RGB_SPLIT("RGB Split", EffectCategory.GLITCH),
+    DIGITAL_TEAR("Digital Tear", EffectCategory.GLITCH),
+    DATAMOSH_LOOK("Datamosh Look", EffectCategory.GLITCH),
+    SCANLINE_JITTER("Scanline Jitter", EffectCategory.GLITCH),
+    SIGNAL_LOSS("Signal Loss", EffectCategory.GLITCH),
+    BLOCK_SHIFT("Block Shift", EffectCategory.GLITCH),
+    HOLOGRAM("Hologram", EffectCategory.GLITCH),
+
+    // Retro (8)
+    SUPER_8("Super 8", EffectCategory.RETRO),
+    CAMCORDER_90S("90s Camcorder", EffectCategory.RETRO),
+    CRT_SCREEN("CRT Screen", EffectCategory.RETRO),
+    POLAROID("Polaroid", EffectCategory.RETRO),
+    OLD_FILM_SCRATCHES("Old Film Scratches", EffectCategory.RETRO),
+    DUST_AND_HAIR("Dust and Hair", EffectCategory.RETRO),
+    VHS_REWIND("VHS Rewind", EffectCategory.RETRO),
+    FLICKER_8MM("8mm Flicker", EffectCategory.RETRO),
+
+    // Light (9)
+    BLOOM("Bloom", EffectCategory.LIGHT),
+    DREAMY_GLOW("Dreamy Glow", EffectCategory.LIGHT),
+    ANAMORPHIC_FLARE("Anamorphic Flare", EffectCategory.LIGHT),
+    PRISM("Prism", EffectCategory.LIGHT),
+    RAINBOW_LEAK("Rainbow Leak", EffectCategory.LIGHT),
+    STROBE_FLASH("Strobe Flash", EffectCategory.LIGHT),
+    SPOTLIGHT("Spotlight", EffectCategory.LIGHT),
+    NEON_EDGES("Neon Edges", EffectCategory.LIGHT),
+    GOD_RAYS("God Rays", EffectCategory.LIGHT),
+
+    // Motion (8)
+    BEAT_ZOOM("Beat Zoom", EffectCategory.MOTION),
+    ZOOM_PULSE("Zoom Pulse", EffectCategory.MOTION),
+    CAMERA_SHAKE("Camera Shake", EffectCategory.MOTION),
+    WHIP_BLUR("Whip Blur", EffectCategory.MOTION),
+    SPIN_BLUR("Spin Blur", EffectCategory.MOTION),
+    BOUNCE("Bounce", EffectCategory.MOTION),
+    ECHO_TRAIL("Echo Trail", EffectCategory.MOTION),
+    AFTERIMAGE("Afterimage", EffectCategory.MOTION),
+
+    // Lens (8)
+    KALEIDOSCOPE("Kaleidoscope", EffectCategory.LENS),
+    FOUR_SPLIT("Four Split", EffectCategory.LENS),
+    NINE_SPLIT("Nine Split", EffectCategory.LENS),
+    MIRROR_QUAD("Mirror Quad", EffectCategory.LENS),
+    TINY_PLANET("Tiny Planet", EffectCategory.LENS),
+    BULGE("Bulge", EffectCategory.LENS),
+    SWIRL("Swirl", EffectCategory.LENS),
+    GLASS_RIPPLE("Glass Ripple", EffectCategory.LENS),
+
+    // Art (8)
+    COMIC("Comic", EffectCategory.ART),
+    SKETCH("Sketch", EffectCategory.ART),
+    OIL_PAINT("Oil Paint", EffectCategory.ART),
+    HALFTONE("Halftone", EffectCategory.ART),
+    DUOTONE("Duotone", EffectCategory.ART),
+    THERMAL("Thermal", EffectCategory.ART),
+    NIGHT_VISION("Night Vision", EffectCategory.ART),
+    PIXEL_ART("Pixel Art", EffectCategory.ART),
+
+    // Atmosphere (7)
+    SNOW("Snow", EffectCategory.ATMOSPHERE),
+    RAIN("Rain", EffectCategory.ATMOSPHERE),
+    CONFETTI("Confetti", EffectCategory.ATMOSPHERE),
+    HEARTS("Hearts", EffectCategory.ATMOSPHERE),
+    SPARKLES("Sparkles", EffectCategory.ATMOSPHERE),
+    BOKEH("Bokeh", EffectCategory.ATMOSPHERE),
+    FOG("Fog", EffectCategory.ATMOSPHERE);
 
     companion object {
         fun defaultParams(type: EffectType): Map<String, Float> = when (type) {
@@ -110,13 +185,16 @@ enum class EffectType(val displayName: String, val category: EffectCategory) {
             VHS_RETRO -> mapOf("intensity" to 0.5f)
             LIGHT_LEAK -> mapOf("intensity" to 0.5f)
             GRAYSCALE, SEPIA, INVERT, MIRROR, REVERSE -> emptyMap()
+            WHITES, BLACKS -> mapOf("intensity" to 0.5f)
+            FADE, RETOUCH -> mapOf("intensity" to 0.0f)
+            else -> mapOf("intensity" to 0.65f)
         }
 
         data class ParamRange(val label: String, val min: Float, val max: Float, val step: Float = 0f)
 
         val parameterRanges: Map<String, ParamRange> = mapOf(
             "value" to ParamRange("Value", -5f, 5f),
-            "intensity" to ParamRange("Intensity", 0f, 2f),
+            "intensity" to ParamRange("Intensity", 0f, 1f),
             "radius" to ParamRange("Radius", 0f, 25f),
             "strength" to ParamRange("Strength", 0f, 2f),
             "size" to ParamRange("Size", 2f, 50f),
@@ -178,7 +256,14 @@ enum class EffectCategory(val displayName: String) {
     BLUR("Blur"),
     DISTORTION("Distortion"),
     KEYING("Keying"),
-    SPEED("Speed")
+    SPEED("Speed"),
+    GLITCH("Glitch"),
+    RETRO("Retro"),
+    LIGHT("Light"),
+    MOTION("Motion"),
+    LENS("Lens"),
+    ART("Art"),
+    ATMOSPHERE("Atmosphere"),
 }
 
 data class AudioEffect(

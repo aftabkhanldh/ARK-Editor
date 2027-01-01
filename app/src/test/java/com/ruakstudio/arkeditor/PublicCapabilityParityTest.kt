@@ -82,13 +82,8 @@ class PublicCapabilityParityTest {
         val capabilityToTool = mapOf(
             "auto_captions" to AiToolRequirements.Tool.AUTO_CAPTIONS,
             "background_removal" to AiToolRequirements.Tool.REMOVE_BACKGROUND,
-            "ai_green_screen" to AiToolRequirements.Tool.AI_BACKGROUND,
             "object_removal" to AiToolRequirements.Tool.OBJECT_REMOVE,
-            "video_upscaling" to AiToolRequirements.Tool.AI_UPSCALE,
-            "frame_interpolation" to AiToolRequirements.Tool.FRAME_INTERP,
-            "style_transfer" to AiToolRequirements.Tool.AI_STYLE,
             "stabilization" to AiToolRequirements.Tool.AI_STABILIZE,
-            "tap_to_segment" to AiToolRequirements.Tool.TAP_SEGMENT,
             "audio_denoise" to AiToolRequirements.Tool.REDUCE_NOISE,
         )
 

@@ -3601,4 +3601,30 @@
     <string name="export_keyframe_interval_auto">自动（%1$s 秒）</string>
     <string name="export_keyframe_interval_description">间隔越短，拖动定位越快，以后再次裁剪也更省事，因为每个剪切点周围需要重新编码的部分更少。但关键帧会占用更多码率，画面可能稍微变软。自动使用 %1$s 秒，并让“快速裁剪”保留源文件自己的关键帧。固定间隔会重新编码整个视频。</string>
     <string name="export_keyframe_interval_preset_cap">平台预设会把关键帧间隔保持在 %1$s 秒以内，让视频播放和拖动定位更流畅。</string>
+
+    <!-- ARK Editor Phase 5/5B controls -->
+    <string name="color_tab_filters">滤镜</string>
+    <string name="filters_title">32 款滤镜预设</string>
+    <string name="filters_subtitle">真实调节参数，可微调、对比或一键应用到全部片段。</string>
+    <string name="filters_all">全部</string>
+    <string name="filters_before_after_on">原图</string>
+    <string name="filters_before_after_off">对比</string>
+    <string name="filters_apply_all">应用全部</string>
+    <string name="filters_reset">重置</string>
+    <string name="filters_applied_toast">已应用滤镜：%1$s</string>
+    <string name="filters_applied_all_toast">已将 %1$s 应用到 %2$d 个片段</string>
+    <string name="mixer_voice_effects_title">变声效果</string>
+    <string name="mixer_voice_effects_clear">清除效果</string>
+    <string name="mixer_voice_effect_applied_toast">已应用变声效果：%1$s</string>
+    <string name="audio_sfx_title">内置音效</string>
+    <string name="audio_sfx_subtitle">8 款原创合成 WAV 音效（无版权争议音频）。</string>
+    <string name="audio_sfx_added_toast">已添加音效：%1$s</string>
+    <string name="crop_frame_title">画面裁剪与校正</string>
+    <string name="crop_frame_subtitle">缩放、旋转拉直并在画面内平移。</string>
+    <string name="crop_frame_zoom">缩放</string>
+    <string name="crop_frame_straighten">拉直</string>
+    <string name="crop_frame_pan_x">水平平移</string>
+    <string name="crop_frame_pan_y">垂直平移</string>
+    <string name="crop_frame_reset">重置画面</string>
+    <string name="crop_frame_select_clip">请选择片段以调整缩放与角度。</string>
 </resources>

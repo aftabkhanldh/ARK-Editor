@@ -73,7 +73,9 @@ fun AudioMixerPanel(
     onTrackAudioEffectParamChanged: (String, String, String, Float) -> Unit,
     vuLevels: Map<String, Pair<Float, Float>>,
     onClose: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onApplyVoiceEffect: (String, com.ruakstudio.arkeditor.engine.ArkVoiceEffectPreset) -> Unit = { _, _ -> },
+    onClearAudioEffects: (String) -> Unit = {},
 ) {
     val semanticColors = LocalClearCutColors.current
     var selectedEffectTrack by remember { mutableStateOf<String?>(null) }
@@ -246,6 +248,51 @@ fun AudioMixerPanel(
                         AddEffectButton(
                             onAdd = { type -> onTrackAudioEffectAdded(track.id, type) }
                         )
+                    }
+
+                    if (track.type == TrackType.AUDIO || track.type == TrackType.VIDEO) {
+                        Spacer(modifier = Modifier.height(10.dp))
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(
+                                text = androidx.compose.ui.res.stringResource(R.string.mixer_voice_effects_title),
+                                style = MaterialTheme.typography.labelLarge,
+                                color = semanticColors.text
+                            )
+                            if (track.audioEffects.isNotEmpty()) {
+                                androidx.compose.material3.TextButton(
+                                    onClick = { onClearAudioEffects(track.id) }
+                                ) {
+                                    Text(androidx.compose.ui.res.stringResource(R.string.mixer_voice_effects_clear))
+                                }
+                            }
+                        }
+                        LazyRow(
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            items(
+                                com.ruakstudio.arkeditor.engine.ArkVoiceEffects.all,
+                                key = { it.id }
+                            ) { preset ->
+                                androidx.compose.material3.OutlinedButton(
+                                    onClick = { onApplyVoiceEffect(track.id, preset) },
+                                    shape = RoundedCornerShape(10.dp),
+                                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
+                                    border = BorderStroke(1.dp, ClearCutAccents.Mauve.copy(alpha = 0.55f))
+                                ) {
+                                    Text(
+                                        text = preset.name,
+                                        style = MaterialTheme.typography.labelMedium,
+                                        color = semanticColors.text
+                                    )
+                                }
+                            }
+                        }
+                        Spacer(modifier = Modifier.height(10.dp))
                     }
 
                     if (track.audioEffects.isEmpty()) {

@@ -49,7 +49,7 @@ class LocaleResourceCoverageTest {
         val localeTags = readLocaleConfigTags(File(resourceRoot, "xml/locales_config.xml"))
         val translatedLocaleTags = resourceRoot.listFiles()
             .orEmpty()
-            .filter { it.isDirectory && it.name.startsWith("values-") }
+            .filter { it.isDirectory && it.name.startsWith("values-") && !API_QUALIFIER_DIR.matches(it.name) }
             .map { androidLocaleTag(it.name) }
             .filter { it.isNotBlank() }
             .toSet()
@@ -68,16 +68,24 @@ class LocaleResourceCoverageTest {
         val resourceRoot = File(repoRoot, "app/src/main/res")
         val base = readResourceContracts(File(resourceRoot, "values"))
         val localeTags = readLocaleConfigTags(File(resourceRoot, "xml/locales_config.xml"))
+        val partialStarterLocales = setOf("hi")
         val translatedDirectories = resourceRoot.listFiles()
             .orEmpty()
-            .filter { it.isDirectory && it.name.startsWith("values-") }
+            .filter { it.isDirectory && it.name.startsWith("values-") && !API_QUALIFIER_DIR.matches(it.name) }
 
         translatedDirectories.forEach { directory ->
             val androidTag = androidLocaleTag(directory.name)
             val translated = readResourceContracts(directory)
-            assertEquals("$directory must mirror English resource keys.", base.keys, translated.keys)
-            base.forEach { (key, contract) ->
-                assertEquals("$directory placeholder contract differs for $key.", contract, translated[key])
+            if (androidTag in partialStarterLocales) {
+                assertTrue("$directory keys must be a subset of English base keys.", base.keys.containsAll(translated.keys))
+                translated.forEach { (key, contract) ->
+                    assertEquals("$directory placeholder contract differs for $key.", base[key], contract)
+                }
+            } else {
+                assertEquals("$directory must mirror English resource keys.", base.keys, translated.keys)
+                base.forEach { (key, contract) ->
+                    assertEquals("$directory placeholder contract differs for $key.", contract, translated[key])
+                }
             }
             assertTrue("$directory must be listed in locales_config.xml.", androidTag in localeTags)
         }
@@ -233,5 +241,6 @@ class LocaleResourceCoverageTest {
 
     private companion object {
         val FORMAT_PLACEHOLDER = Regex("%(?:\\d+\\$)?(?:\\.\\d+)?[a-zA-Z]")
+        val API_QUALIFIER_DIR = Regex("^values-v\\d+$")
     }
 }

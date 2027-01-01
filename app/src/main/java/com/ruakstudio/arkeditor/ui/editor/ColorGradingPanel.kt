@@ -33,6 +33,7 @@ import com.ruakstudio.arkeditor.model.*
 import kotlin.math.*
 
 enum class ColorGradingTab {
+    FILTERS,
     WHEELS,
     CURVES,
     HSL,
@@ -41,6 +42,7 @@ enum class ColorGradingTab {
 
 @Composable
 private fun ColorGradingTab.displayLabel(): String = when (this) {
+    ColorGradingTab.FILTERS -> stringResource(R.string.color_tab_filters)
     ColorGradingTab.WHEELS -> stringResource(R.string.color_tab_wheels)
     ColorGradingTab.CURVES -> stringResource(R.string.color_tab_curves)
     ColorGradingTab.HSL -> stringResource(R.string.color_tab_hsl)
@@ -56,10 +58,15 @@ fun ColorGradingPanel(
     onDragStarted: () -> Unit = {},
     onDragEnded: () -> Unit = {},
     onLutImport: () -> Unit,
-    onClose: () -> Unit
+    onClose: () -> Unit,
+    hasSelectedClip: Boolean = false,
+    onApplyFilterPreset: (com.ruakstudio.arkeditor.engine.ArkFilterPreset) -> Unit = {},
+    onApplyFilterPresetToAll: (com.ruakstudio.arkeditor.engine.ArkFilterPreset) -> Unit = {},
+    onResetFilterEffects: () -> Unit = {},
+    onSetFilterBypass: (Boolean) -> Unit = {},
 ) {
     val semanticColors = LocalClearCutColors.current
-    var activeTab by remember { mutableStateOf(ColorGradingTab.WHEELS) }
+    var activeTab by remember { mutableStateOf(ColorGradingTab.FILTERS) }
 
     PremiumEditorPanel(
         title = stringResource(R.string.color_grading_title),
@@ -176,6 +183,13 @@ fun ColorGradingPanel(
         Spacer(modifier = Modifier.height(12.dp))
 
         when (activeTab) {
+            ColorGradingTab.FILTERS -> ArkFiltersContent(
+                hasSelectedClip = hasSelectedClip,
+                onApplyPreset = onApplyFilterPreset,
+                onApplyPresetToAll = onApplyFilterPresetToAll,
+                onResetFilters = onResetFilterEffects,
+                onSetBypass = onSetFilterBypass
+            )
             ColorGradingTab.WHEELS -> ColorWheelsContent(colorGrade, onColorGradeChanged, onDragStarted, onDragEnded)
             ColorGradingTab.CURVES -> CurvesContent(colorGrade, onColorGradeChanged, onDragStarted, onDragEnded)
             ColorGradingTab.HSL -> HslContent(colorGrade, onColorGradeChanged, onDragStarted, onDragEnded)
@@ -886,6 +900,157 @@ private fun LutContent(
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun ArkFiltersContent(
+    hasSelectedClip: Boolean,
+    onApplyPreset: (com.ruakstudio.arkeditor.engine.ArkFilterPreset) -> Unit,
+    onApplyPresetToAll: (com.ruakstudio.arkeditor.engine.ArkFilterPreset) -> Unit,
+    onResetFilters: () -> Unit,
+    onSetBypass: (Boolean) -> Unit,
+) {
+    val semanticColors = LocalClearCutColors.current
+    var selectedCategory by remember { mutableStateOf<String?>(null) }
+    var activePreset by remember { mutableStateOf<com.ruakstudio.arkeditor.engine.ArkFilterPreset?>(null) }
+    var bypassActive by remember { mutableStateOf(false) }
+
+    val categories = remember {
+        com.ruakstudio.arkeditor.engine.ArkFilterPresets.all.map { it.category }.distinct()
+    }
+    val visiblePresets = remember(selectedCategory) {
+        val all = com.ruakstudio.arkeditor.engine.ArkFilterPresets.all
+        if (selectedCategory == null) all else all.filter { it.category == selectedCategory }
+    }
+
+    LaunchedEffect(hasSelectedClip) {
+        if (!hasSelectedClip && bypassActive) {
+            bypassActive = false
+        }
+    }
+
+    Column(
+        modifier = Modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        PremiumPanelCard(accent = ClearCutAccents.Green) {
+            Text(
+                text = stringResource(R.string.filters_title),
+                style = MaterialTheme.typography.titleMedium,
+                color = semanticColors.text
+            )
+            Text(
+                text = stringResource(R.string.filters_subtitle),
+                style = MaterialTheme.typography.bodySmall,
+                color = semanticColors.subtext
+            )
+            Spacer(modifier = Modifier.height(8.dp))
+
+            FlowRow(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                OutlinedButton(
+                    enabled = hasSelectedClip,
+                    onClick = {
+                        val next = !bypassActive
+                        bypassActive = next
+                        onSetBypass(next)
+                    },
+                    shape = RoundedCornerShape(10.dp),
+                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp)
+                ) {
+                    Text(
+                        if (bypassActive) stringResource(R.string.filters_before_after_on)
+                        else stringResource(R.string.filters_before_after_off)
+                    )
+                }
+                OutlinedButton(
+                    enabled = activePreset != null,
+                    onClick = {
+                        val preset = activePreset ?: return@OutlinedButton
+                        bypassActive = false
+                        onApplyPresetToAll(preset)
+                    },
+                    shape = RoundedCornerShape(10.dp),
+                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp)
+                ) {
+                    Text(stringResource(R.string.filters_apply_all))
+                }
+                TextButton(
+                    enabled = hasSelectedClip,
+                    onClick = {
+                        bypassActive = false
+                        activePreset = null
+                        onResetFilters()
+                    }
+                ) {
+                    Text(stringResource(R.string.filters_reset))
+                }
+            }
+
+            Spacer(modifier = Modifier.height(8.dp))
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                FilterChip(
+                    selected = selectedCategory == null,
+                    onClick = { selectedCategory = null },
+                    label = { Text(stringResource(R.string.filters_all)) }
+                )
+                categories.forEach { cat ->
+                    FilterChip(
+                        selected = selectedCategory == cat,
+                        onClick = { selectedCategory = cat },
+                        label = { Text(cat) }
+                    )
+                }
+            }
+
+            Spacer(modifier = Modifier.height(10.dp))
+            FlowRow(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                visiblePresets.forEach { preset ->
+                    val isSelected = activePreset?.id == preset.id
+                    Surface(
+                        color = if (isSelected) ClearCutAccents.Green.copy(alpha = 0.2f) else semanticColors.panelRaised,
+                        shape = RoundedCornerShape(10.dp),
+                        border = BorderStroke(
+                            1.dp,
+                            if (isSelected) ClearCutAccents.Green.copy(alpha = 0.65f) else semanticColors.cardStroke
+                        ),
+                        modifier = Modifier.clickable(enabled = hasSelectedClip) {
+                            bypassActive = false
+                            activePreset = preset
+                            onApplyPreset(preset)
+                        }
+                    ) {
+                        Column(
+                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                            verticalArrangement = Arrangement.spacedBy(2.dp)
+                        ) {
+                            Text(
+                                text = preset.name,
+                                style = MaterialTheme.typography.labelLarge,
+                                color = if (isSelected) ClearCutAccents.Green else semanticColors.text
+                            )
+                            Text(
+                                text = preset.category,
+                                style = MaterialTheme.typography.labelSmall,
+                                color = semanticColors.subtext
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
 @Composable
 private fun ColorGradingTabChip(
     tab: ColorGradingTab,
@@ -894,6 +1059,7 @@ private fun ColorGradingTabChip(
 ) {
     val semanticColors = LocalClearCutColors.current
     val accent = when (tab) {
+        ColorGradingTab.FILTERS -> ClearCutAccents.Green
         ColorGradingTab.WHEELS -> ClearCutAccents.Peach
         ColorGradingTab.CURVES -> ClearCutAccents.Sapphire
         ColorGradingTab.HSL -> ClearCutAccents.Mauve

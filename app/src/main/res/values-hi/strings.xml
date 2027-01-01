@@ -10,4 +10,30 @@
     <string name="shortcut_new_project_long">नया वीडियो प्रोजेक्ट बनाएँ</string>
     <string name="shortcut_recent_short">हाल के प्रोजेक्ट</string>
     <string name="shortcut_recent_long">सबसे नया प्रोजेक्ट खोलें</string>
+
+    <!-- ARK Editor Phase 5/5B controls -->
+    <string name="color_tab_filters">फ़िल्टर</string>
+    <string name="filters_title">32 फ़िल्टर प्रीसेट</string>
+    <string name="filters_subtitle">असली Adjust पैरामीटर — बदलें, तुलना करें या सभी क्लिप पर लगाएँ।</string>
+    <string name="filters_all">सभी</string>
+    <string name="filters_before_after_on">ओरिजिनल</string>
+    <string name="filters_before_after_off">पहले/बाद में</string>
+    <string name="filters_apply_all">सभी पर लगाएँ</string>
+    <string name="filters_reset">रीसेट</string>
+    <string name="filters_applied_toast">फ़िल्टर लगाया गया: %1$s</string>
+    <string name="filters_applied_all_toast">%1$s को %2$d क्लिप पर लगाया गया</string>
+    <string name="mixer_voice_effects_title">वॉइस इफ़ेक्ट्स</string>
+    <string name="mixer_voice_effects_clear">FX हटाएँ</string>
+    <string name="mixer_voice_effect_applied_toast">वॉइस इफ़ेक्ट लगाया गया: %1$s</string>
+    <string name="audio_sfx_title">इन-बिल्ट साउंड इफ़ेक्ट्स</string>
+    <string name="audio_sfx_subtitle">8 ओरिजिनल सिंथेसाइज़्ड WAV इफ़ेक्ट्स (बिना कॉपीराइट ऑडियो)।</string>
+    <string name="audio_sfx_added_toast">SFX जोड़ा गया: %1$s</string>
+    <string name="crop_frame_title">फ़्रेम क्रॉप और स्ट्रेटन</string>
+    <string name="crop_frame_subtitle">फ़्रेम के अंदर ज़ूम, सीधा और पैन करें।</string>
+    <string name="crop_frame_zoom">ज़ूम</string>
+    <string name="crop_frame_straighten">स्ट्रेटन</string>
+    <string name="crop_frame_pan_x">पैन X</string>
+    <string name="crop_frame_pan_y">पैन Y</string>
+    <string name="crop_frame_reset">फ़्रेम रीसेट</string>
+    <string name="crop_frame_select_clip">ज़ूम और एंगल बदलने के लिए क्लिप चुनें।</string>
 </resources>

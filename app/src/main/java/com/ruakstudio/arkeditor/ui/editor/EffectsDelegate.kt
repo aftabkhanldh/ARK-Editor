@@ -2,7 +2,10 @@ package com.ruakstudio.arkeditor.ui.editor
 
 import android.content.Context
 import com.ruakstudio.arkeditor.R
+import com.ruakstudio.arkeditor.engine.ArkFilterPreset
 import com.ruakstudio.arkeditor.model.Effect
+import com.ruakstudio.arkeditor.model.EffectType
+import com.ruakstudio.arkeditor.model.TrackType
 import com.ruakstudio.arkeditor.model.Transition
 import com.ruakstudio.arkeditor.model.TransitionEasing
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -147,6 +150,77 @@ class EffectsDelegate(
         saveProject()
     }
 
+    fun applyArkFilterPreset(clipId: String, preset: ArkFilterPreset) {
+        val target = stateFlow.value.tracks.flatMap { it.clips }.firstOrNull { it.id == clipId } ?: return
+        saveUndoState("Apply filter ${preset.name}")
+        val newEffects = preset.toEffects().map { it.copy(id = UUID.randomUUID().toString()) }
+        stateFlow.update { state ->
+            state.copy(tracks = state.tracks.map { track ->
+                track.copy(clips = track.clips.map { clip ->
+                    if (clip.id == target.id) {
+                        val retained = clip.effects.filterNot { it.type in ARK_FILTER_EFFECT_TYPES }
+                        clip.copy(effects = retained + newEffects)
+                    } else clip
+                })
+            })
+        }
+        showToast(appContext.getString(R.string.filters_applied_toast, preset.name))
+        updatePreview()
+        saveProject()
+    }
+
+    fun applyArkFilterPresetToAll(preset: ArkFilterPreset) {
+        var appliedCount = 0
+        saveUndoState("Apply filter ${preset.name} to all")
+        stateFlow.update { state ->
+            state.copy(tracks = state.tracks.map { track ->
+                if (track.type == TrackType.VIDEO || track.type == TrackType.OVERLAY) {
+                    track.copy(clips = track.clips.map { clip ->
+                        appliedCount++
+                        val retained = clip.effects.filterNot { it.type in ARK_FILTER_EFFECT_TYPES }
+                        val fresh = preset.toEffects().map { it.copy(id = UUID.randomUUID().toString()) }
+                        clip.copy(effects = retained + fresh)
+                    })
+                } else track
+            })
+        }
+        if (appliedCount > 0) {
+            showToast(appContext.getString(R.string.filters_applied_all_toast, preset.name, appliedCount))
+            updatePreview()
+            saveProject()
+        }
+    }
+
+    fun resetArkFilterEffects(clipId: String) {
+        saveUndoState("Reset filters")
+        stateFlow.update { state ->
+            state.copy(tracks = state.tracks.map { track ->
+                track.copy(clips = track.clips.map { clip ->
+                    if (clip.id == clipId) {
+                        clip.copy(effects = clip.effects.filterNot { it.type in ARK_FILTER_EFFECT_TYPES })
+                    } else clip
+                })
+            })
+        }
+        updatePreview()
+        saveProject()
+    }
+
+    fun setArkFilterBypass(clipId: String, bypass: Boolean) {
+        stateFlow.update { state ->
+            state.copy(tracks = state.tracks.map { track ->
+                track.copy(clips = track.clips.map { clip ->
+                    if (clip.id == clipId) {
+                        clip.copy(effects = clip.effects.map { e ->
+                            if (e.type in ARK_FILTER_EFFECT_TYPES) e.copy(enabled = !bypass) else e
+                        })
+                    } else clip
+                })
+            })
+        }
+        updatePreview()
+    }
+
     // --- Transitions ---
     fun setTransition(clipId: String, transition: Transition?, edge: TransitionEdge = TransitionEdge.HEAD) {
         saveUndoState("Set transition")
@@ -218,5 +292,24 @@ class EffectsDelegate(
     }
 
     enum class TransitionEdge { HEAD, TAIL }
+
+    private companion object {
+        val ARK_FILTER_EFFECT_TYPES = setOf(
+            EffectType.EXPOSURE,
+            EffectType.CONTRAST,
+            EffectType.HIGHLIGHTS,
+            EffectType.SHADOWS,
+            EffectType.WHITES,
+            EffectType.BLACKS,
+            EffectType.SATURATION,
+            EffectType.VIBRANCE,
+            EffectType.TEMPERATURE,
+            EffectType.TINT,
+            EffectType.SHARPEN,
+            EffectType.FADE,
+            EffectType.VIGNETTE,
+            EffectType.FILM_GRAIN,
+        )
+    }
 
 }

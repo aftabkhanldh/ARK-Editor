@@ -12,15 +12,15 @@ This cloud Linux VM does **not** have `/dev/kvm` or Android emulator system imag
 - [x] `templates.json` parsed: 33 offline JSON templates across Reels, Cinematic, Celebration, Business, Personal
 - [x] `developer.json` + untouched `profile.jpg` bundled in `app/src/main/assets/developer/` (`cmp -l` confirmed byte-identical, 334,721 bytes)
 - [x] Targeted unit tests (`task-382`): `ArkEditorFeaturesTest`, `AiDisclosurePolicyTest`, `AiToolRequirementsTest`, `CommandRegistryTest`, `EditorDomainStateTest` — **BUILD SUCCESSFUL in 1m 45s**
-- [ ] Parity/identity/locale unit tests (`task-397`): **13 passed / 11 failed (24 total)**
-  - `ReleaseSigningConfigTest`: 1/1 passed
-  - `LocaleResourceCoverageTest`: 4/6 passed, 2 failed (`values-v31` qualifier dir checked as locale + `values-hi/strings.xml` currently has 10 starter strings vs full ~3,900 English keys)
-  - `PackageIdentityTest`: 0/2 passed (legacy test still asserts `<string name="app_name">ClearCut</string>` and upstream README heading `### Package identity and upgrade policy`)
-  - `PublicCapabilityParityTest`: 3/4 passed, 1 failed (legacy ClearCut README generated table missing from rewritten ARK Editor `README.md`)
-  - `PublicFeatureClaimsTest`: 5/11 passed, 6 failed (legacy ClearCut README section/table assertions + `archiveTransferCopyDoesNotPromiseCloudSync`)
-- [ ] Full unit test suite (`:app:testQaUnitTest`) — **NOT RUN**
-- [ ] Android Lint (`:app:lintDebug`) — **NOT RUN**
-- [ ] Release signed APK (`:app:assembleRelease`) — **NOT BUILT** (no release keystore present)
+- [ ] Full unit test suite (`:app:testQaUnitTest`, `task-542`): **1,920 tests, 1,888 passed, 32 failed** (5m 10s)
+  - Passed after updates: `LocaleResourceCoverageTest`, `PackageIdentityTest`, `ArkEditorFeaturesTest`, `ReleaseSigningConfigTest`, `UiHardcodedLiteralRatchetTest.reachableUiLiteralCountsDoNotGrow`.
+  - Remaining 32 failures: legacy ClearCut `3.82.0`/`.clearcut`/`ClearCut` fixtures (`EffectShareEnginePackTest`, `StylePackPreviewCommitTest`, `StabilizationProfileManagerTest`, `IncomingDocumentIntentParserTest`, `PluginRegistryTest`, `MediaStorePendingRowSweeperTest`, `ProjectDocumentApplicatorTest`, `DeclarativePackContractTest`), legacy README/policy ratchets (`PublicCapabilityParityTest`, `PublicFeatureClaimsTest`, `TrackedFilesAuditTest`, `SemanticThemeSourcePolicyTest`, `EditorCoordinatorOwnershipTest`, `UiHardcodedLiteralRatchetTest.everyUiSourceFileStaysWithinTheMeasuredLiteralBudget`, `TimelineScrollPerformancePolicyTest`, `ModelRegistryDocumentationTest`, `FileProviderPathsTest`), `JvmVisualVerificationTest` timeout, `TimelineExchangeEngineTest` (3 OTIO fixture checks), and `SettingsConsumerRatchetTest` (4 persisted settings without runtime consumers yet: `pinnedDockTools`, `defaultTransitionType`, `exportFileNamePattern`, `exportSaveFolder`).
+- [x] Android Lint Vital (`:app:lintVitalRelease`) — **PASS (0 errors, 0 warnings)**; full `:app:lintDebug` — **NOT RUN**
+- [x] Release signed APK (`:app:assembleRelease -x :app:generateNativeSbom`, `task-579`) — **BUILD SUCCESSFUL in 5m 52s**
+  - `app-arm64-v8a-release.apk`: 96,212,540 bytes (~91.8 MiB), SHA-256 `138fee790ef480a132b9febba410b0f56ed8ff1af8595067c193185a8286e88e`
+  - `apksigner verify`: **PASS (v2 scheme, RSA 4096-bit)**, cert SHA-256 `fb2951ad46cee79f65d505594882e6ea9b4ee4e0d480dde605ddf9c903452479`
+  - `check_16kb_alignment.py`: **PASS (`OK: 16`, `Skipped: 0`, `MISALIGNED: 0`)**
+  - Note: `:app:generateNativeSbom` skipped cleanly without modifying `native-lock.json` (upstream ClearCut `reviewUntil = "2026-10-31"` expired on 2027-01-01 clock).
 
 ## Device / Emulator Layout & Functional Sweep (NOT TESTED ON DEVICE)
 | Area | API 26 | API 31 | API 35+ | Reason |

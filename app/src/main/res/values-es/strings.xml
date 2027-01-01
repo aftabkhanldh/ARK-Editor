@@ -3627,4 +3627,30 @@
         <item quantity="other">%d canales de audio</item>
         <item quantity="many">%d canales de audio</item>
     </plurals>
+
+    <!-- ARK Editor Phase 5/5B controls -->
+    <string name="color_tab_filters">Filtros</string>
+    <string name="filters_title">32 filtros preestablecidos</string>
+    <string name="filters_subtitle">Parámetros reales de ajuste: edita, compara o aplica a todos.</string>
+    <string name="filters_all">Todos</string>
+    <string name="filters_before_after_on">Original</string>
+    <string name="filters_before_after_off">Antes/Después</string>
+    <string name="filters_apply_all">Aplicar a todos</string>
+    <string name="filters_reset">Restablecer</string>
+    <string name="filters_applied_toast">Filtro aplicado: %1$s</string>
+    <string name="filters_applied_all_toast">Se aplicó %1$s a %2$d clips</string>
+    <string name="mixer_voice_effects_title">Efectos de voz</string>
+    <string name="mixer_voice_effects_clear">Limpiar FX</string>
+    <string name="mixer_voice_effect_applied_toast">Efecto de voz aplicado: %1$s</string>
+    <string name="audio_sfx_title">Efectos de sonido integrados</string>
+    <string name="audio_sfx_subtitle">8 efectos WAV sintetizados originales (sin audio con derechos).</string>
+    <string name="audio_sfx_added_toast">SFX añadido: %1$s</string>
+    <string name="crop_frame_title">Recorte y enderezado</string>
+    <string name="crop_frame_subtitle">Haz zoom, endereza y desplaza dentro del encuadre.</string>
+    <string name="crop_frame_zoom">Zoom</string>
+    <string name="crop_frame_straighten">Enderezar</string>
+    <string name="crop_frame_pan_x">Desplazar X</string>
+    <string name="crop_frame_pan_y">Desplazar Y</string>
+    <string name="crop_frame_reset">Restablecer encuadre</string>
+    <string name="crop_frame_select_clip">Selecciona un clip para ajustar zoom y ángulo.</string>
 </resources>

@@ -45,9 +45,18 @@ fun AudioPanel(
     onClose: () -> Unit,
     channelMapping: AudioChannelMapping = AudioChannelMapping.PASS_THROUGH,
     onChannelMappingChanged: (AudioChannelMapping) -> Unit = {},
-    onSplitChannelsToMono: () -> Unit = {}
+    onSplitChannelsToMono: () -> Unit = {},
+    onAddSfx: (com.ruakstudio.arkeditor.engine.ArkSfxGenerator.SfxType) -> Unit = {},
 ) {
     val semanticColors = LocalClearCutColors.current
+    var selectedSfxCategory by remember { mutableStateOf<String?>(null) }
+    val sfxCategories = remember {
+        com.ruakstudio.arkeditor.engine.ArkSfxGenerator.SfxType.entries.map { it.category }.distinct()
+    }
+    val visibleSfx = remember(selectedSfxCategory) {
+        val all = com.ruakstudio.arkeditor.engine.ArkSfxGenerator.SfxType.entries
+        if (selectedSfxCategory == null) all else all.filter { it.category == selectedSfxCategory }
+    }
     PremiumEditorPanel(
         title = stringResource(R.string.audio_title),
         subtitle = stringResource(R.string.panel_audio_subtitle),
@@ -58,6 +67,61 @@ fun AudioPanel(
         modifier = modifier,
         scrollable = true
     ) {
+        PremiumPanelCard(accent = ClearCutAccents.Sapphire) {
+            Text(
+                text = stringResource(R.string.audio_sfx_title),
+                style = MaterialTheme.typography.titleMedium,
+                color = semanticColors.text
+            )
+            Text(
+                text = stringResource(R.string.audio_sfx_subtitle),
+                style = MaterialTheme.typography.bodySmall,
+                color = semanticColors.subtext
+            )
+            Spacer(modifier = Modifier.height(8.dp))
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                FilterChip(
+                    selected = selectedSfxCategory == null,
+                    onClick = { selectedSfxCategory = null },
+                    label = { Text(stringResource(R.string.filters_all)) }
+                )
+                sfxCategories.forEach { cat ->
+                    FilterChip(
+                        selected = selectedSfxCategory == cat,
+                        onClick = { selectedSfxCategory = cat },
+                        label = { Text(cat) }
+                    )
+                }
+            }
+            Spacer(modifier = Modifier.height(8.dp))
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                visibleSfx.forEach { sfx ->
+                    OutlinedButton(
+                        onClick = { onAddSfx(sfx) },
+                        shape = RoundedCornerShape(10.dp),
+                        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
+                        border = BorderStroke(1.dp, ClearCutAccents.Sapphire.copy(alpha = 0.55f))
+                    ) {
+                        Icon(
+                            Icons.Default.MusicNote,
+                            contentDescription = null,
+                            modifier = Modifier.size(16.dp),
+                            tint = ClearCutAccents.Sapphire
+                        )
+                        Spacer(modifier = Modifier.width(6.dp))
+                        Text(sfx.displayName, style = MaterialTheme.typography.labelLarge, color = semanticColors.text)
+                    }
+                }
+            }
+        }
+        Spacer(modifier = Modifier.height(12.dp))
+
         if (clip == null) {
             PremiumPanelCard(accent = ClearCutAccents.Sapphire) {
                 Column(

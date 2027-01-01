@@ -1794,6 +1794,12 @@ class EditorViewModel @Inject constructor(
     fun removeEffect(clipId: String, effectId: String) = effectsDelegate.removeEffect(clipId, effectId)
     fun copyEffects() = effectsDelegate.copyEffects()
     fun pasteEffects() = effectsDelegate.pasteEffects()
+    fun applyArkFilterPreset(clipId: String, preset: com.ruakstudio.arkeditor.engine.ArkFilterPreset) =
+        effectsDelegate.applyArkFilterPreset(clipId, preset)
+    fun applyArkFilterPresetToAll(preset: com.ruakstudio.arkeditor.engine.ArkFilterPreset) =
+        effectsDelegate.applyArkFilterPresetToAll(preset)
+    fun resetArkFilterEffects(clipId: String) = effectsDelegate.resetArkFilterEffects(clipId)
+    fun setArkFilterBypass(clipId: String, bypass: Boolean) = effectsDelegate.setArkFilterBypass(clipId, bypass)
     fun setTransition(clipId: String, transition: Transition?) = effectsDelegate.setTransition(clipId, transition)
     fun beginTransitionDurationChange() = effectsDelegate.beginTransitionDurationChange()
     fun setTransitionDuration(clipId: String, durationMs: Long) = effectsDelegate.setTransitionDuration(clipId, durationMs)
@@ -2361,6 +2367,54 @@ class EditorViewModel @Inject constructor(
     fun addTrackAudioEffect(trackId: String, type: AudioEffectType) = audioMixerDelegate.addTrackAudioEffect(trackId, type)
     fun removeTrackAudioEffect(trackId: String, effectId: String) = audioMixerDelegate.removeTrackAudioEffect(trackId, effectId)
     fun updateTrackAudioEffectParam(trackId: String, effectId: String, param: String, value: Float) = audioMixerDelegate.updateTrackAudioEffectParam(trackId, effectId, param, value)
+    fun applyVoiceEffectPreset(trackId: String, preset: com.ruakstudio.arkeditor.engine.ArkVoiceEffectPreset) =
+        audioMixerDelegate.applyVoiceEffectPreset(trackId, preset)
+    fun clearTrackAudioEffects(trackId: String) = audioMixerDelegate.clearTrackAudioEffects(trackId)
+    fun addSynthesizedSfx(type: com.ruakstudio.arkeditor.engine.ArkSfxGenerator.SfxType) {
+        viewModelScope.launch {
+            val file = try {
+                withContext(Dispatchers.IO) {
+                    com.ruakstudio.arkeditor.engine.ArkSfxGenerator.materialize(appContext, type)
+                }
+            } catch (e: Exception) {
+                com.ruakstudio.arkeditor.engine.AppLog.e("EditorViewModel", "Failed to synthesize SFX ${type.id}", e)
+                showToast(text(R.string.editor_media_read_failed_toast))
+                return@launch
+            }
+            val durationMs = type.durationMs.toLong().coerceAtLeast(50L)
+            val uri = android.net.Uri.fromFile(file)
+            saveUndoState("Add SFX ${type.displayName}")
+            val s = _state.value
+            val audioTrack = s.tracks.firstOrNull { it.type == TrackType.AUDIO }
+                ?: Track(type = TrackType.AUDIO, index = s.tracks.size)
+            val desiredStart = _playheadMs.value.coerceAtLeast(0L)
+            val overlappingEnd = audioTrack.clips
+                .filter { it.timelineStartMs < desiredStart + durationMs && it.timelineEndMs > desiredStart }
+                .maxOfOrNull { it.timelineEndMs }
+            val startMs = overlappingEnd ?: desiredStart
+            val clip = Clip(
+                id = UUID.randomUUID().toString(),
+                sourceUri = uri,
+                sourceDurationMs = durationMs,
+                timelineStartMs = startMs,
+                trimEndMs = durationMs,
+            )
+            _state.update { current ->
+                val baseTracks = if (current.tracks.any { it.id == audioTrack.id }) {
+                    current.tracks
+                } else {
+                    current.tracks + audioTrack
+                }
+                val updatedTracks = baseTracks.map { t ->
+                    if (t.id == audioTrack.id) t.copy(clips = (t.clips + clip).sortedBy { it.timelineStartMs }) else t
+                }
+                recalculateDuration(current.copy(tracks = updatedTracks))
+            }
+            rebuildTimeline()
+            saveProject()
+            showToast(text(R.string.audio_sfx_added_toast, type.displayName))
+        }
+    }
     fun detectBeats() = audioMixerDelegate.detectBeats()
 
     // --- Keyframe Editor ---

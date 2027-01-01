@@ -2,6 +2,7 @@ package com.ruakstudio.arkeditor.ui.editor
 
 import android.content.Context
 import com.ruakstudio.arkeditor.R
+import com.ruakstudio.arkeditor.engine.ArkVoiceEffectPreset
 import com.ruakstudio.arkeditor.engine.AudioMasteringEngine
 import com.ruakstudio.arkeditor.engine.BeatDetectionEngine
 import com.ruakstudio.arkeditor.engine.LoudnessEngine
@@ -256,6 +257,41 @@ class AudioMixerDelegate(
         refreshPreview()
         saveProject()
         return true
+    }
+
+    fun applyVoiceEffectPreset(trackId: String, preset: ArkVoiceEffectPreset): Boolean {
+        val targetTrack = stateFlow.value.tracks.firstOrNull { it.id == trackId } ?: run {
+            showToast(text(R.string.audio_track_not_found))
+            return false
+        }
+        if (targetTrack.type != TrackType.AUDIO && targetTrack.type != TrackType.VIDEO) {
+            showToast(text(R.string.audio_mastering_audio_video_only))
+            return false
+        }
+        saveUndoState("Apply voice effect ${preset.name}")
+        val chain = preset.effects.map { it.copy(id = java.util.UUID.randomUUID().toString()) }
+        stateFlow.update { s ->
+            s.copy(tracks = s.tracks.map { track ->
+                if (track.id == trackId) track.copy(audioEffects = chain) else track
+            })
+        }
+        showToast(text(R.string.mixer_voice_effect_applied_toast, preset.name))
+        refreshPreview()
+        saveProject()
+        return true
+    }
+
+    fun clearTrackAudioEffects(trackId: String) {
+        val targetTrack = stateFlow.value.tracks.firstOrNull { it.id == trackId } ?: return
+        if (targetTrack.audioEffects.isEmpty()) return
+        saveUndoState("Clear audio effects")
+        stateFlow.update { s ->
+            s.copy(tracks = s.tracks.map { track ->
+                if (track.id == trackId) track.copy(audioEffects = emptyList()) else track
+            })
+        }
+        refreshPreview()
+        saveProject()
     }
 
     fun detectBeats() {

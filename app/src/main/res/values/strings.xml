@@ -3902,4 +3902,30 @@
         <item quantity="other">%d audio channels</item>
         <item quantity="many">%d audio channels</item>
     </plurals>
+
+    <!-- ARK Editor Phase 5/5B controls -->
+    <string name="color_tab_filters">Filters</string>
+    <string name="filters_title">32 Filter Presets</string>
+    <string name="filters_subtitle">Real Adjust parameters — tweak, compare, or apply to all clips.</string>
+    <string name="filters_all">All</string>
+    <string name="filters_before_after_on">Original</string>
+    <string name="filters_before_after_off">Before/After</string>
+    <string name="filters_apply_all">Apply to all</string>
+    <string name="filters_reset">Reset</string>
+    <string name="filters_applied_toast">Applied filter: %1$s</string>
+    <string name="filters_applied_all_toast">Applied %1$s to %2$d clips</string>
+    <string name="mixer_voice_effects_title">Voice Effects</string>
+    <string name="mixer_voice_effects_clear">Clear FX</string>
+    <string name="mixer_voice_effect_applied_toast">Applied %1$s voice effect</string>
+    <string name="audio_sfx_title">Built-in Sound Effects</string>
+    <string name="audio_sfx_subtitle">8 original synthesized WAV effects (zero copyrighted audio).</string>
+    <string name="audio_sfx_added_toast">Added SFX: %1$s</string>
+    <string name="crop_frame_title">Frame Crop &amp; Straighten</string>
+    <string name="crop_frame_subtitle">Zoom, straighten, and pan inside the frame.</string>
+    <string name="crop_frame_zoom">Zoom</string>
+    <string name="crop_frame_straighten">Straighten</string>
+    <string name="crop_frame_pan_x">Pan X</string>
+    <string name="crop_frame_pan_y">Pan Y</string>
+    <string name="crop_frame_reset">Reset Frame</string>
+    <string name="crop_frame_select_clip">Select a clip to adjust zoom and straighten.</string>
 </resources>

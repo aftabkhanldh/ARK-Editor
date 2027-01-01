@@ -1350,7 +1350,12 @@ fun CropPanel(
     onCropSelected: (AspectRatio) -> Unit,
     currentAspect: AspectRatio,
     onClose: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    selectedClip: Clip? = null,
+    onTransformDragStarted: () -> Unit = {},
+    onTransformDragEnded: () -> Unit = {},
+    onTransformChanged: (Float, Float, Float, Float, Float) -> Unit = { _, _, _, _, _ -> },
+    onResetFrame: () -> Unit = {},
 ) {
     val semanticColors = LocalClearCutColors.current
     PremiumEditorPanel(
@@ -1418,6 +1423,88 @@ fun CropPanel(
                         )
                     }
                 }
+            }
+        }
+
+        Spacer(modifier = Modifier.height(12.dp))
+
+        PremiumPanelCard(accent = ClearCutAccents.Mauve) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = stringResource(R.string.crop_frame_title),
+                        color = semanticColors.text,
+                        style = MaterialTheme.typography.titleMedium
+                    )
+                    Text(
+                        text = stringResource(R.string.crop_frame_subtitle),
+                        color = semanticColors.subtext,
+                        style = MaterialTheme.typography.bodySmall
+                    )
+                }
+                if (selectedClip != null) {
+                    TextButton(onClick = onResetFrame) {
+                        Text(stringResource(R.string.crop_frame_reset))
+                    }
+                }
+            }
+            if (selectedClip == null) {
+                Spacer(modifier = Modifier.height(6.dp))
+                Text(
+                    text = stringResource(R.string.crop_frame_select_clip),
+                    color = semanticColors.subtext,
+                    style = MaterialTheme.typography.bodyMedium
+                )
+            } else {
+                Spacer(modifier = Modifier.height(8.dp))
+                EffectSlider(
+                    label = stringResource(R.string.crop_frame_zoom),
+                    value = selectedClip.scaleX.coerceIn(1f, 3f),
+                    min = 1f,
+                    max = 3f,
+                    onDragStarted = onTransformDragStarted,
+                    onDragEnded = onTransformDragEnded,
+                    onValueChange = { z ->
+                        onTransformChanged(selectedClip.positionX, selectedClip.positionY, z, z, selectedClip.rotation)
+                    }
+                )
+                EffectSlider(
+                    label = stringResource(R.string.crop_frame_straighten),
+                    value = selectedClip.rotation.coerceIn(-45f, 45f),
+                    min = -45f,
+                    max = 45f,
+                    onDragStarted = onTransformDragStarted,
+                    onDragEnded = onTransformDragEnded,
+                    onValueChange = { angle ->
+                        onTransformChanged(selectedClip.positionX, selectedClip.positionY, selectedClip.scaleX, selectedClip.scaleY, angle)
+                    }
+                )
+                EffectSlider(
+                    label = stringResource(R.string.crop_frame_pan_x),
+                    value = selectedClip.positionX.coerceIn(-1f, 1f),
+                    min = -1f,
+                    max = 1f,
+                    onDragStarted = onTransformDragStarted,
+                    onDragEnded = onTransformDragEnded,
+                    onValueChange = { px ->
+                        onTransformChanged(px, selectedClip.positionY, selectedClip.scaleX, selectedClip.scaleY, selectedClip.rotation)
+                    }
+                )
+                EffectSlider(
+                    label = stringResource(R.string.crop_frame_pan_y),
+                    value = selectedClip.positionY.coerceIn(-1f, 1f),
+                    min = -1f,
+                    max = 1f,
+                    onDragStarted = onTransformDragStarted,
+                    onDragEnded = onTransformDragEnded,
+                    onValueChange = { py ->
+                        onTransformChanged(selectedClip.positionX, py, selectedClip.scaleX, selectedClip.scaleY, selectedClip.rotation)
+                    }
+                )
             }
         }
     }

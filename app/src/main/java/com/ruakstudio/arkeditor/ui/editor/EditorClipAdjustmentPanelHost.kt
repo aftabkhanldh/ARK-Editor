@@ -61,7 +61,18 @@ fun BoxScope.EditorClipAdjustmentPanelHost(
         CropPanel(
             currentAspect = state.project.aspectRatio,
             onCropSelected = { ratio -> viewModel.updateProjectAspect(ratio) },
-            onClose = viewModel::hideCropPanel
+            onClose = viewModel::hideCropPanel,
+            selectedClip = selectedClip,
+            onTransformDragStarted = viewModel::beginTransformChange,
+            onTransformDragEnded = viewModel::endTransformChange,
+            onTransformChanged = { px, py, sx, sy, rot ->
+                val clipId = selectedClip?.id ?: return@CropPanel
+                viewModel.setClipTransform(clipId, px, py, sx, sy, rot)
+            },
+            onResetFrame = {
+                val clipId = selectedClip?.id ?: return@CropPanel
+                viewModel.resetClipTransform(clipId)
+            }
         )
     }
 
@@ -113,7 +124,18 @@ fun BoxScope.EditorClipAdjustmentPanelHost(
                 onDragStarted = viewModel::beginColorGradeAdjust,
                 onDragEnded = viewModel::endColorGradeAdjust,
                 onLutImport = viewModel::importLut,
-                onClose = viewModel::hideColorGrading
+                onClose = viewModel::hideColorGrading,
+                hasSelectedClip = clip != null,
+                onApplyFilterPreset = { preset ->
+                    clip?.id?.let { viewModel.applyArkFilterPreset(it, preset) }
+                },
+                onApplyFilterPresetToAll = viewModel::applyArkFilterPresetToAll,
+                onResetFilterEffects = {
+                    clip?.id?.let { viewModel.resetArkFilterEffects(it) }
+                },
+                onSetFilterBypass = { bypass ->
+                    clip?.id?.let { viewModel.setArkFilterBypass(it, bypass) }
+                }
             )
         }
     }
@@ -144,7 +166,9 @@ fun BoxScope.EditorClipAdjustmentPanelHost(
                 onTrackAudioEffectRemoved = viewModel::removeTrackAudioEffect,
                 onTrackAudioEffectParamChanged = viewModel::updateTrackAudioEffectParam,
                 vuLevels = state.vuLevels,
-                onClose = viewModel::hideAudioMixer
+                onClose = viewModel::hideAudioMixer,
+                onApplyVoiceEffect = viewModel::applyVoiceEffectPreset,
+                onClearAudioEffects = viewModel::clearTrackAudioEffects
             )
         }
     }

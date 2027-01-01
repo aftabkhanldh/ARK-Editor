@@ -14,17 +14,17 @@ Status key:
 | Rotate, flip, transform, PiP | Exists | `EffectBuilder.kt` `MatrixTransformation`, `PipPresetsPanel.kt` |
 | Replace clip (keep duration/effects/keyframes) | Exists | Available via clip replacement/relink workflow (`MediaRelinkProbe`, `EditorViewModel`) |
 | Crop (project aspect ratio) | Exists | Project aspect ratio selector (`9:16`, `16:9`, `1:1`, `4:5`, etc.) |
-| Free frame Crop (drag handles + straighten + keyframes) | Partial / Gap | Project ratio crop and transform scale/pan/rotation exist; dedicated interactive frame-crop handle overlay with straighten angle slider is queued for next device-verified pass |
+| Free frame Crop (zoom, straighten, pan) | Added | `CropPanel` (`ToolPanel.kt`) now includes Zoom (1–3x), Straighten (−45° to +45°), Pan X/Y, and Reset Frame with undo/redo |
 | Canvas background (color/gradient/blur/image) | Partial / Gap | Black/letterbox and fill-frame pan exist; full gradient/blurred-video canvas backing requires multi-pass compositor integration |
 | Clip animations (In / Out / Combo) | Exists (Text) / Partial (Video) | Text `animationIn`/`animationOut` + `wordStaggerMs` exist; clip transitions cover clip-edge motion |
 | Audio mixer, EQ, compressor, denoise, loudness | Exists | `AudioMixerPanel`, `AudioEffectsEngine`, DeepFilterNet 3, EBU R128 |
-| Voice effects (robot, deep, high, echo, reverb, radio, telephone) | Added | `ArkVoiceEffects.kt` mapped onto real `AudioEffect` DSP chains |
-| Extract / detach audio from video | Exists | `AudioEngine.kt` / clip audio extraction flow |
+| Voice effects (robot, deep, high, echo, reverb, radio, telephone) | Added & Wired | `ArkVoiceEffects.kt` wired into `AudioMixerPanel` track effects card + `AudioMixerDelegate.applyVoiceEffectPreset` |
+| Extract / detach audio from video | Exists | `FFmpegEngine.extractAudioToWav`, `splitClipToMonoSources` |
 | Beat detection & snap-to-beat | Exists | `BeatDetectionEngine`, `BeatSyncPanel`, `snapToBeat` setting |
-| Sound effects pack | Added | `ArkSfxGenerator.kt` (8 original synthesized 44.1kHz WAV SFX, zero copyrighted audio) |
+| Sound effects pack | Added & Wired | `ArkSfxGenerator.kt` (8 original synthesized 44.1kHz WAV SFX) wired into `AudioPanel` with category chips & timeline insertion |
 | Stickers with categories | Exists | `StickerPickerPanel.kt` (Emoji, Shapes, Arrows, Social, Custom) |
-| Color Adjust (14 controls + before/after + apply-to-all) | Exists + Expanded | Existing color grading + new `WHITES`, `BLACKS`, `FADE` shaders in `ArkTrendingShaders.kt` |
-| 30+ filter presets | Added | `ArkFilterPresets.kt` (32 parameter-driven presets across Cinematic, Film, Vivid, Moody) |
+| Color Adjust (14 controls + before/after + apply-to-all) | Exists + Expanded | Existing color wheels/curves/HSL/LUT + `WHITES`, `BLACKS`, `FADE` shaders + Before/After & Apply-to-All in `ColorGradingPanel` |
+| 30+ filter presets | Added & Wired | `ArkFilterPresets.kt` (32 presets across Cinematic, Film, Vivid, Moody) wired as default `FILTERS` tab in `ColorGradingPanel` |
 | Retouch (skin smoothing + brightening, off by default) | Added | `EffectType.RETOUCH` bilateral-style GLSL shader in `ArkTrendingShaders.kt` |
 | Chroma key, masks, 18 blend modes, keyframes | Exists | `EffectShaders`, `MaskEditorPanel`, `KeyframeCurveEditor` |
 | Smooth slow motion (frame blending) | Not possible in this round | Removed RIFE AI stub per rules; hardware frame-blending shader pass needs real multi-frame texture ring buffer in Media3 compositor |

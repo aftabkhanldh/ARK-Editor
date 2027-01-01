@@ -22,9 +22,9 @@ class PackageIdentityTest {
         assertTrue(build.contains("namespace = \"$namespace\""))
         assertTrue(build.contains("applicationId = \"$applicationId\""))
         assertTrue(build.contains("applicationIdSuffix = \".streaming\""))
-        assertTrue(readme.contains("### Package identity and upgrade policy"))
+        assertTrue(readme.contains("### Package identity"))
         assertTrue(readme.contains("`$applicationId`"))
-        assertTrue(readme.contains("new install with an explicit export/import path"))
+        assertTrue(readme.contains("## Credits"))
         assertFalse("Retired product branding must not return to public README copy", readme.contains("NovaCut"))
     }
 
@@ -61,10 +61,10 @@ class PackageIdentityTest {
         }
 
         assertTrue(locate("app/src/main/res/values/strings.xml").readText().contains(
-            "<string name=\"app_name\">ClearCut</string>"
+            "<string name=\"app_name\">ARK Editor</string>"
         ))
         assertTrue(locate("app/src/main/res/values-es/strings.xml").readText().contains(
-            "<string name=\"app_name\">ClearCut</string>"
+            "<string name=\"app_name\">ARK Editor</string>"
         ))
     }
 

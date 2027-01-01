@@ -73,7 +73,9 @@ data class AppSettings(
     // change. Off by default; all non-MediaPipe editing works without it.
     val mediaPipeConsentVersion: Int = 0,
     // ARK Editor v1.0 — Liquid Glass, Theme Lab, Layout, Editor, Export, Hub
-    val themePreset: ArkThemePreset = ArkThemePreset.AURORA_GLASS,
+    val themePreset: ArkThemePreset = ArkThemePreset.LIQUID_LIGHT,
+    val liveEngine: ArkLiveEngine = ArkLiveEngine.OFF,
+    val proUnlocked: Boolean = false,
     val accentOverrideHex: String = "",
     val glassIntensity: Float = 0.72f,
     val blurStrength: Float = 0.65f,
@@ -106,7 +108,8 @@ data class AppSettings(
     }
 }
 
-enum class ArkThemePreset { AURORA_GLASS, GOLDEN_HOUR, NEON_REEL }
+enum class ArkLiveEngine { OFF, EDIT_BAY, LENS, SCOPE }
+enum class ArkThemePreset { LIQUID_LIGHT, AURORA_GLASS, GOLDEN_HOUR, NEON_REEL }
 enum class ArkCornerStyle { SOFT, ROUND, SHARP }
 enum class ArkAnimationLevel { FULL, REDUCED, OFF }
 enum class ArkHapticStrength { OFF, LIGHT, MEDIUM, STRONG }
@@ -153,6 +156,9 @@ internal object SettingsPreferenceKeys {
     val APPEARANCE_MODE = stringPreferencesKey("appearance_mode")
     val MEDIA_PIPE_CONSENT_VERSION = intPreferencesKey("mediapipe_consent_version")
     val THEME_PRESET = stringPreferencesKey("ark_theme_preset")
+    val LIVE_ENGINE = stringPreferencesKey("ark_live_engine")
+    val PRO_UNLOCKED = booleanPreferencesKey("ark_pro_unlocked")
+    val PRO_RESET_V2_DONE = booleanPreferencesKey("ark_pro_reset_v2_done")
     val ACCENT_OVERRIDE_HEX = stringPreferencesKey("ark_accent_override_hex")
     val GLASS_INTENSITY = floatPreferencesKey("ark_glass_intensity")
     val BLUR_STRENGTH = floatPreferencesKey("ark_blur_strength")
@@ -222,7 +228,9 @@ internal fun mapPreferencesToAppSettings(prefs: Preferences): AppSettings = AppS
         ?: AppearanceMode.DARK,
     mediaPipeConsentVersion = prefs[SettingsPreferenceKeys.MEDIA_PIPE_CONSENT_VERSION]?.takeIf { it >= 0 } ?: 0,
     themePreset = prefs[SettingsPreferenceKeys.THEME_PRESET]?.enumOrNull<ArkThemePreset>()
-        ?: ArkThemePreset.AURORA_GLASS,
+        ?: ArkThemePreset.LIQUID_LIGHT,
+    liveEngine = prefs[SettingsPreferenceKeys.LIVE_ENGINE]?.enumOrNull<ArkLiveEngine>() ?: ArkLiveEngine.OFF,
+    proUnlocked = prefs[SettingsPreferenceKeys.PRO_UNLOCKED] ?: false,
     accentOverrideHex = prefs[SettingsPreferenceKeys.ACCENT_OVERRIDE_HEX] ?: "",
     glassIntensity = prefs[SettingsPreferenceKeys.GLASS_INTENSITY]?.coerceIn(0f, 1f) ?: 0.72f,
     blurStrength = prefs[SettingsPreferenceKeys.BLUR_STRENGTH]?.coerceIn(0f, 1f) ?: 0.65f,
@@ -480,6 +488,14 @@ class SettingsRepository internal constructor(
         dataStore.edit { it[SettingsPreferenceKeys.THEME_PRESET] = value.name }
     }
 
+    suspend fun updateLiveEngine(value: ArkLiveEngine) {
+        dataStore.edit { it[SettingsPreferenceKeys.LIVE_ENGINE] = value.name }
+    }
+
+    suspend fun updateProUnlocked(value: Boolean) {
+        dataStore.edit { it[SettingsPreferenceKeys.PRO_UNLOCKED] = value }
+    }
+
     suspend fun updateAccentOverrideHex(value: String) {
         dataStore.edit { it[SettingsPreferenceKeys.ACCENT_OVERRIDE_HEX] = value.trim().take(9) }
     }
@@ -593,8 +609,21 @@ class SettingsRepository internal constructor(
         }
     }
 
+    suspend fun resetLegacyPreviewProUnlock() {
+        dataStore.edit { prefs ->
+            if (prefs[SettingsPreferenceKeys.PRO_RESET_V2_DONE] != true) {
+                prefs[SettingsPreferenceKeys.PRO_UNLOCKED] = false
+                prefs[SettingsPreferenceKeys.PRO_RESET_V2_DONE] = true
+            }
+        }
+    }
+
     suspend fun resetAllSettings() {
-        dataStore.edit { it.clear() }
+        dataStore.edit { prefs ->
+            prefs.clear()
+            prefs[SettingsPreferenceKeys.PRO_UNLOCKED] = false
+            prefs[SettingsPreferenceKeys.PRO_RESET_V2_DONE] = true
+        }
     }
 
     fun latestSettingsResetReport(): SettingsResetReport? =

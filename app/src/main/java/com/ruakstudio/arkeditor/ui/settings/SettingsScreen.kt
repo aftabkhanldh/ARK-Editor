@@ -169,6 +169,7 @@ fun SettingsScreen(
         Column(
             modifier = Modifier
                 .fillMaxSize()
+                .safeDrawingPadding()
         ) {
             SettingsHero(
                 settings = settings,
@@ -1536,16 +1537,19 @@ private fun SettingsSection(
     content: @Composable ColumnScope.() -> Unit
 ) {
     Column(modifier = Modifier.padding(horizontal = Spacing.lg, vertical = Spacing.md)) {
+        var expanded by androidx.compose.runtime.saveable.rememberSaveable(title) { mutableStateOf(false) }
         Text(
-            text = title.uppercase(),
-            color = LocalClearCutColors.current.subtext,
+            text = (if (expanded) "▾  " else "▸  ") + title.uppercase(),
+            color = LocalClearCutColors.current.text,
             style = MaterialTheme.typography.labelLarge,
-            modifier = Modifier.padding(bottom = Spacing.xs)
+            modifier = Modifier
+                .fillMaxWidth()
+                .clickable { expanded = !expanded }
+                .padding(vertical = Spacing.md)
         )
-        Column(
-            modifier = Modifier.animateContentSize(),
-            content = content
-        )
+        Column(modifier = Modifier.animateContentSize()) {
+            if (expanded) content()
+        }
     }
 }
 
@@ -1591,7 +1595,7 @@ private fun SettingsDropdown(
                             Icon(
                                 imageVector = Icons.Default.Check,
                                 contentDescription = null,
-                                tint = ClearCutAccents.Rosewater,
+                                tint = colors.accent,
                                 modifier = Modifier.size(18.dp)
                             )
                         }

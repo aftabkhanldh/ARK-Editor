@@ -403,12 +403,14 @@ fun ClearCutTheme(
     allowGlassEffects: Boolean = true,
     systemAnimationsEnabled: Boolean = true,
     pauseAmbientMotion: Boolean = false,
+    liveEngine: com.ruakstudio.arkeditor.engine.ArkLiveEngine = com.ruakstudio.arkeditor.engine.ArkLiveEngine.OFF,
     content: @Composable () -> Unit
 ) {
     val resolvedMode = ClearCutThemeDefaults.resolveMode(appearanceMode)
     val highContrast = resolvedMode == AppearanceMode.HIGH_CONTRAST_DARK
-    val spec = ArkThemeCatalog.forPreset(themePreset)
-    val accent = ArkThemeCatalog.parseColorOrNull(accentOverrideHex) ?: spec.primary
+    val engineSpec = ArkThemeCatalog.forEngine(liveEngine)
+    val spec = engineSpec ?: ArkThemeCatalog.forPreset(themePreset)
+    val accent = engineSpec?.primary ?: ArkThemeCatalog.parseColorOrNull(accentOverrideHex) ?: spec.primary
     val runtime = ArkRuntimeTheme(
         spec = spec,
         accent = accent,
@@ -422,6 +424,7 @@ fun ClearCutTheme(
         allowGlassEffects = allowGlassEffects,
         systemAnimationsEnabled = systemAnimationsEnabled,
         pauseAmbientMotion = pauseAmbientMotion,
+        liveEngine = liveEngine,
     )
     val semanticColors = ClearCutSemanticColors(
         mode = resolvedMode,

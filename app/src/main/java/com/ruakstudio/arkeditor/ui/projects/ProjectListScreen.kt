@@ -85,6 +85,7 @@ private const val PROJECT_RENAME_MAX_CHARS = 80
 fun ProjectListScreen(
     onProjectSelected: (String) -> Unit,
     onSettings: () -> Unit = {},
+    onOpenPro: () -> Unit = {},
     openNewProject: Boolean = false,
     onNewProjectOpened: () -> Unit = {},
     pendingImportItems: List<IncomingMediaItem> = emptyList(),
@@ -176,20 +177,6 @@ fun ProjectListScreen(
                 // the accessibility tree while the picker owns interaction.
                 .then(if (showTemplateSheet) Modifier.clearAndSetSemantics { } else Modifier)
         ) {
-            ProjectHomeHero(
-                searchQuery = searchQuery,
-                sortMode = sortMode,
-                onSearchQueryChanged = viewModel::setSearchQuery,
-                onClearSearch = { viewModel.setSearchQuery("") },
-                onSortModeChanged = viewModel::setSortMode,
-                onCreateProject = { showTemplateSheet = true },
-                onImportTemplate = importTemplate,
-                onOpenBundleFolder = { bundleFolderLauncher.launch(null) },
-                onSettings = onSettings,
-                showSearch = showCollectionControls,
-                showSortControls = showCollectionControls && projects.isNotEmpty(),
-                actionsEnabled = actionsEnabled
-            )
 
             AnimatedVisibility(
                 visible = crashReportNotice != null,
@@ -251,6 +238,24 @@ fun ProjectListScreen(
                 }
             }
 
+            val hero: @Composable () -> Unit = {
+                ProjectHomeHero(
+                    searchQuery = searchQuery,
+                    sortMode = sortMode,
+                    onSearchQueryChanged = viewModel::setSearchQuery,
+                    onClearSearch = { viewModel.setSearchQuery("") },
+                    onSortModeChanged = viewModel::setSortMode,
+                    onCreateProject = { showTemplateSheet = true },
+                    onImportTemplate = importTemplate,
+                    onOpenBundleFolder = { bundleFolderLauncher.launch(null) },
+                    onSettings = onSettings,
+                    onOpenPro = onOpenPro,
+                    showSearch = showCollectionControls,
+                    showSortControls = showCollectionControls && projects.isNotEmpty(),
+                    actionsEnabled = actionsEnabled
+                )
+            }
+
             if (ProjectListTrashVisibilityPolicy.showsLoadFailureState(
                     projects.size,
                     trashed.size,
@@ -299,13 +304,13 @@ fun ProjectListScreen(
                     isLoading
                 )
             ) {
-                Box(
+                Column(
                     modifier = Modifier
                         .fillMaxSize()
                         .weight(1f)
-                        .padding(horizontal = Spacing.lg, vertical = Spacing.lg),
-                    contentAlignment = Alignment.TopCenter
+                        .verticalScroll(rememberScrollState()),
                 ) {
+                    hero()
                     ProjectEmptyState(
                         projectTotalCount = projectTotalCount,
                         searchQuery = searchQuery,
@@ -315,7 +320,8 @@ fun ProjectListScreen(
                             viewModel.setSearchQuery("")
                             viewModel.setFilterMode(ProjectFilterMode.ALL)
                         },
-                        actionsEnabled = actionsEnabled
+                        actionsEnabled = actionsEnabled,
+                        scrollable = false
                     )
                 }
             } else {
@@ -368,9 +374,11 @@ fun ProjectListScreen(
                     modifier = Modifier
                         .fillMaxSize()
                         .weight(1f),
-                    contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 28.dp),
+                    contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 16.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
+                    item(key = "__hero") { hero() }
+
                     if (ProjectListTrashVisibilityPolicy.showsInlineEmptyState(projects.size, trashed.size)) {
                         item(key = "__empty_state") {
                             ProjectEmptyState(
@@ -649,7 +657,7 @@ private fun IncomingDocumentImportDialog(
                     }
                 }
                 preview.warnings.forEach { warning ->
-                    DocumentReportLine(text = warning, color = ClearCutAccents.Yellow)
+                    DocumentReportLine(text = warning, color = LocalClearCutColors.current.warning)
                 }
             }
         },
@@ -707,19 +715,14 @@ private fun ProjectHomeHero(
     onImportTemplate: () -> Unit,
     onOpenBundleFolder: () -> Unit,
     onSettings: () -> Unit,
+    onOpenPro: () -> Unit,
     showSearch: Boolean,
     showSortControls: Boolean,
     actionsEnabled: Boolean
 ) {
-    val maximumHeight = (LocalConfiguration.current.screenHeightDp * 0.62f)
-        .coerceAtLeast(320f)
-        .dp
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .heightIn(max = maximumHeight)
-            .verticalScroll(rememberScrollState())
-            .background(LocalClearCutColors.current.background)
             .padding(horizontal = Spacing.lg, vertical = Spacing.lg),
         verticalArrangement = Arrangement.spacedBy(Spacing.lg)
     ) {
@@ -741,6 +744,12 @@ private fun ProjectHomeHero(
                 fontWeight = FontWeight.Bold
             )
             Spacer(modifier = Modifier.weight(1f))
+            ClearCutChromeIconButton(
+                icon = Icons.Default.WorkspacePremium,
+                contentDescription = "ARK Editor Pro",
+                onClick = onOpenPro,
+            )
+            Spacer(Modifier.width(Spacing.sm))
             ClearCutChromeIconButton(
                 icon = Icons.Default.Settings,
                 contentDescription = stringResource(R.string.projects_settings),
@@ -832,7 +841,7 @@ private fun ProjectHomeHero(
                     unfocusedContainerColor = LocalClearCutColors.current.panelRaised.copy(alpha = 0.82f),
                     focusedBorderColor = ClearCutAccents.Mauve.copy(alpha = 0.55f),
                     unfocusedBorderColor = LocalClearCutColors.current.cardStroke,
-                    cursorColor = ClearCutAccents.Rosewater,
+                    cursorColor = LocalClearCutColors.current.accent,
                     focusedTextColor = LocalClearCutColors.current.text,
                     unfocusedTextColor = LocalClearCutColors.current.text,
                     focusedPlaceholderColor = LocalClearCutColors.current.overlayStrong,
@@ -1101,7 +1110,7 @@ private fun ProjectEmptyState(
     val hasActiveFilter = filterMode != ProjectFilterMode.ALL
     val isConstrainedEmpty = hasAnyProjects && (hasActiveSearch || hasActiveFilter)
     val colors = LocalClearCutColors.current
-    val iconTint = if (isConstrainedEmpty) ClearCutAccents.Sapphire else ClearCutAccents.Rosewater
+    val iconTint = if (isConstrainedEmpty) colors.accentSecondary else colors.accent
     val title = projectEmptyStateTitle(
         isConstrainedEmpty = isConstrainedEmpty,
         hasActiveSearch = hasActiveSearch,
@@ -1674,7 +1683,7 @@ private fun ProjectCard(
                         focusedTextColor = LocalClearCutColors.current.text,
                         unfocusedTextColor = LocalClearCutColors.current.text,
                         errorTextColor = LocalClearCutColors.current.text,
-                        cursorColor = ClearCutAccents.Rosewater,
+                        cursorColor = LocalClearCutColors.current.accent,
                         focusedBorderColor = ClearCutAccents.Mauve,
                         unfocusedBorderColor = LocalClearCutColors.current.cardStroke,
                         errorBorderColor = ClearCutAccents.Red,

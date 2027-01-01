@@ -15,10 +15,10 @@ import org.junit.Test
 class ArkEditorFeaturesTest {
 
     @Test
-    fun themeCatalogProvidesThreeDistinctLiveThemes() {
-        assertEquals(3, ArkThemeCatalog.all.size)
-        assertEquals(3, ArkThemeCatalog.all.map { it.preset }.distinct().size)
-        assertEquals(3, ArkThemeCatalog.all.map { it.displayName }.distinct().size)
+    fun themeCatalogProvidesFourDistinctPalettes() {
+        assertEquals(4, ArkThemeCatalog.all.size)
+        assertEquals(4, ArkThemeCatalog.all.map { it.preset }.distinct().size)
+        assertEquals(4, ArkThemeCatalog.all.map { it.displayName }.distinct().size)
     }
 
     @Test
@@ -62,5 +62,33 @@ class ArkEditorFeaturesTest {
             assertTrue(preset.estimateSizeBytes(10_000L) > 0L)
             assertTrue(preset.estimateRenderSeconds(10_000L) > 0)
         }
+    }
+
+    @Test
+    fun unavailablePaymentGatewayNeverUnlocksPro() {
+        val result = kotlinx.coroutines.runBlocking {
+            com.ruakstudio.arkeditor.engine.UnavailablePaymentGateway.purchasePro()
+        }
+        assertEquals(com.ruakstudio.arkeditor.engine.PurchaseResult.Unavailable, result)
+    }
+
+    @Test
+    fun promptsJsonHas200EditPlanPromptsWithoutAttachVideoClaims() {
+        val file = listOf(
+            java.io.File("app/src/main/assets/prompts.json"),
+            java.io.File("../app/src/main/assets/prompts.json"),
+            java.io.File("src/main/assets/prompts.json"),
+        ).firstOrNull { it.exists() } ?: error("prompts.json not found")
+        val raw = file.readText()
+        val lower = raw.lowercase()
+        assertTrue("Must not promise attaching video to Claude", "video i attach" !in lower)
+        assertTrue("Must not promise finished MP4", "finished mp4" !in lower)
+        val root = org.json.JSONObject(raw)
+        val cats = root.getJSONArray("categories")
+        var total = 0
+        for (i in 0 until cats.length()) {
+            total += cats.getJSONObject(i).getJSONArray("prompts").length()
+        }
+        assertEquals(200, total)
     }
 }

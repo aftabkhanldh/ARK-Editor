@@ -1,5 +1,17 @@
 package com.ruakstudio.arkeditor.ui.settings
 
+import androidx.compose.material.icons.rounded.ChevronRight
+import androidx.compose.material.icons.rounded.Language
+import androidx.compose.material.icons.rounded.Storage
+import androidx.compose.material.icons.rounded.Upload
+import androidx.compose.material.icons.rounded.Movie
+import androidx.compose.material.icons.rounded.Dashboard
+import androidx.compose.material.icons.rounded.WorkspacePremium
+import com.ruakstudio.arkeditor.ui.glass.arkPressable
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.activity.compose.BackHandler
 import android.app.LocaleManager
 import android.os.Build
 import android.os.LocaleList
@@ -67,6 +79,7 @@ fun ArkSettingsHubScreen(
     onOpenDeveloper: () -> Unit,
     onOpenEngineSettings: () -> Unit,
     onReplayTutorial: () -> Unit,
+    onOpenPro: () -> Unit,
     contentPadding: PaddingValues = PaddingValues(0.dp),
     modifier: Modifier = Modifier,
 ) {
@@ -79,7 +92,13 @@ fun ArkSettingsHubScreen(
         mutableStateOf(runCatching { context.cacheDir.walkTopDown().filter { it.isFile }.sumOf { it.length() } }.getOrDefault(0L))
     }
 
-    fun matches(text: String): Boolean = query.isBlank() || text.contains(query.trim(), ignoreCase = true)
+    var openCategory by rememberSaveable { mutableStateOf<String?>(null) }
+    fun show(id: String, words: String): Boolean =
+        if (query.isBlank()) openCategory == id else words.contains(query.trim(), ignoreCase = true)
+    BackHandler(enabled = openCategory != null || query.isNotBlank()) {
+        openCategory = null
+        query = ""
+    }
 
     LazyColumn(
         modifier = modifier.fillMaxSize(),
@@ -87,7 +106,7 @@ fun ArkSettingsHubScreen(
             start = 16.dp,
             end = 16.dp,
             top = contentPadding.calculateTopPadding() + 14.dp,
-            bottom = contentPadding.calculateBottomPadding() + 104.dp,
+            bottom = contentPadding.calculateBottomPadding() + 16.dp,
         ),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
@@ -118,26 +137,23 @@ fun ArkSettingsHubScreen(
             )
         }
 
-        // Quick links: Theme Lab, About, Developer, Full Engine Settings
-        if (matches("theme about developer licenses diagnostics audio ai captions")) {
-            item {
-                GlassSurface(modifier = Modifier.fillMaxWidth(), contentPadding = PaddingValues(14.dp)) {
-                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-                            GlassButton("Theme Lab", onOpenThemeLab, Modifier.weight(1f), icon = Icons.Rounded.Palette, primary = true)
-                            GlassButton("Developer", onOpenDeveloper, Modifier.weight(1f), icon = Icons.Rounded.Code, primary = false)
-                        }
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-                            GlassButton("About", onOpenAbout, Modifier.weight(1f), icon = Icons.Rounded.Info, primary = false)
-                            GlassButton("Engine & Privacy", onOpenEngineSettings, Modifier.weight(1f), icon = Icons.Rounded.Tune, primary = false)
-                        }
-                    }
-                }
-            }
+        if (query.isBlank() && openCategory == null) {
+            item { CategoryRow("ARK Editor Pro", "Crown tools and daily prompts", Icons.Rounded.WorkspacePremium, onOpenPro) }
+            item { CategoryRow("Themes and live engine", "Palettes, engines, glass, motion", Icons.Rounded.Palette, onOpenThemeLab) }
+            item { CategoryRow("Layout and dock", "Hand, density, labels, track height", Icons.Rounded.Dashboard) { openCategory = "layout" } }
+            item { CategoryRow("Editor and timeline", "Snapping, waveforms, undo, delete", Icons.Rounded.Movie) { openCategory = "editor" } }
+            item { CategoryRow("Export", "Presets, watermark, notification", Icons.Rounded.Upload) { openCategory = "export" } }
+            item { CategoryRow("Storage and backup", "Autosave and cache", Icons.Rounded.Storage) { openCategory = "storage" } }
+            item { CategoryRow("General", "Language, tutorial, reset", Icons.Rounded.Language) { openCategory = "general" } }
+            item { CategoryRow("Engine, AI and privacy", "Models, diagnostics, licences", Icons.Rounded.Tune, onOpenEngineSettings) }
+            item { CategoryRow("Developer", "Aftab Khan, Ruak Studio", Icons.Rounded.Code, onOpenDeveloper) }
+            item { CategoryRow("About", "Version and licences", Icons.Rounded.Info, onOpenAbout) }
+        } else if (query.isBlank()) {
+            item { GlassButton("All settings", { openCategory = null }, icon = Icons.AutoMirrored.Rounded.ArrowBack, primary = false) }
         }
 
         // Layout
-        if (matches("layout handedness dock labels density compact track height")) {
+        if (show("layout", "layout handedness dock labels density compact track height")) {
             item {
                 GlassSurface(modifier = Modifier.fillMaxWidth(), contentPadding = PaddingValues(16.dp)) {
                     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -176,7 +192,7 @@ fun ArkSettingsHubScreen(
         }
 
         // Editor
-        if (matches("editor photo duration snapping waveforms screen confirm delete undo")) {
+        if (show("editor", "editor photo duration snapping waveforms screen confirm delete undo")) {
             item {
                 GlassSurface(modifier = Modifier.fillMaxWidth(), contentPadding = PaddingValues(16.dp)) {
                     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -213,7 +229,7 @@ fun ArkSettingsHubScreen(
         }
 
         // Export
-        if (matches("export watermark notification preset whatsapp reels shorts tiktok youtube")) {
+        if (show("export", "export watermark notification preset whatsapp reels shorts tiktok youtube")) {
             item {
                 GlassSurface(modifier = Modifier.fillMaxWidth(), contentPadding = PaddingValues(16.dp)) {
                     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -242,7 +258,7 @@ fun ArkSettingsHubScreen(
         }
 
         // Storage & Data
-        if (matches("storage cache clear backup autosave")) {
+        if (show("storage", "storage cache clear backup autosave")) {
             item {
                 GlassSurface(modifier = Modifier.fillMaxWidth(), contentPadding = PaddingValues(16.dp)) {
                     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -286,7 +302,7 @@ fun ArkSettingsHubScreen(
         }
 
         // General: Language (incl. Hindi), Tutorial replay, Reset
-        if (matches("general language hindi english spanish chinese tutorial reset")) {
+        if (show("general", "general language hindi english spanish chinese tutorial reset")) {
             item {
                 GlassSurface(modifier = Modifier.fillMaxWidth(), contentPadding = PaddingValues(16.dp)) {
                     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -339,6 +355,24 @@ fun ArkSettingsHubScreen(
                 TextButton(onClick = { showResetConfirm = false }) { Text("Cancel") }
             },
         )
+    }
+}
+
+@Composable
+private fun CategoryRow(title: String, subtitle: String, icon: ImageVector, onClick: () -> Unit) {
+    val theme = LocalArkTheme.current
+    GlassSurface(
+        modifier = Modifier.fillMaxWidth().arkPressable(label = title, onClick = onClick),
+        contentPadding = PaddingValues(14.dp),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+            Icon(icon, contentDescription = null, tint = theme.accent)
+            Column(Modifier.weight(1f)) {
+                Text(title, fontFamily = ArkFonts.Display, fontWeight = FontWeight.SemiBold, fontSize = 15.sp, color = theme.spec.text)
+                Text(subtitle, fontFamily = ArkFonts.Body, fontSize = 11.sp, color = theme.spec.subtext)
+            }
+            Icon(Icons.Rounded.ChevronRight, contentDescription = null, tint = theme.spec.subtext)
+        }
     }
 }
 

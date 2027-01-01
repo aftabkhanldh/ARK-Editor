@@ -4,9 +4,9 @@
         <item name="android:colorBackground">@color/base</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
-        <item name="android:windowBackground">#FF070B1A</item>
-        <item name="android:windowSplashScreenBackground">#FF070B1A</item>
+        <item name="android:windowBackground">#FFEDEBFA</item>
+        <item name="android:windowSplashScreenBackground">#FFEDEBFA</item>
         <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_foreground</item>
-        <item name="android:windowSplashScreenIconBackgroundColor">#FF070B1A</item>
+        <item name="android:windowSplashScreenIconBackgroundColor">#FFEDEBFA</item>
     </style>
 </resources>

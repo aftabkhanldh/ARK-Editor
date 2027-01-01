@@ -169,7 +169,7 @@ fun ProjectTemplateSheet(
                 Spacer(Modifier.height(4.dp))
                 Text(
                     stringResource(R.string.template_headline),
-                    color = ClearCutAccents.Rosewater,
+                    color = LocalClearCutColors.current.accent,
                     style = MaterialTheme.typography.headlineMedium,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis

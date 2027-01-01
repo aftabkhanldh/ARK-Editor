@@ -1,5 +1,9 @@
 package com.ruakstudio.arkeditor.ui.developer
 
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.layout.aspectRatio
 import android.content.Context
 import android.content.Intent
 import android.graphics.BitmapFactory
@@ -142,7 +146,6 @@ object DeveloperProfileLoader {
     }.getOrNull()
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun DeveloperScreen(
     onBack: () -> Unit,
@@ -151,293 +154,141 @@ fun DeveloperScreen(
     val context = LocalContext.current
     val theme = LocalArkTheme.current
     val profile = remember { DeveloperProfileLoader.load(context) }
-    val photoBitmap = remember(profile?.photoAsset) {
+    val photo = remember(profile?.photoAsset) {
         profile?.photoAsset?.let { asset ->
-            runCatching {
-                context.assets.open(asset).use { BitmapFactory.decodeStream(it) }?.asImageBitmap()
-            }.getOrNull()
+            runCatching { context.assets.open(asset).use { BitmapFactory.decodeStream(it) }?.asImageBitmap() }.getOrNull()
         }
     }
-
-    val animateAmbient = theme.ambientMotionEnabled
-    val borderPhase = if (animateAmbient) {
-        val transition = rememberInfiniteTransition(label = "dev_border_sweep")
+    val phase = if (theme.ambientMotionEnabled) {
+        val transition = rememberInfiniteTransition(label = "dev_glow")
         val value by transition.animateFloat(
             initialValue = 0f,
-            targetValue = (2 * PI).toFloat(),
-            animationSpec = infiniteRepeatable(tween(4_800, easing = LinearEasing), RepeatMode.Restart),
-            label = "dev_sweep",
-        )
-        value
-    } else 0.8f
-
-    val pulseAlpha = if (animateAmbient) {
-        val transition = rememberInfiniteTransition(label = "active_pulse")
-        val value by transition.animateFloat(
-            initialValue = 0.55f,
             targetValue = 1f,
-            animationSpec = infiniteRepeatable(tween(1_100, easing = LinearEasing), RepeatMode.Reverse),
-            label = "pulse",
+            animationSpec = infiniteRepeatable(tween(3_200, easing = LinearEasing), RepeatMode.Reverse),
+            label = "dev_glow_phase",
         )
         value
-    } else 1f
-
-    var tiltX by remember { mutableFloatStateOf(0f) }
-    var tiltY by remember { mutableFloatStateOf(0f) }
+    } else 0.5f
 
     Box(modifier = modifier.fillMaxSize()) {
         ArkAuroraBackground(theme = theme)
-
         LazyColumn(
-            modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 36.dp),
-            verticalArrangement = Arrangement.spacedBy(14.dp),
+            modifier = Modifier.fillMaxSize().safeDrawingPadding(),
+            contentPadding = PaddingValues(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             item {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
-                ) {
-                    GlassIconButton(
-                        icon = Icons.AutoMirrored.Rounded.ArrowBack,
-                        contentDescription = "Back",
-                        onClick = onBack,
-                    )
-                    Text(
-                        text = "Developer",
-                        fontFamily = ArkFonts.Display,
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 22.sp,
-                        color = theme.spec.text,
-                    )
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    GlassIconButton(Icons.AutoMirrored.Rounded.ArrowBack, "Back", onBack)
+                    Text("Developer", fontFamily = ArkFonts.Display, fontWeight = FontWeight.Bold, fontSize = 22.sp, color = theme.spec.text)
                 }
             }
+            if (profile == null) return@LazyColumn
 
-            if (profile != null) {
-                // Hero Glass Card with animated light sweep running around its border
-                item {
-                    val corner = 24.dp
-                    val cornerPx = with(androidx.compose.ui.platform.LocalDensity.current) { corner.toPx() }
-                    GlassSurface(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .drawWithContent {
-                                drawContent()
-                                val sx = size.width * (0.5f + 0.5f * cos(borderPhase))
-                                val sy = size.height * (0.5f + 0.5f * sin(borderPhase))
-                                drawRoundRect(
-                                    brush = Brush.sweepGradient(
-                                        colors = listOf(
-                                            Color.Transparent,
-                                            theme.accent.copy(alpha = 0.85f),
-                                            theme.spec.secondary.copy(alpha = 0.7f),
-                                            Color.Transparent,
+            item {
+                val shape = RoundedCornerShape(30.dp)
+                GlassSurface(modifier = Modifier.fillMaxWidth(), shape = shape, contentPadding = PaddingValues(12.dp)) {
+                    Column(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(10.dp),
+                    ) {
+                        if (photo != null) {
+                            val inner = RoundedCornerShape(22.dp)
+                            Image(
+                                bitmap = photo,
+                                contentDescription = profile.name,
+                                contentScale = ContentScale.Crop,
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .aspectRatio(1f)
+                                    .clip(inner)
+                                    .border(
+                                        3.dp,
+                                        Brush.linearGradient(
+                                            listOf(theme.accent, theme.spec.secondary, theme.spec.tertiary),
+                                            start = Offset(900f * phase, 0f),
+                                            end = Offset(900f * (1f - phase), 900f),
                                         ),
-                                        center = androidx.compose.ui.geometry.Offset(sx * 0.5f + size.width * 0.25f, sy * 0.5f + size.height * 0.25f),
+                                        inner,
                                     ),
-                                    cornerRadius = CornerRadius(cornerPx, cornerPx),
-                                    style = Stroke(width = 2.5f),
-                                )
-                            },
-                        shape = RoundedCornerShape(corner),
-                        elevation = 16.dp,
-                        contentPadding = PaddingValues(20.dp),
-                    ) {
-                        Column(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalAlignment = Alignment.CenterHorizontally,
-                            verticalArrangement = Arrangement.spacedBy(10.dp),
-                        ) {
-                            if (photoBitmap != null) {
-                                Image(
-                                    bitmap = photoBitmap,
-                                    contentDescription = profile.name,
-                                    contentScale = ContentScale.Crop,
-                                    modifier = Modifier
-                                        .size(124.dp)
-                                        .pointerInput(animateAmbient) {
-                                            if (!animateAmbient) return@pointerInput
-                                            detectDragGestures(
-                                                onDragEnd = { tiltX = 0f; tiltY = 0f },
-                                                onDragCancel = { tiltX = 0f; tiltY = 0f },
-                                            ) { change, drag ->
-                                                change.consume()
-                                                tiltY = (tiltY + drag.x * 0.08f).coerceIn(-8f, 8f)
-                                                tiltX = (tiltX - drag.y * 0.08f).coerceIn(-8f, 8f)
-                                            }
-                                        }
-                                        .graphicsLayer {
-                                            rotationX = if (animateAmbient) tiltX else 0f
-                                            rotationY = if (animateAmbient) tiltY else 0f
-                                            cameraDistance = 14f * density
-                                        }
-                                        .clip(CircleShape)
-                                        .border(2.dp, theme.accent, CircleShape),
-                                )
-                            }
+                            )
+                        }
+                        Text(profile.name, fontFamily = ArkFonts.Display, fontWeight = FontWeight.Bold, fontSize = 28.sp, color = theme.spec.text)
+                        Text(profile.title, fontFamily = ArkFonts.Body, fontSize = 13.sp, textAlign = TextAlign.Center, color = theme.spec.subtextStrong)
+                        Text(profile.studio, fontFamily = ArkFonts.Display, fontWeight = FontWeight.SemiBold, fontSize = 13.sp, color = theme.accent)
+                    }
+                }
+            }
+            item {
+                @OptIn(ExperimentalLayoutApi::class)
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    profile.badges.forEach { badge ->
+                        GlassSurface(contentPadding = PaddingValues(horizontal = 12.dp, vertical = 10.dp)) {
                             Text(
-                                text = profile.name,
+                                badge,
                                 fontFamily = ArkFonts.Display,
-                                fontWeight = FontWeight.Bold,
-                                fontSize = 24.sp,
-                                color = theme.spec.text,
-                            )
-                            Text(
-                                text = profile.title,
-                                fontFamily = ArkFonts.Body,
-                                fontSize = 13.sp,
+                                fontWeight = FontWeight.SemiBold,
+                                fontSize = 11.sp,
                                 textAlign = TextAlign.Center,
-                                color = theme.spec.subtextStrong,
-                            )
-                            FlowRow(
-                                horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
-                                verticalArrangement = Arrangement.spacedBy(8.dp),
-                            ) {
-                                profile.badges.forEach { badge ->
-                                    Box(
-                                        modifier = Modifier
-                                            .clip(RoundedCornerShape(10.dp))
-                                            .background(theme.accent.copy(alpha = 0.20f))
-                                            .border(1.dp, theme.accent.copy(alpha = 0.5f), RoundedCornerShape(10.dp))
-                                            .padding(horizontal = 10.dp, vertical = 5.dp),
-                                    ) {
-                                        Text(badge, fontFamily = ArkFonts.Body, fontWeight = FontWeight.SemiBold, fontSize = 11.sp, color = theme.accent)
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-
-                // About text
-                item {
-                    GlassSurface(modifier = Modifier.fillMaxWidth(), contentPadding = PaddingValues(16.dp)) {
-                        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                            Text("About", fontFamily = ArkFonts.Display, fontWeight = FontWeight.SemiBold, fontSize = 15.sp, color = theme.spec.text)
-                            Text(profile.about, fontFamily = ArkFonts.Body, fontSize = 13.sp, lineHeight = 20.sp, color = theme.spec.subtextStrong)
-                        }
-                    }
-                }
-
-                // Digital Ecosystem header
-                item {
-                    Text(
-                        text = "Digital Ecosystem",
-                        fontFamily = ArkFonts.Display,
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 17.sp,
-                        color = theme.spec.text,
-                    )
-                }
-
-                itemsIndexed(profile.ecosystem, key = { _, e -> e.name }) { index, entry ->
-                    val entrance = remember { Animatable(if (theme.motionEnabled) 0f else 1f) }
-                    LaunchedEffect(theme.motionEnabled) {
-                        if (!theme.motionEnabled) {
-                            entrance.snapTo(1f)
-                        } else {
-                            delay(index * 55L)
-                            entrance.animateTo(1f, spring(dampingRatio = 0.78f, stiffness = 320f))
-                        }
-                    }
-                    val clickable = entry.url != null
-                    GlassSurface(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .graphicsLayer {
-                                alpha = entrance.value
-                                translationY = (1f - entrance.value) * 26f
-                            }
-                            .let { base ->
-                                if (clickable) base.arkPressable(label = "Open ${entry.name}") {
-                                    openUrl(context, entry.url!!)
-                                } else base
-                            },
-                        contentPadding = PaddingValues(16.dp),
-                    ) {
-                        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.SpaceBetween,
-                                verticalAlignment = Alignment.CenterVertically,
-                            ) {
-                                Text(entry.name, fontFamily = ArkFonts.Display, fontWeight = FontWeight.SemiBold, fontSize = 15.sp, color = theme.spec.text)
-                                when {
-                                    entry.status != null -> {
-                                        Row(
-                                            modifier = Modifier
-                                                .clip(RoundedCornerShape(10.dp))
-                                                .background(theme.spec.success.copy(alpha = 0.18f * pulseAlpha))
-                                                .border(1.dp, theme.spec.success.copy(alpha = 0.65f * pulseAlpha), RoundedCornerShape(10.dp))
-                                                .padding(horizontal = 8.dp, vertical = 3.dp),
-                                            verticalAlignment = Alignment.CenterVertically,
-                                            horizontalArrangement = Arrangement.spacedBy(4.dp),
-                                        ) {
-                                            Box(
-                                                modifier = Modifier
-                                                    .size(6.dp)
-                                                    .clip(CircleShape)
-                                                    .background(theme.spec.success.copy(alpha = pulseAlpha)),
-                                            )
-                                            Text(entry.status, fontFamily = ArkFonts.Body, fontWeight = FontWeight.Bold, fontSize = 10.sp, color = theme.spec.success)
-                                        }
-                                    }
-                                    clickable -> Icon(Icons.Rounded.OpenInNew, null, tint = theme.accent, modifier = Modifier.size(16.dp))
-                                }
-                            }
-                            Text(entry.description, fontFamily = ArkFonts.Body, fontSize = 12.sp, color = theme.spec.subtext)
-                            if (entry.quote != null) {
-                                Text(
-                                    text = "\"${entry.quote}\"",
-                                    fontFamily = ArkFonts.Body,
-                                    fontStyle = FontStyle.Italic,
-                                    fontSize = 11.sp,
-                                    color = theme.accent,
-                                )
-                            }
-                        }
-                    }
-                }
-
-                // GitHub & Instagram (only shown when URL exists in developer.json; YouTube/X/Email stay hidden)
-                item {
-                    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                        if (profile.githubUrl != null) {
-                            GlassButton(
-                                text = "GitHub",
-                                icon = Icons.Rounded.Code,
-                                onClick = { openUrl(context, profile.githubUrl) },
-                                modifier = Modifier.fillMaxWidth(),
-                            )
-                        }
-                        if (profile.instagramUrl != null && profile.instagramHandle != null) {
-                            GlassButton(
-                                text = "Instagram (${profile.instagramHandle})",
-                                icon = Icons.Rounded.Public,
-                                primary = false,
-                                onClick = { openUrl(context, profile.instagramUrl) },
-                                modifier = Modifier.fillMaxWidth(),
+                                color = theme.accent,
                             )
                         }
                     }
                 }
-
-                item {
-                    GlassSurface(modifier = Modifier.fillMaxWidth(), contentPadding = PaddingValues(14.dp)) {
-                        Text(
-                            text = "ARK Editor v1.0.0 — Developed by ${profile.name}, ${profile.studio}.",
-                            fontFamily = ArkFonts.Body,
-                            fontSize = 12.sp,
-                            textAlign = TextAlign.Center,
-                            color = theme.spec.subtextStrong,
-                            modifier = Modifier.fillMaxWidth(),
-                        )
+            }
+            item { SectionTitle("About") }
+            item {
+                GlassSurface(modifier = Modifier.fillMaxWidth(), contentPadding = PaddingValues(16.dp)) {
+                    Text(profile.about, fontFamily = ArkFonts.Body, fontSize = 13.sp, lineHeight = 20.sp, color = theme.spec.subtextStrong)
+                }
+            }
+            item { SectionTitle("Projects") }
+            items(profile.ecosystem, key = { it.name }) { entry ->
+                val url = entry.url
+                GlassSurface(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .let { if (url != null) it.arkPressable(label = "Open ${entry.name}") { openUrl(context, url) } else it },
+                    contentPadding = PaddingValues(16.dp),
+                ) {
+                    Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                            Text(entry.name, fontFamily = ArkFonts.Display, fontWeight = FontWeight.SemiBold, fontSize = 15.sp, color = theme.spec.text)
+                            if (entry.status != null) {
+                                Text(entry.status, fontFamily = ArkFonts.Body, fontWeight = FontWeight.Bold, fontSize = 11.sp, color = theme.spec.success)
+                            } else if (url != null) {
+                                Icon(Icons.Rounded.OpenInNew, null, tint = theme.accent, modifier = Modifier.size(16.dp))
+                            }
+                        }
+                        Text(entry.description, fontFamily = ArkFonts.Body, fontSize = 12.sp, color = theme.spec.subtext)
+                        entry.quote?.let { Text("\"$it\"", fontFamily = ArkFonts.Body, fontStyle = FontStyle.Italic, fontSize = 11.sp, color = theme.accent) }
+                    }
+                }
+            }
+            item { SectionTitle("Connect") }
+            item {
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    profile.githubUrl?.let { url ->
+                        GlassButton("GitHub", { openUrl(context, url) }, Modifier.fillMaxWidth(), icon = Icons.Rounded.Code)
+                    }
+                    val instagram = profile.instagramUrl
+                    if (instagram != null && profile.instagramHandle != null) {
+                        GlassButton("Instagram (${profile.instagramHandle})", { openUrl(context, instagram) }, Modifier.fillMaxWidth(), icon = Icons.Rounded.Public, primary = false)
                     }
                 }
             }
         }
     }
+}
+
+@Composable
+private fun SectionTitle(text: String) {
+    Text(text, fontFamily = ArkFonts.Display, fontWeight = FontWeight.Bold, fontSize = 17.sp, color = LocalArkTheme.current.spec.text)
 }
 
 private fun openUrl(context: Context, url: String) {

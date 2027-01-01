@@ -3627,4 +3627,38 @@
     <string name="crop_frame_pan_y">垂直平移</string>
     <string name="crop_frame_reset">重置画面</string>
     <string name="crop_frame_select_clip">请选择片段以调整缩放与角度。</string>
+
+    <!-- ARK Editor v2 Pro & Prompts strings -->
+    <string name="pro_title">ARK Editor Pro</string>
+    <string name="pro_active">Pro 已激活</string>
+    <string name="pro_get_button">获取 Pro - ₹49</string>
+    <string name="pro_pay_button">支付 ₹49</string>
+    <string name="pro_payment_unavailable">支付暂不可用</string>
+    <string name="pro_payment_cancelled">已取消支付</string>
+    <string name="pro_payment_failed">支付失败，请重试。</string>
+    <string name="pro_sheet_title">解锁 ARK Editor Pro</string>
+    <string name="pro_sheet_price_note">一次性解锁（支付后端待接入）</string>
+    <string name="pro_benefit_daily_prompt">每日精选 Pro 剪辑提示词</string>
+    <string name="pro_benefit_tools">上线后解锁全部 8 款 Pro 工具</string>
+    <string name="pro_benefit_updates">支持 Ruak Studio 独立开发</string>
+    <string name="pro_today_prompt">今日 Pro 提示词</string>
+    <string name="pro_unlock_prompt_hint">解锁 Pro 查看今日提示词</string>
+    <string name="pro_copy_prompt">复制提示词</string>
+    <string name="pro_tools_heading">Pro 工具</string>
+    <string name="pro_tool_soon">即将上线</string>
+    <string name="pro_tool_locked">已锁定</string>
+    <string name="pro_close">关闭</string>
+    <string name="prompts_title">短视频剪辑提示词</string>
+    <string name="prompts_subtitle">复制提示词，打开 Claude，描述你的片段即可获取分步剪辑方案。</string>
+    <string name="prompts_search_placeholder">搜索提示词或分类...</string>
+    <string name="prompts_detail_hint">复制此提示词，打开 Claude，描述片段时长与内容，然后按步骤在 ARK Editor 中剪辑。</string>
+    <string name="prompts_copy">复制</string>
+    <string name="prompts_share">分享</string>
+    <string name="prompts_open_ai">在 AI 助手中打开</string>
+    <string name="prompts_copied_toast">提示词已复制</string>
+    <string name="prompts_share_ref_image">保存 / 分享参考图片</string>
+    <string name="home_exit_title">退出 ARK Editor？</string>
+    <string name="home_exit_body">你的项目已保存。</string>
+    <string name="home_exit_ok">确定</string>
+    <string name="home_exit_cancel">取消</string>
 </resources>

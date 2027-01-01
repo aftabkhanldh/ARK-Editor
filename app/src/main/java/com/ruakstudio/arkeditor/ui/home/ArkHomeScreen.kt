@@ -1,6 +1,15 @@
 package com.ruakstudio.arkeditor.ui.home
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.animation.Crossfade
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
@@ -12,7 +21,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.material.icons.Icons
@@ -55,6 +63,7 @@ fun ArkHomeScreen(
     onOpenDeveloper: () -> Unit,
     onOpenEngineSettings: () -> Unit,
     onReplayTutorial: () -> Unit,
+    onOpenPro: () -> Unit,
     openNewProject: Boolean,
     onNewProjectOpened: () -> Unit,
     pendingImportItems: List<IncomingMediaItem>,
@@ -80,19 +89,37 @@ fun ArkHomeScreen(
         GlassTabItem(TAB_SETTINGS, "Settings", Icons.Rounded.Settings),
     )
 
+    var showExitDialog by remember { mutableStateOf(false) }
+    val activity = LocalContext.current as? android.app.Activity
+    // Declared before the tab content, so a screen's own BackHandler wins over this one.
+    BackHandler {
+        if (activeTab != TAB_PROJECTS) activeTab = TAB_PROJECTS else showExitDialog = true
+    }
+    if (showExitDialog) {
+        AlertDialog(
+            onDismissRequest = { showExitDialog = false },
+            title = { Text(androidx.compose.ui.res.stringResource(com.ruakstudio.arkeditor.R.string.home_exit_title)) },
+            text = { Text(androidx.compose.ui.res.stringResource(com.ruakstudio.arkeditor.R.string.home_exit_body)) },
+            confirmButton = { TextButton(onClick = { activity?.finish() }) { Text(androidx.compose.ui.res.stringResource(com.ruakstudio.arkeditor.R.string.home_exit_ok)) } },
+            dismissButton = { TextButton(onClick = { showExitDialog = false }) { Text(androidx.compose.ui.res.stringResource(com.ruakstudio.arkeditor.R.string.home_exit_cancel)) } },
+        )
+    }
+
     Box(modifier = modifier.fillMaxSize()) {
         ArkAuroraBackground(theme = theme)
 
+        Column(Modifier.fillMaxSize()) {
         Crossfade(
             targetState = activeTab,
             animationSpec = tween(durationMillis = theme.scaledDuration(180)),
             label = "home_tab_crossfade",
-            modifier = Modifier.fillMaxSize(),
+            modifier = Modifier.weight(1f).fillMaxWidth().statusBarsPadding(),
         ) { tab ->
             when (tab) {
                 TAB_PROJECTS -> ProjectListScreen(
                     onProjectSelected = onProjectSelected,
                     onSettings = { activeTab = TAB_SETTINGS },
+                    onOpenPro = onOpenPro,
                     openNewProject = openNewProject,
                     onNewProjectOpened = onNewProjectOpened,
                     pendingImportItems = pendingImportItems,
@@ -127,6 +154,7 @@ fun ArkHomeScreen(
                     onAnimationLevelChange = { scope.launch { settingsRepository.updateAnimationLevel(it) } },
                     onHapticStrengthChange = { scope.launch { settingsRepository.updateHapticStrength(it) } },
                     onUiSoundsChange = { scope.launch { settingsRepository.updateUiSoundsEnabled(it) } },
+                    onSelectLiveEngine = { scope.launch { settingsRepository.updateLiveEngine(it) } },
                     contentPadding = PaddingValues(top = 8.dp),
                 )
 
@@ -138,6 +166,7 @@ fun ArkHomeScreen(
                     onOpenDeveloper = onOpenDeveloper,
                     onOpenEngineSettings = onOpenEngineSettings,
                     onReplayTutorial = onReplayTutorial,
+                    onOpenPro = onOpenPro,
                     contentPadding = PaddingValues(top = 8.dp),
                 )
             }
@@ -148,9 +177,8 @@ fun ArkHomeScreen(
             selectedId = activeTab,
             onSelect = { activeTab = it },
             showLabels = settings.showDockLabels,
-            modifier = Modifier
-                .align(Alignment.BottomCenter)
-                .navigationBarsPadding(),
+            modifier = Modifier.navigationBarsPadding(),
         )
+        }
     }
 }

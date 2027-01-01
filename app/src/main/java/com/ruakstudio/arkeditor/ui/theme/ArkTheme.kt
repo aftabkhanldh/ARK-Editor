@@ -8,6 +8,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Shapes
 import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
@@ -19,6 +20,7 @@ import androidx.compose.ui.unit.sp
 import com.ruakstudio.arkeditor.engine.ArkAnimationLevel
 import com.ruakstudio.arkeditor.engine.ArkCornerStyle
 import com.ruakstudio.arkeditor.engine.ArkHapticStrength
+import com.ruakstudio.arkeditor.engine.ArkLiveEngine
 import com.ruakstudio.arkeditor.engine.ArkThemePreset
 
 enum class ArkIconStyle {
@@ -64,6 +66,7 @@ data class ArkThemeSpec(
     val springStiffness: Float,
     val filmStripAccent: Boolean,
     val outlineGlowAlpha: Float,
+    val isLight: Boolean = false,
 )
 
 @Immutable
@@ -80,6 +83,7 @@ data class ArkRuntimeTheme(
     val allowGlassEffects: Boolean,
     val systemAnimationsEnabled: Boolean,
     val pauseAmbientMotion: Boolean,
+    val liveEngine: ArkLiveEngine = ArkLiveEngine.OFF,
 ) {
     val cardCorner: Dp
         get() = when (cornerStyle) {
@@ -126,6 +130,162 @@ data class ArkRuntimeTheme(
 }
 
 object ArkThemeCatalog {
+    val LiquidLight = ArkThemeSpec(
+        preset = ArkThemePreset.LIQUID_LIGHT,
+        displayName = "Liquid Glass",
+        tagline = "Pearl glass with violet and teal light",
+        background = Color(0xFFF1EFFC),
+        backgroundDeep = Color(0xFFE5E6F6),
+        auroraA = Color(0xFFA892FF),
+        auroraB = Color(0xFF6FD9D8),
+        auroraC = Color(0xFFFF9EC0),
+        auroraD = Color(0xFF8FB4FF),
+        glassBase = Color(0xFFFFFFFF),
+        glassBorderTop = Color(0xFFFFFFFF),
+        glassBorderBottom = Color(0x55FFFFFF),
+        panel = Color(0xFFF4F2FD),
+        panelRaised = Color(0xFFFFFFFF),
+        panelHighest = Color(0xFFE9E7F8),
+        cardStroke = Color(0x335B46E8),
+        cardStrokeStrong = Color(0x665B46E8),
+        text = Color(0xFF1D1940),
+        subtext = Color(0xFF5F5A82),
+        subtextStrong = Color(0xFF393459),
+        primary = Color(0xFF5B46E8),
+        secondary = Color(0xFF12828F),
+        tertiary = Color(0xFFC0407A),
+        success = Color(0xFF1B7F4B),
+        warning = Color(0xFF9A6200),
+        danger = Color(0xFFC62850),
+        onPrimary = Color(0xFFFFFFFF),
+        baseCornerDp = 24.dp,
+        sheetCornerDp = 30.dp,
+        iconStyle = ArkIconStyle.FROSTED,
+        motionDurationMs = 200,
+        springDamping = 0.75f,
+        springStiffness = Spring.StiffnessMediumLow,
+        filmStripAccent = false,
+        outlineGlowAlpha = 0.35f,
+        isLight = true,
+    )
+
+    val EditBay = ArkThemeSpec(
+        preset = ArkThemePreset.AURORA_GLASS,
+        displayName = "Edit Bay",
+        tagline = "Live multitrack timeline",
+        background = Color(0xFF15161A),
+        backgroundDeep = Color(0xFF0C0D10),
+        auroraA = Color(0xFFFF8A3D),
+        auroraB = Color(0xFF2EC4B6),
+        auroraC = Color(0xFFFFC857),
+        auroraD = Color(0xFF4D7CFE),
+        glassBase = Color(0xFF1F2128),
+        glassBorderTop = Color(0x55FFFFFF),
+        glassBorderBottom = Color(0x22FFFFFF),
+        panel = Color(0xFF17181D),
+        panelRaised = Color(0xFF22242B),
+        panelHighest = Color(0xFF2E313A),
+        cardStroke = Color(0x33FFFFFF),
+        cardStrokeStrong = Color(0x66FF8A3D),
+        text = Color(0xFFF6F4F0),
+        subtext = Color(0xFFA7A9B4),
+        subtextStrong = Color(0xFFD8DAE2),
+        primary = Color(0xFFFF8A3D),
+        secondary = Color(0xFF2EC4B6),
+        tertiary = Color(0xFFFFC857),
+        success = Color(0xFF6EE7A8),
+        warning = Color(0xFFFFC857),
+        danger = Color(0xFFFF5A5F),
+        onPrimary = Color(0xFF170A02),
+        baseCornerDp = 8.dp,
+        sheetCornerDp = 12.dp,
+        iconStyle = ArkIconStyle.FROSTED,
+        motionDurationMs = 200,
+        springDamping = 0.75f,
+        springStiffness = Spring.StiffnessMediumLow,
+        filmStripAccent = false,
+        outlineGlowAlpha = 0.35f,
+        isLight = false,
+    )
+
+    val Lens = ArkThemeSpec(
+        preset = ArkThemePreset.AURORA_GLASS,
+        displayName = "Cine Lens",
+        tagline = "Live camera viewfinder",
+        background = Color(0xFF07090A),
+        backgroundDeep = Color(0xFF010202),
+        auroraA = Color(0xFFC6FF3D),
+        auroraB = Color(0xFFFF3B3B),
+        auroraC = Color(0xFF3DFFD2),
+        auroraD = Color(0xFF8AA0A8),
+        glassBase = Color(0xFF11181A),
+        glassBorderTop = Color(0x66C6FF3D),
+        glassBorderBottom = Color(0x22C6FF3D),
+        panel = Color(0xFF0A0F10),
+        panelRaised = Color(0xFF121A1C),
+        panelHighest = Color(0xFF1C282B),
+        cardStroke = Color(0x33C6FF3D),
+        cardStrokeStrong = Color(0x88C6FF3D),
+        text = Color(0xFFF2FBF4),
+        subtext = Color(0xFF93A8A0),
+        subtextStrong = Color(0xFFCFE0D8),
+        primary = Color(0xFFC6FF3D),
+        secondary = Color(0xFFFF4D4D),
+        tertiary = Color(0xFF3DFFD2),
+        success = Color(0xFF6EE7A8),
+        warning = Color(0xFFFFD84D),
+        danger = Color(0xFFFF3B3B),
+        onPrimary = Color(0xFF0B1200),
+        baseCornerDp = 28.dp,
+        sheetCornerDp = 32.dp,
+        iconStyle = ArkIconStyle.FROSTED,
+        motionDurationMs = 200,
+        springDamping = 0.75f,
+        springStiffness = Spring.StiffnessMediumLow,
+        filmStripAccent = false,
+        outlineGlowAlpha = 0.35f,
+        isLight = false,
+    )
+
+    val Scope = ArkThemeSpec(
+        preset = ArkThemePreset.AURORA_GLASS,
+        displayName = "Color Scope",
+        tagline = "Live colorist monitors",
+        background = Color(0xFF0B0820),
+        backgroundDeep = Color(0xFF05030F),
+        auroraA = Color(0xFF33F5A5),
+        auroraB = Color(0xFFFF4FD8),
+        auroraC = Color(0xFF4FC3FF),
+        auroraD = Color(0xFF9B6BFF),
+        glassBase = Color(0xFF161038),
+        glassBorderTop = Color(0x66FF4FD8),
+        glassBorderBottom = Color(0x3333F5A5),
+        panel = Color(0xFF100C28),
+        panelRaised = Color(0xFF191338),
+        panelHighest = Color(0xFF241C4C),
+        cardStroke = Color(0x44FF4FD8),
+        cardStrokeStrong = Color(0x8833F5A5),
+        text = Color(0xFFF7F2FF),
+        subtext = Color(0xFFA79CCF),
+        subtextStrong = Color(0xFFDDD4FA),
+        primary = Color(0xFF33F5A5),
+        secondary = Color(0xFFFF4FD8),
+        tertiary = Color(0xFF4FC3FF),
+        success = Color(0xFF33F5A5),
+        warning = Color(0xFFFFD84D),
+        danger = Color(0xFFFF4F7A),
+        onPrimary = Color(0xFF03120B),
+        baseCornerDp = 3.dp,
+        sheetCornerDp = 6.dp,
+        iconStyle = ArkIconStyle.FROSTED,
+        motionDurationMs = 200,
+        springDamping = 0.75f,
+        springStiffness = Spring.StiffnessMediumLow,
+        filmStripAccent = false,
+        outlineGlowAlpha = 0.35f,
+        isLight = false,
+    )
+
     val AuroraGlass = ArkThemeSpec(
         preset = ArkThemePreset.AURORA_GLASS,
         displayName = "Aurora Glass",
@@ -240,12 +400,20 @@ object ArkThemeCatalog {
         outlineGlowAlpha = 0.65f,
     )
 
-    val all: List<ArkThemeSpec> = listOf(AuroraGlass, GoldenHour, NeonReel)
+    val all: List<ArkThemeSpec> = listOf(LiquidLight, AuroraGlass, GoldenHour, NeonReel)
 
     fun forPreset(preset: ArkThemePreset): ArkThemeSpec = when (preset) {
+        ArkThemePreset.LIQUID_LIGHT -> LiquidLight
         ArkThemePreset.AURORA_GLASS -> AuroraGlass
         ArkThemePreset.GOLDEN_HOUR -> GoldenHour
         ArkThemePreset.NEON_REEL -> NeonReel
+    }
+
+    fun forEngine(engine: ArkLiveEngine): ArkThemeSpec? = when (engine) {
+        ArkLiveEngine.OFF -> null
+        ArkLiveEngine.EDIT_BAY -> EditBay
+        ArkLiveEngine.LENS -> Lens
+        ArkLiveEngine.SCOPE -> Scope
     }
 
     val accentSwatches: List<Pair<String, Color>> = listOf(
@@ -300,39 +468,76 @@ fun arkTypography(): Typography = Typography(
     labelSmall = TextStyle(fontFamily = ArkFonts.Body, fontWeight = FontWeight.Medium, fontSize = 10.sp, lineHeight = 13.sp),
 )
 
-fun arkColorScheme(spec: ArkThemeSpec, accent: Color, highContrast: Boolean) = darkColorScheme(
-    primary = accent,
-    onPrimary = spec.onPrimary,
-    primaryContainer = accent.copy(alpha = if (highContrast) 0.9f else 0.22f),
-    onPrimaryContainer = if (highContrast) spec.onPrimary else accent,
-    secondary = spec.secondary,
-    onSecondary = spec.onPrimary,
-    secondaryContainer = spec.secondary.copy(alpha = 0.22f),
-    onSecondaryContainer = spec.secondary,
-    tertiary = spec.tertiary,
-    onTertiary = spec.onPrimary,
-    tertiaryContainer = spec.tertiary.copy(alpha = 0.20f),
-    onTertiaryContainer = spec.tertiary,
-    error = spec.danger,
-    onError = spec.onPrimary,
-    errorContainer = spec.danger.copy(alpha = 0.24f),
-    onErrorContainer = spec.danger,
-    background = if (highContrast) Color(0xFF03040A) else spec.background,
-    onBackground = if (highContrast) Color.White else spec.text,
-    surface = if (highContrast) Color(0xFF060812) else spec.panel,
-    onSurface = if (highContrast) Color.White else spec.text,
-    surfaceVariant = spec.panelRaised,
-    onSurfaceVariant = if (highContrast) Color(0xFFF4F7FF) else spec.subtextStrong,
-    outline = if (highContrast) Color.White else spec.cardStrokeStrong,
-    outlineVariant = spec.cardStroke,
-    surfaceDim = spec.backgroundDeep,
-    surfaceBright = spec.panelHighest,
-    surfaceContainerLowest = spec.backgroundDeep,
-    surfaceContainerLow = spec.panel,
-    surfaceContainer = spec.panel,
-    surfaceContainerHigh = spec.panelRaised,
-    surfaceContainerHighest = spec.panelHighest,
-)
+fun arkColorScheme(spec: ArkThemeSpec, accent: Color, highContrast: Boolean) =
+    if (spec.isLight && !highContrast) {
+        lightColorScheme(
+            primary = accent,
+            onPrimary = spec.onPrimary,
+            primaryContainer = accent.copy(alpha = 0.14f),
+            onPrimaryContainer = accent,
+            secondary = spec.secondary,
+            onSecondary = Color.White,
+            secondaryContainer = spec.secondary.copy(alpha = 0.14f),
+            onSecondaryContainer = spec.secondary,
+            tertiary = spec.tertiary,
+            onTertiary = Color.White,
+            tertiaryContainer = spec.tertiary.copy(alpha = 0.14f),
+            onTertiaryContainer = spec.tertiary,
+            error = spec.danger,
+            onError = Color.White,
+            errorContainer = spec.danger.copy(alpha = 0.14f),
+            onErrorContainer = spec.danger,
+            background = spec.background,
+            onBackground = spec.text,
+            surface = spec.panel,
+            onSurface = spec.text,
+            surfaceVariant = spec.panelRaised,
+            onSurfaceVariant = spec.subtextStrong,
+            outline = spec.cardStrokeStrong,
+            outlineVariant = spec.cardStroke,
+            surfaceDim = spec.backgroundDeep,
+            surfaceBright = spec.panelRaised,
+            surfaceContainerLowest = spec.panelRaised,
+            surfaceContainerLow = spec.panel,
+            surfaceContainer = spec.panel,
+            surfaceContainerHigh = spec.panelHighest,
+            surfaceContainerHighest = spec.panelHighest,
+        )
+    } else {
+        darkColorScheme(
+            primary = accent,
+            onPrimary = spec.onPrimary,
+            primaryContainer = accent.copy(alpha = if (highContrast) 0.9f else 0.22f),
+            onPrimaryContainer = if (highContrast) spec.onPrimary else accent,
+            secondary = spec.secondary,
+            onSecondary = spec.onPrimary,
+            secondaryContainer = spec.secondary.copy(alpha = 0.22f),
+            onSecondaryContainer = spec.secondary,
+            tertiary = spec.tertiary,
+            onTertiary = spec.onPrimary,
+            tertiaryContainer = spec.tertiary.copy(alpha = 0.20f),
+            onTertiaryContainer = spec.tertiary,
+            error = spec.danger,
+            onError = spec.onPrimary,
+            errorContainer = spec.danger.copy(alpha = 0.24f),
+            onErrorContainer = spec.danger,
+            background = if (highContrast) Color(0xFF03040A) else spec.background,
+            onBackground = if (highContrast) Color.White else spec.text,
+            surface = if (highContrast) Color(0xFF060812) else spec.panel,
+            onSurface = if (highContrast) Color.White else spec.text,
+            surfaceVariant = spec.panelRaised,
+            onSurfaceVariant = if (highContrast) Color(0xFFF4F7FF) else spec.subtextStrong,
+            outline = if (highContrast) Color.White else spec.cardStrokeStrong,
+            outlineVariant = spec.cardStroke,
+            surfaceDim = spec.backgroundDeep,
+            surfaceBright = spec.panelHighest,
+            surfaceContainerLowest = spec.backgroundDeep,
+            surfaceContainerLow = spec.panel,
+            surfaceContainer = spec.panel,
+            surfaceContainerHigh = spec.panelRaised,
+            surfaceContainerHighest = spec.panelHighest,
+        )
+    }
 
 fun arkShapes(runtime: ArkRuntimeTheme): Shapes = Shapes(
     extraSmall = RoundedCornerShape((runtime.cardCorner * 0.4f).coerceAtLeast(4.dp)),

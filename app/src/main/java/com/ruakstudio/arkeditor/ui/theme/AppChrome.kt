@@ -229,11 +229,15 @@ fun ClearCutStatusTag(
     icon: ImageVector? = null
 ) {
     val colors = LocalClearCutColors.current
+    val isLight = LocalArkTheme.current.spec.isLight
+    val fgAccent = if (isLight && (0.299f * accent.red + 0.587f * accent.green + 0.114f * accent.blue) > 0.55f) {
+        Color(accent.red * 0.48f, accent.green * 0.48f, accent.blue * 0.48f, accent.alpha)
+    } else accent
     Surface(
         modifier = modifier,
-        color = accent.copy(alpha = if (colors.highContrast) 0.26f else 0.12f),
+        color = fgAccent.copy(alpha = if (colors.highContrast) 0.26f else 0.12f),
         shape = RoundedCornerShape(Radius.xs),
-        border = BorderStroke(1.dp, accent.copy(alpha = if (colors.highContrast) 0.95f else 0.2f))
+        border = BorderStroke(1.dp, fgAccent.copy(alpha = if (colors.highContrast) 0.95f else 0.25f))
     ) {
         Row(
             modifier = Modifier.padding(horizontal = Spacing.sm, vertical = 6.dp),
@@ -244,13 +248,13 @@ fun ClearCutStatusTag(
                 Icon(
                     imageVector = icon,
                     contentDescription = null,
-                    tint = accent,
+                    tint = fgAccent,
                     modifier = Modifier.size(13.dp)
                 )
             }
             Text(
                 text = text,
-                color = accent,
+                color = fgAccent,
                 style = MaterialTheme.typography.labelMedium,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis

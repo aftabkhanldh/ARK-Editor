@@ -3928,4 +3928,38 @@
     <string name="crop_frame_pan_y">Pan Y</string>
     <string name="crop_frame_reset">Reset Frame</string>
     <string name="crop_frame_select_clip">Select a clip to adjust zoom and straighten.</string>
+
+    <!-- ARK Editor v2 Pro & Prompts strings -->
+    <string name="pro_title">ARK Editor Pro</string>
+    <string name="pro_active">Pro is active</string>
+    <string name="pro_get_button">Get Pro - ₹49</string>
+    <string name="pro_pay_button">Pay ₹49</string>
+    <string name="pro_payment_unavailable">Payment is not available yet</string>
+    <string name="pro_payment_cancelled">Payment cancelled</string>
+    <string name="pro_payment_failed">Payment failed. Please try again.</string>
+    <string name="pro_sheet_title">Unlock ARK Editor Pro</string>
+    <string name="pro_sheet_price_note">One-time unlock (payment backend pending)</string>
+    <string name="pro_benefit_daily_prompt">Daily curated Pro edit prompt</string>
+    <string name="pro_benefit_tools">Access to all 8 Pro tools as they launch</string>
+    <string name="pro_benefit_updates">Support independent development at Ruak Studio</string>
+    <string name="pro_today_prompt">Today\'s Pro prompt</string>
+    <string name="pro_unlock_prompt_hint">Unlock Pro to see today\'s prompt</string>
+    <string name="pro_copy_prompt">Copy prompt</string>
+    <string name="pro_tools_heading">Pro tools</string>
+    <string name="pro_tool_soon">Soon</string>
+    <string name="pro_tool_locked">Locked</string>
+    <string name="pro_close">Close</string>
+    <string name="prompts_title">Reel Edit Prompts</string>
+    <string name="prompts_subtitle">Copy a prompt, open Claude, describe your clip and get a step-by-step edit plan.</string>
+    <string name="prompts_search_placeholder">Search prompts or categories...</string>
+    <string name="prompts_detail_hint">Copy this prompt, open Claude, describe your clip length and content, and follow the step-by-step edit plan in ARK Editor.</string>
+    <string name="prompts_copy">Copy</string>
+    <string name="prompts_share">Share</string>
+    <string name="prompts_open_ai">Open in AI Assistant</string>
+    <string name="prompts_copied_toast">Prompt copied</string>
+    <string name="prompts_share_ref_image">Save / Share Reference Image</string>
+    <string name="home_exit_title">Exit ARK Editor?</string>
+    <string name="home_exit_body">Your projects are saved.</string>
+    <string name="home_exit_ok">OK</string>
+    <string name="home_exit_cancel">Cancel</string>
 </resources>

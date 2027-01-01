@@ -7,9 +7,6 @@ import android.content.Intent
 import android.graphics.BitmapFactory
 import android.net.Uri
 import android.widget.Toast
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.PickVisualMediaRequest
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
@@ -22,25 +19,22 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.AddPhotoAlternate
+import androidx.compose.material.icons.automirrored.rounded.OpenInNew
 import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.ContentCopy
 import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material.icons.rounded.FavoriteBorder
 import androidx.compose.material.icons.rounded.Movie
-import androidx.compose.material.icons.rounded.OpenInNew
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material3.Icon
@@ -60,6 +54,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -67,6 +62,7 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.core.content.FileProvider
+import com.ruakstudio.arkeditor.R
 import com.ruakstudio.arkeditor.ui.glass.GlassButton
 import com.ruakstudio.arkeditor.ui.glass.GlassChip
 import com.ruakstudio.arkeditor.ui.glass.GlassIconButton
@@ -139,6 +135,7 @@ fun PromptHubScreen(
     var selectedCategory by remember { mutableStateOf("All") }
     var searchQuery by remember { mutableStateOf("") }
     var activePrompt by remember { mutableStateOf<PromptItem?>(null) }
+    val copiedToast = stringResource(R.string.prompts_copied_toast)
 
     val allPrompts = remember(categories) { categories.flatMap { it.prompts } }
     val filtered = remember(allPrompts, selectedCategory, searchQuery, favoriteIds) {
@@ -160,21 +157,21 @@ fun PromptHubScreen(
             start = 16.dp,
             end = 16.dp,
             top = contentPadding.calculateTopPadding() + 14.dp,
-            bottom = contentPadding.calculateBottomPadding() + 104.dp,
+            bottom = contentPadding.calculateBottomPadding() + 16.dp,
         ),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         item {
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(
-                    text = "AI Prompt Hub",
+                    text = stringResource(R.string.prompts_title),
                     fontFamily = ArkFonts.Display,
                     fontWeight = FontWeight.Bold,
                     fontSize = 26.sp,
                     color = theme.spec.text,
                 )
                 Text(
-                    text = "Offline library of ${allPrompts.size} prompts. ARK Editor does not generate video itself — copy or share any prompt with Claude, ChatGPT, or Gemini.",
+                    text = stringResource(R.string.prompts_subtitle),
                     fontFamily = ArkFonts.Body,
                     fontSize = 12.sp,
                     color = theme.spec.subtext,
@@ -186,7 +183,7 @@ fun PromptHubScreen(
             OutlinedTextField(
                 value = searchQuery,
                 onValueChange = { searchQuery = it },
-                placeholder = { Text("Search prompts or categories...", fontFamily = ArkFonts.Body, color = theme.spec.subtext) },
+                placeholder = { Text(stringResource(R.string.prompts_search_placeholder), fontFamily = ArkFonts.Body, color = theme.spec.subtext) },
                 leadingIcon = { Icon(Icons.Rounded.Search, null, tint = theme.accent) },
                 trailingIcon = {
                     if (searchQuery.isNotEmpty()) {
@@ -237,7 +234,7 @@ fun PromptHubScreen(
                 item = item,
                 isFavorite = item.id in favoriteIds,
                 onToggleFavorite = { onToggleFavorite(item.id) },
-                onCopy = { copyPrompt(context, item.prompt) },
+                onCopy = { copyPrompt(context, item.prompt, copiedToast) },
                 onClick = { activePrompt = item },
             )
         }
@@ -265,10 +262,10 @@ private fun PromptCard(
     val gradientColors = remember(item.category, theme.spec.preset) {
         val hash = item.category.hashCode()
         when (kotlin.math.abs(hash) % 4) {
-            0 -> listOf(theme.spec.auroraA.copy(alpha = 0.55f), theme.spec.auroraB.copy(alpha = 0.35f))
-            1 -> listOf(theme.spec.auroraC.copy(alpha = 0.55f), theme.spec.auroraD.copy(alpha = 0.35f))
-            2 -> listOf(theme.spec.auroraB.copy(alpha = 0.55f), theme.spec.auroraA.copy(alpha = 0.35f))
-            else -> listOf(theme.spec.auroraD.copy(alpha = 0.55f), theme.spec.auroraC.copy(alpha = 0.35f))
+            0 -> listOf(theme.spec.auroraA.copy(alpha = 0.65f), theme.spec.auroraB.copy(alpha = 0.45f))
+            1 -> listOf(theme.spec.auroraC.copy(alpha = 0.65f), theme.spec.auroraD.copy(alpha = 0.45f))
+            2 -> listOf(theme.spec.auroraB.copy(alpha = 0.65f), theme.spec.auroraA.copy(alpha = 0.45f))
+            else -> listOf(theme.spec.auroraD.copy(alpha = 0.65f), theme.spec.auroraC.copy(alpha = 0.45f))
         }
     }
 
@@ -348,10 +345,7 @@ private fun PromptDetailDialog(
 ) {
     val context = LocalContext.current
     val theme = LocalArkTheme.current
-    var pickedPhotoUri by remember { mutableStateOf<Uri?>(null) }
-    val photoPicker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
-        if (uri != null) pickedPhotoUri = uri
-    }
+    val copiedToast = stringResource(R.string.prompts_copied_toast)
     val assetRefBitmap = remember(item.referenceImage) {
         item.referenceImage?.let { rel ->
             runCatching {
@@ -392,7 +386,7 @@ private fun PromptDetailDialog(
                         onClick = onToggleFavorite,
                     )
                     Spacer(Modifier.width(4.dp))
-                    GlassIconButton(icon = Icons.Rounded.Close, contentDescription = "Close", onClick = onDismiss)
+                    GlassIconButton(icon = Icons.Rounded.Close, contentDescription = stringResource(R.string.pro_close), onClick = onDismiss)
                 }
 
                 if (assetRefBitmap != null) {
@@ -406,30 +400,17 @@ private fun PromptDetailDialog(
                             .clip(RoundedCornerShape(14.dp)),
                     )
                     GlassButton(
-                        text = "Save / Share Reference Image",
+                        text = stringResource(R.string.prompts_share_ref_image),
                         icon = Icons.Rounded.Share,
                         primary = false,
                         onClick = { shareAssetImageWithPrompt(context, item.referenceImage!!, item.prompt) },
                         modifier = Modifier.fillMaxWidth(),
                     )
-                } else {
-                    GlassButton(
-                        text = if (pickedPhotoUri == null) "Add your image" else "Change attached image",
-                        icon = Icons.Rounded.AddPhotoAlternate,
-                        primary = false,
-                        onClick = {
-                            photoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
-                        },
-                        modifier = Modifier.fillMaxWidth(),
-                    )
-                    if (pickedPhotoUri != null) {
-                        Text("Image attached — tap Share to send photo + prompt together.", fontFamily = ArkFonts.Body, fontSize = 11.sp, color = theme.spec.success)
-                    }
                 }
 
                 GlassSurface(
                     modifier = Modifier.fillMaxWidth(),
-                    tint = theme.spec.backgroundDeep.copy(alpha = 0.7f),
+                    tint = if (theme.spec.isLight) theme.spec.panelRaised else theme.spec.backgroundDeep.copy(alpha = 0.7f),
                     contentPadding = PaddingValues(14.dp),
                 ) {
                     Text(
@@ -442,7 +423,7 @@ private fun PromptDetailDialog(
                 }
 
                 Text(
-                    text = "Note: ARK Editor does not generate AI video directly. Copy or open this prompt in your preferred AI tool.",
+                    text = stringResource(R.string.prompts_detail_hint),
                     fontFamily = ArkFonts.Body,
                     fontSize = 11.sp,
                     color = theme.spec.subtext,
@@ -450,28 +431,34 @@ private fun PromptDetailDialog(
 
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     GlassButton(
-                        text = "Copy",
+                        text = stringResource(R.string.prompts_copy),
                         icon = Icons.Rounded.ContentCopy,
-                        onClick = { copyPrompt(context, item.prompt) },
+                        onClick = { copyPrompt(context, item.prompt, copiedToast) },
                         modifier = Modifier.weight(1f),
                     )
                     GlassButton(
-                        text = "Share",
+                        text = stringResource(R.string.prompts_share),
                         icon = Icons.Rounded.Share,
                         primary = false,
-                        onClick = { sharePrompt(context, item.prompt, pickedPhotoUri) },
+                        onClick = { sharePrompt(context, item.prompt, null) },
                         modifier = Modifier.weight(1f),
                     )
                 }
 
-                Text("Open in AI Assistant", fontFamily = ArkFonts.Display, fontWeight = FontWeight.SemiBold, fontSize = 13.sp, color = theme.spec.text)
+                Text(
+                    stringResource(R.string.prompts_open_ai),
+                    fontFamily = ArkFonts.Display,
+                    fontWeight = FontWeight.SemiBold,
+                    fontSize = 13.sp,
+                    color = theme.spec.text,
+                )
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     GlassChip(
                         label = "Claude",
                         selected = false,
-                        icon = Icons.Rounded.OpenInNew,
+                        icon = Icons.AutoMirrored.Rounded.OpenInNew,
                         onClick = {
-                            copyPrompt(context, item.prompt)
+                            copyPrompt(context, item.prompt, copiedToast)
                             openAiAppOrWeb(context, "com.anthropic.claude", "https://claude.ai/new")
                         },
                         modifier = Modifier.weight(1f),
@@ -479,9 +466,9 @@ private fun PromptDetailDialog(
                     GlassChip(
                         label = "ChatGPT",
                         selected = false,
-                        icon = Icons.Rounded.OpenInNew,
+                        icon = Icons.AutoMirrored.Rounded.OpenInNew,
                         onClick = {
-                            copyPrompt(context, item.prompt)
+                            copyPrompt(context, item.prompt, copiedToast)
                             openAiAppOrWeb(context, "com.openai.chatgpt", "https://chatgpt.com/")
                         },
                         modifier = Modifier.weight(1f),
@@ -489,9 +476,9 @@ private fun PromptDetailDialog(
                     GlassChip(
                         label = "Gemini",
                         selected = false,
-                        icon = Icons.Rounded.OpenInNew,
+                        icon = Icons.AutoMirrored.Rounded.OpenInNew,
                         onClick = {
-                            copyPrompt(context, item.prompt)
+                            copyPrompt(context, item.prompt, copiedToast)
                             openAiAppOrWeb(context, "com.google.android.apps.bard", "https://gemini.google.com/")
                         },
                         modifier = Modifier.weight(1f),
@@ -502,10 +489,10 @@ private fun PromptDetailDialog(
     }
 }
 
-private fun copyPrompt(context: Context, text: String) {
+private fun copyPrompt(context: Context, text: String, toast: String) {
     val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
     cm.setPrimaryClip(ClipData.newPlainText("ARK Editor Prompt", text))
-    Toast.makeText(context, "Prompt copied", Toast.LENGTH_SHORT).show()
+    Toast.makeText(context, toast, Toast.LENGTH_SHORT).show()
 }
 
 private fun sharePrompt(context: Context, text: String, imageUri: Uri?) {

@@ -1,5 +1,13 @@
 package com.ruakstudio.arkeditor
 
+import com.ruakstudio.arkeditor.ui.theme.LocalArkTheme
+import com.ruakstudio.arkeditor.ui.pro.ProScreen
+import com.ruakstudio.arkeditor.engine.ArkThemePreset
+import androidx.core.view.WindowCompat
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.Color
+import androidx.compose.foundation.background
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
@@ -120,8 +128,9 @@ class MainActivity : ComponentActivity() {
             if (showSplash) {
                 LaunchedEffect(Unit) {
                     val startMs = SystemClock.uptimeMillis()
-                    // Real startup work: warm DataStore preferences + Room project list.
+                    // Real startup work: reset any legacy preview Pro flag, then warm DataStore + Room.
                     withContext(Dispatchers.IO) {
+                        runCatching { settingsRepository.resetLegacyPreviewProUnlock() }
                         runCatching { settingsRepository.settings.first() }
                     }
                     startupProgress = 0.55f
@@ -140,6 +149,12 @@ class MainActivity : ComponentActivity() {
                 }
             }
 
+            LaunchedEffect(Unit) {
+                withContext(Dispatchers.IO) {
+                    runCatching { settingsRepository.resetLegacyPreviewProUnlock() }
+                }
+            }
+
             ClearCutTheme(
                 appearanceMode = settings.appearanceMode,
                 themePreset = settings.themePreset,
@@ -154,13 +169,13 @@ class MainActivity : ComponentActivity() {
                 allowGlassEffects = remember { shouldEnableGlassEffects() },
                 systemAnimationsEnabled = !systemRemoveAnimations,
                 pauseAmbientMotion = remember { isBatterySaverActive() },
+                liveEngine = settings.liveEngine,
             ) {
                 val navController = rememberNavController()
                 val currentBackStackEntry by navController.currentBackStackEntryAsState()
                 val currentRoute = currentBackStackEntry?.destination?.route
                 val rootModifier = Modifier
                     .fillMaxSize()
-                    .safeDrawingPadding()
                     .imePadding()
                     .semantics { testTagsAsResourceId = true }
                 var isTabletopPosture by remember { mutableStateOf(false) }
@@ -230,6 +245,15 @@ class MainActivity : ComponentActivity() {
                     }
                 }
 
+                // Dark status-bar icons on light screens, light icons on dark ones and in the editor.
+                val lightBars = LocalArkTheme.current.spec.isLight && currentRoute?.startsWith("editor") != true && !showSplash
+                LaunchedEffect(lightBars, showSplash) {
+                    WindowCompat.getInsetsController(window, window.decorView).apply {
+                        isAppearanceLightStatusBars = lightBars || showSplash
+                        isAppearanceLightNavigationBars = lightBars || showSplash
+                    }
+                }
+
                 Box(modifier = Modifier.fillMaxSize()) {
                     CompositionLocalProvider(LocalTabletopPosture provides isTabletopPosture) {
                         NavHost(
@@ -250,12 +274,22 @@ class MainActivity : ComponentActivity() {
                                     onOpenDeveloper = { navController.navigate("developer") },
                                     onOpenEngineSettings = { navController.navigate("settings") },
                                     onReplayTutorial = openTutorial,
+                                    onOpenPro = { navController.navigate("pro") },
                                     openNewProject = pendingNewProjectShortcut,
                                     onNewProjectOpened = { pendingNewProjectShortcut = false },
                                     pendingImportItems = pendingIncomingMedia,
                                     onPendingImportHandled = { pendingIncomingMedia = emptyList() },
                                     pendingDocumentItems = pendingIncomingDocuments,
                                     onPendingDocumentImportHandled = { pendingIncomingDocuments = emptyList() }
+                                )
+                            }
+                            composable("pro") {
+                                val scope = rememberCoroutineScope()
+                                ProScreen(
+                                    unlocked = settings.proUnlocked,
+                                    paymentGateway = com.ruakstudio.arkeditor.engine.UnavailablePaymentGateway,
+                                    onProUnlocked = { scope.launch { settingsRepository.updateProUnlocked(true) } },
+                                    onBack = { navController.popBackStack() },
                                 )
                             }
                             composable("about") {
@@ -285,9 +319,11 @@ class MainActivity : ComponentActivity() {
                                     }
                                 )
                             ) {
-                                EditorScreen(
-                                    onBack = { navController.popBackStack() }
-                                )
+                                EditorFrame(settings) {
+                                    EditorScreen(
+                                        onBack = { navController.popBackStack() }
+                                    )
+                                }
                             }
                             composable(
                                 route = "editor/{projectId}?expectRecovery={expectRecovery}&replayTutorial={replayTutorial}",
@@ -302,9 +338,11 @@ class MainActivity : ComponentActivity() {
                                     }
                                 )
                             ) {
-                                EditorScreen(
-                                    onBack = { navController.popBackStack() }
-                                )
+                                EditorFrame(settings) {
+                                    EditorScreen(
+                                        onBack = { navController.popBackStack() }
+                                    )
+                                }
                             }
                         }
                     }
@@ -480,6 +518,20 @@ class MainActivity : ComponentActivity() {
     companion object {
         const val ACTION_NEW_PROJECT = "com.ruakstudio.arkeditor.action.NEW_PROJECT"
         const val ACTION_OPEN_RECENT = "com.ruakstudio.arkeditor.action.OPEN_RECENT"
+    }
+}
+
+/** The editor stays dark in every palette so footage is judged against a neutral canvas. */
+@Composable
+private fun EditorFrame(settings: AppSettings, content: @Composable () -> Unit) {
+    ClearCutTheme(
+        appearanceMode = settings.appearanceMode,
+        themePreset = ArkThemePreset.AURORA_GLASS,
+        animationLevel = settings.animationLevel,
+        hapticStrength = settings.hapticStrength,
+        uiSoundsEnabled = settings.uiSoundsEnabled,
+    ) {
+        Box(Modifier.fillMaxSize().background(Color(0xFF04060F)).safeDrawingPadding()) { content() }
     }
 }
 

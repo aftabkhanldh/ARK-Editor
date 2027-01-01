@@ -130,6 +130,10 @@ fun ArkAuroraBackground(
     modifier: Modifier = Modifier,
     theme: ArkRuntimeTheme = LocalArkTheme.current,
 ) {
+    if (theme.liveEngine != com.ruakstudio.arkeditor.engine.ArkLiveEngine.OFF) {
+        LiveEngineBackground(theme = theme, modifier = modifier)
+        return
+    }
     val phase = if (theme.ambientMotionEnabled) {
         val transition = rememberInfiniteTransition(label = "ark_aurora")
         val animated by transition.animateFloat(
@@ -324,7 +328,7 @@ fun GlassSurface(
     Box(
         modifier = modifier
             .onSizeChanged { sizePx = it }
-            .shadow(elevation = if (glassActive) elevation else 2.dp, shape = resolvedShape, clip = false)
+            .shadow(elevation = if (theme.spec.isLight) 0.dp else if (glassActive) elevation else 2.dp, shape = resolvedShape, clip = false)
             .clip(resolvedShape)
             .then(effectModifier)
             .background(

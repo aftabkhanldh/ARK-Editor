@@ -3653,4 +3653,38 @@
     <string name="crop_frame_pan_y">Desplazar Y</string>
     <string name="crop_frame_reset">Restablecer encuadre</string>
     <string name="crop_frame_select_clip">Selecciona un clip para ajustar zoom y ángulo.</string>
+
+    <!-- ARK Editor v2 Pro & Prompts strings -->
+    <string name="pro_title">ARK Editor Pro</string>
+    <string name="pro_active">Pro está activo</string>
+    <string name="pro_get_button">Obtener Pro - ₹49</string>
+    <string name="pro_pay_button">Pagar ₹49</string>
+    <string name="pro_payment_unavailable">El pago aún no está disponible</string>
+    <string name="pro_payment_cancelled">Pago cancelado</string>
+    <string name="pro_payment_failed">Error en el pago. Inténtalo de nuevo.</string>
+    <string name="pro_sheet_title">Desbloquear ARK Editor Pro</string>
+    <string name="pro_sheet_price_note">Pago único (pasarela pendiente)</string>
+    <string name="pro_benefit_daily_prompt">Prompt Pro diario seleccionado</string>
+    <string name="pro_benefit_tools">Acceso a las 8 herramientas Pro al lanzarse</string>
+    <string name="pro_benefit_updates">Apoya el desarrollo independiente de Ruak Studio</string>
+    <string name="pro_today_prompt">Prompt Pro de hoy</string>
+    <string name="pro_unlock_prompt_hint">Desbloquea Pro para ver el prompt de hoy</string>
+    <string name="pro_copy_prompt">Copiar prompt</string>
+    <string name="pro_tools_heading">Herramientas Pro</string>
+    <string name="pro_tool_soon">Pronto</string>
+    <string name="pro_tool_locked">Bloqueado</string>
+    <string name="pro_close">Cerrar</string>
+    <string name="prompts_title">Prompts de edición</string>
+    <string name="prompts_subtitle">Copia un prompt, abre Claude, describe tu clip y obtén un plan paso a paso.</string>
+    <string name="prompts_search_placeholder">Buscar prompts o categorías...</string>
+    <string name="prompts_detail_hint">Copia este prompt, abre Claude, describe la duración y contenido de tu clip, y sigue el plan en ARK Editor.</string>
+    <string name="prompts_copy">Copiar</string>
+    <string name="prompts_share">Compartir</string>
+    <string name="prompts_open_ai">Abrir en asistente IA</string>
+    <string name="prompts_copied_toast">Prompt copiado</string>
+    <string name="prompts_share_ref_image">Guardar / compartir imagen de referencia</string>
+    <string name="home_exit_title">¿Salir de ARK Editor?</string>
+    <string name="home_exit_body">Tus proyectos están guardados.</string>
+    <string name="home_exit_ok">Aceptar</string>
+    <string name="home_exit_cancel">Cancelar</string>
 </resources>

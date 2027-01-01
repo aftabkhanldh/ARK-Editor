@@ -11,13 +11,13 @@ SPEC.loader.exec_module(MODULE)
 
 
 class VerifyOtioExportsTest(unittest.TestCase):
-    def test_third_party_otio_without_clearcut_metadata_is_allowed(self):
+    def test_third_party_otio_without_arkeditor_metadata_is_allowed(self):
         MODULE.validate_contract_metadata(
             {"OTIO_SCHEMA": MODULE.OTIO_ROOT_SCHEMA, "metadata": {}},
             Path("third-party.otio"),
         )
 
-    def test_clearcut_contract_metadata_is_exact(self):
+    def test_arkeditor_contract_metadata_is_exact(self):
         MODULE.validate_contract_metadata(
             {
                 "metadata": {
@@ -28,7 +28,7 @@ class VerifyOtioExportsTest(unittest.TestCase):
             Path("clearcut.otio"),
         )
 
-    def test_future_clearcut_schema_is_rejected(self):
+    def test_future_arkeditor_schema_is_rejected(self):
         with self.assertRaisesRegex(ValueError, "schema version"):
             MODULE.validate_contract_metadata(
                 {

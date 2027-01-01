@@ -1,0 +1,1655 @@
+{
+  "version": 1,
+  "templates": [
+    {
+      "id": "reel_beat_drop",
+      "name": "Beat Drop",
+      "category": "Reels",
+      "description": "Fast punchy reel built for music drops",
+      "aspectRatio": "9:16",
+      "transitionType": "ZOOM_IN",
+      "transitionDurationMs": 450,
+      "effectType": "BEAT_ZOOM",
+      "effectIntensity": 0.45,
+      "filterPresetId": "social_neon",
+      "slots": [
+        {
+          "index": 0,
+          "label": "Clip 1",
+          "durationMs": 1800
+        },
+        {
+          "index": 1,
+          "label": "Clip 2",
+          "durationMs": 1000
+        },
+        {
+          "index": 2,
+          "label": "Clip 3",
+          "durationMs": 1000
+        },
+        {
+          "index": 3,
+          "label": "Clip 4",
+          "durationMs": 1200
+        },
+        {
+          "index": 4,
+          "label": "Clip 5",
+          "durationMs": 1500
+        }
+      ],
+      "texts": [
+        {
+          "text": "DROP ON",
+          "startMs": 200,
+          "endMs": 2400,
+          "y": 0.24,
+          "style": "title"
+        },
+        {
+          "text": "THE BEAT",
+          "startMs": 4100,
+          "endMs": 6500,
+          "y": 0.72,
+          "style": "accent"
+        }
+      ]
+    },
+    {
+      "id": "reel_outfit_change",
+      "name": "Outfit Change",
+      "category": "Reels",
+      "description": "Snap transition outfit reveal",
+      "aspectRatio": "9:16",
+      "transitionType": "WIPE_LEFT",
+      "transitionDurationMs": 450,
+      "effectType": "DREAMY_GLOW",
+      "effectIntensity": 0.45,
+      "filterPresetId": "social_pop",
+      "slots": [
+        {
+          "index": 0,
+          "label": "Clip 1",
+          "durationMs": 2000
+        },
+        {
+          "index": 1,
+          "label": "Clip 2",
+          "durationMs": 1800
+        },
+        {
+          "index": 2,
+          "label": "Clip 3",
+          "durationMs": 1800
+        },
+        {
+          "index": 3,
+          "label": "Clip 4",
+          "durationMs": 2000
+        }
+      ],
+      "texts": [
+        {
+          "text": "BEFORE",
+          "startMs": 200,
+          "endMs": 2400,
+          "y": 0.24,
+          "style": "title"
+        },
+        {
+          "text": "THE LOOK",
+          "startMs": 5200,
+          "endMs": 7600,
+          "y": 0.72,
+          "style": "accent"
+        }
+      ]
+    },
+    {
+      "id": "reel_day_in_life",
+      "name": "Day in My Life",
+      "category": "Reels",
+      "description": "Warm airy vlog montage",
+      "aspectRatio": "9:16",
+      "transitionType": "DISSOLVE",
+      "transitionDurationMs": 450,
+      "effectType": "BLOOM",
+      "effectIntensity": 0.45,
+      "filterPresetId": "social_glow",
+      "slots": [
+        {
+          "index": 0,
+          "label": "Clip 1",
+          "durationMs": 2200
+        },
+        {
+          "index": 1,
+          "label": "Clip 2",
+          "durationMs": 2200
+        },
+        {
+          "index": 2,
+          "label": "Clip 3",
+          "durationMs": 2200
+        },
+        {
+          "index": 3,
+          "label": "Clip 4",
+          "durationMs": 2200
+        },
+        {
+          "index": 4,
+          "label": "Clip 5",
+          "durationMs": 2200
+        }
+      ],
+      "texts": [
+        {
+          "text": "A DAY IN",
+          "startMs": 200,
+          "endMs": 2400,
+          "y": 0.24,
+          "style": "title"
+        },
+        {
+          "text": "MY LIFE",
+          "startMs": 8600,
+          "endMs": 11000,
+          "y": 0.72,
+          "style": "accent"
+        }
+      ]
+    },
+    {
+      "id": "reel_glow_up",
+      "name": "Glow Up",
+      "category": "Reels",
+      "description": "Before-and-after glow reveal",
+      "aspectRatio": "9:16",
+      "transitionType": "FADE_WHITE",
+      "transitionDurationMs": 450,
+      "effectType": "SPARKLES",
+      "effectIntensity": 0.45,
+      "filterPresetId": "social_summer",
+      "slots": [
+        {
+          "index": 0,
+          "label": "Clip 1",
+          "durationMs": 2500
+        },
+        {
+          "index": 1,
+          "label": "Clip 2",
+          "durationMs": 1500
+        },
+        {
+          "index": 2,
+          "label": "Clip 3",
+          "durationMs": 2500
+        }
+      ],
+      "texts": [
+        {
+          "text": "GLOW UP",
+          "startMs": 200,
+          "endMs": 2400,
+          "y": 0.24,
+          "style": "title"
+        },
+        {
+          "text": "2027",
+          "startMs": 4100,
+          "endMs": 6500,
+          "y": 0.72,
+          "style": "accent"
+        }
+      ]
+    },
+    {
+      "id": "reel_photo_dump",
+      "name": "Photo Dump",
+      "category": "Reels",
+      "description": "Quick stacked Polaroid photo dump",
+      "aspectRatio": "9:16",
+      "transitionType": "SLIDE_LEFT",
+      "transitionDurationMs": 450,
+      "effectType": "POLAROID",
+      "effectIntensity": 0.45,
+      "filterPresetId": "film_kodak",
+      "slots": [
+        {
+          "index": 0,
+          "label": "Clip 1",
+          "durationMs": 1200
+        },
+        {
+          "index": 1,
+          "label": "Clip 2",
+          "durationMs": 1200
+        },
+        {
+          "index": 2,
+          "label": "Clip 3",
+          "durationMs": 1200
+        },
+        {
+          "index": 3,
+          "label": "Clip 4",
+          "durationMs": 1200
+        },
+        {
+          "index": 4,
+          "label": "Clip 5",
+          "durationMs": 1200
+        },
+        {
+          "index": 5,
+          "label": "Clip 6",
+          "durationMs": 1200
+        }
+      ],
+      "texts": [
+        {
+          "text": "PHOTO",
+          "startMs": 200,
+          "endMs": 2400,
+          "y": 0.24,
+          "style": "title"
+        },
+        {
+          "text": "DUMP",
+          "startMs": 4800,
+          "endMs": 7200,
+          "y": 0.72,
+          "style": "accent"
+        }
+      ]
+    },
+    {
+      "id": "reel_transition_flow",
+      "name": "Transition Flow",
+      "category": "Reels",
+      "description": "High-energy whip transition sequence",
+      "aspectRatio": "9:16",
+      "transitionType": "CROSS_ZOOM",
+      "transitionDurationMs": 450,
+      "effectType": "WHIP_BLUR",
+      "effectIntensity": 0.45,
+      "filterPresetId": "social_crisp",
+      "slots": [
+        {
+          "index": 0,
+          "label": "Clip 1",
+          "durationMs": 1800
+        },
+        {
+          "index": 1,
+          "label": "Clip 2",
+          "durationMs": 1800
+        },
+        {
+          "index": 2,
+          "label": "Clip 3",
+          "durationMs": 1800
+        },
+        {
+          "index": 3,
+          "label": "Clip 4",
+          "durationMs": 1800
+        }
+      ],
+      "texts": [
+        {
+          "text": "SMOOTH",
+          "startMs": 200,
+          "endMs": 2400,
+          "y": 0.24,
+          "style": "title"
+        },
+        {
+          "text": "FLOW",
+          "startMs": 4800,
+          "endMs": 7200,
+          "y": 0.72,
+          "style": "accent"
+        }
+      ]
+    },
+    {
+      "id": "reel_before_after",
+      "name": "Before After",
+      "category": "Reels",
+      "description": "Clean split comparison reel",
+      "aspectRatio": "9:16",
+      "transitionType": "WIPE_RIGHT",
+      "transitionDurationMs": 450,
+      "effectType": "PRISM",
+      "effectIntensity": 0.45,
+      "filterPresetId": "cine_teal_orange",
+      "slots": [
+        {
+          "index": 0,
+          "label": "Clip 1",
+          "durationMs": 2800
+        },
+        {
+          "index": 1,
+          "label": "Clip 2",
+          "durationMs": 2800
+        }
+      ],
+      "texts": [
+        {
+          "text": "BEFORE",
+          "startMs": 200,
+          "endMs": 2400,
+          "y": 0.24,
+          "style": "title"
+        },
+        {
+          "text": "AFTER",
+          "startMs": 3200,
+          "endMs": 5600,
+          "y": 0.72,
+          "style": "accent"
+        }
+      ]
+    },
+    {
+      "id": "reel_quote_story",
+      "name": "Quote Story",
+      "category": "Reels",
+      "description": "Atmospheric animated quote card",
+      "aspectRatio": "9:16",
+      "transitionType": "DISSOLVE",
+      "transitionDurationMs": 450,
+      "effectType": "BOKEH",
+      "effectIntensity": 0.45,
+      "filterPresetId": "mood_velvet",
+      "slots": [
+        {
+          "index": 0,
+          "label": "Clip 1",
+          "durationMs": 4000
+        },
+        {
+          "index": 1,
+          "label": "Clip 2",
+          "durationMs": 4000
+        }
+      ],
+      "texts": [
+        {
+          "text": "DREAM BIG",
+          "startMs": 200,
+          "endMs": 2400,
+          "y": 0.24,
+          "style": "title"
+        },
+        {
+          "text": "STAY REAL",
+          "startMs": 5600,
+          "endMs": 8000,
+          "y": 0.72,
+          "style": "accent"
+        }
+      ]
+    },
+    {
+      "id": "cine_movie_trailer",
+      "name": "Movie Trailer",
+      "category": "Cinematic",
+      "description": "Epic widescreen trailer pacing",
+      "aspectRatio": "16:9",
+      "transitionType": "FADE_BLACK",
+      "transitionDurationMs": 450,
+      "effectType": "ANAMORPHIC_FLARE",
+      "effectIntensity": 0.45,
+      "filterPresetId": "cine_blockbuster",
+      "slots": [
+        {
+          "index": 0,
+          "label": "Clip 1",
+          "durationMs": 2500
+        },
+        {
+          "index": 1,
+          "label": "Clip 2",
+          "durationMs": 2000
+        },
+        {
+          "index": 2,
+          "label": "Clip 3",
+          "durationMs": 1600
+        },
+        {
+          "index": 3,
+          "label": "Clip 4",
+          "durationMs": 1400
+        },
+        {
+          "index": 4,
+          "label": "Clip 5",
+          "durationMs": 3000
+        }
+      ],
+      "texts": [
+        {
+          "text": "THIS SUMMER",
+          "startMs": 200,
+          "endMs": 2400,
+          "y": 0.24,
+          "style": "title"
+        },
+        {
+          "text": "COMING TO YOU",
+          "startMs": 8100,
+          "endMs": 10500,
+          "y": 0.72,
+          "style": "accent"
+        }
+      ]
+    },
+    {
+      "id": "cine_opening_titles",
+      "name": "Opening Titles",
+      "category": "Cinematic",
+      "description": "Slow atmospheric opening credits",
+      "aspectRatio": "16:9",
+      "transitionType": "DISSOLVE",
+      "transitionDurationMs": 450,
+      "effectType": "GOD_RAYS",
+      "effectIntensity": 0.45,
+      "filterPresetId": "cine_anamorphic",
+      "slots": [
+        {
+          "index": 0,
+          "label": "Clip 1",
+          "durationMs": 4000
+        },
+        {
+          "index": 1,
+          "label": "Clip 2",
+          "durationMs": 3500
+        },
+        {
+          "index": 2,
+          "label": "Clip 3",
+          "durationMs": 3500
+        }
+      ],
+      "texts": [
+        {
+          "text": "PRESENTED BY",
+          "startMs": 200,
+          "endMs": 2400,
+          "y": 0.24,
+          "style": "title"
+        },
+        {
+          "text": "YOUR STORY",
+          "startMs": 8600,
+          "endMs": 11000,
+          "y": 0.72,
+          "style": "accent"
+        }
+      ]
+    },
+    {
+      "id": "cine_teal_orange",
+      "name": "Teal & Orange Travel",
+      "category": "Cinematic",
+      "description": "Crisp teal-orange travel edit",
+      "aspectRatio": "16:9",
+      "transitionType": "CROSS_ZOOM",
+      "transitionDurationMs": 450,
+      "effectType": "BLOOM",
+      "effectIntensity": 0.45,
+      "filterPresetId": "cine_teal_orange",
+      "slots": [
+        {
+          "index": 0,
+          "label": "Clip 1",
+          "durationMs": 2400
+        },
+        {
+          "index": 1,
+          "label": "Clip 2",
+          "durationMs": 2400
+        },
+        {
+          "index": 2,
+          "label": "Clip 3",
+          "durationMs": 2400
+        },
+        {
+          "index": 3,
+          "label": "Clip 4",
+          "durationMs": 2400
+        }
+      ],
+      "texts": [
+        {
+          "text": "EXPLORE",
+          "startMs": 200,
+          "endMs": 2400,
+          "y": 0.24,
+          "style": "title"
+        },
+        {
+          "text": "THE WORLD",
+          "startMs": 7200,
+          "endMs": 9600,
+          "y": 0.72,
+          "style": "accent"
+        }
+      ]
+    },
+    {
+      "id": "cine_noir_story",
+      "name": "Noir Story",
+      "category": "Cinematic",
+      "description": "Monochrome moody storytelling",
+      "aspectRatio": "16:9",
+      "transitionType": "FADE_BLACK",
+      "transitionDurationMs": 450,
+      "effectType": "OLD_FILM_SCRATCHES",
+      "effectIntensity": 0.45,
+      "filterPresetId": "cine_noir",
+      "slots": [
+        {
+          "index": 0,
+          "label": "Clip 1",
+          "durationMs": 3000
+        },
+        {
+          "index": 1,
+          "label": "Clip 2",
+          "durationMs": 3000
+        },
+        {
+          "index": 2,
+          "label": "Clip 3",
+          "durationMs": 3000
+        }
+      ],
+      "texts": [
+        {
+          "text": "CHAPTER I",
+          "startMs": 200,
+          "endMs": 2400,
+          "y": 0.24,
+          "style": "title"
+        },
+        {
+          "text": "SHADOWS",
+          "startMs": 6600,
+          "endMs": 9000,
+          "y": 0.72,
+          "style": "accent"
+        }
+      ]
+    },
+    {
+      "id": "cine_documentary",
+      "name": "Documentary",
+      "category": "Cinematic",
+      "description": "Calm documentary lower-third pacing",
+      "aspectRatio": "16:9",
+      "transitionType": "DISSOLVE",
+      "transitionDurationMs": 450,
+      "effectType": "FOG",
+      "effectIntensity": 0.45,
+      "filterPresetId": "cine_matte",
+      "slots": [
+        {
+          "index": 0,
+          "label": "Clip 1",
+          "durationMs": 3500
+        },
+        {
+          "index": 1,
+          "label": "Clip 2",
+          "durationMs": 3500
+        },
+        {
+          "index": 2,
+          "label": "Clip 3",
+          "durationMs": 3500
+        },
+        {
+          "index": 3,
+          "label": "Clip 4",
+          "durationMs": 3500
+        }
+      ],
+      "texts": [
+        {
+          "text": "TRUE STORY",
+          "startMs": 200,
+          "endMs": 2400,
+          "y": 0.24,
+          "style": "title"
+        },
+        {
+          "text": "FIELD NOTES",
+          "startMs": 11600,
+          "endMs": 14000,
+          "y": 0.72,
+          "style": "accent"
+        }
+      ]
+    },
+    {
+      "id": "cine_letterbox_memories",
+      "name": "Letterbox Memories",
+      "category": "Cinematic",
+      "description": "Warm nostalgic 8mm reel",
+      "aspectRatio": "16:9",
+      "transitionType": "DISSOLVE",
+      "transitionDurationMs": 450,
+      "effectType": "SUPER_8",
+      "effectIntensity": 0.45,
+      "filterPresetId": "film_portra",
+      "slots": [
+        {
+          "index": 0,
+          "label": "Clip 1",
+          "durationMs": 2800
+        },
+        {
+          "index": 1,
+          "label": "Clip 2",
+          "durationMs": 2800
+        },
+        {
+          "index": 2,
+          "label": "Clip 3",
+          "durationMs": 2800
+        },
+        {
+          "index": 3,
+          "label": "Clip 4",
+          "durationMs": 2800
+        }
+      ],
+      "texts": [
+        {
+          "text": "MEMORIES",
+          "startMs": 200,
+          "endMs": 2400,
+          "y": 0.24,
+          "style": "title"
+        },
+        {
+          "text": "KEPT FOREVER",
+          "startMs": 8800,
+          "endMs": 11200,
+          "y": 0.72,
+          "style": "accent"
+        }
+      ]
+    },
+    {
+      "id": "cel_birthday",
+      "name": "Birthday",
+      "category": "Celebration",
+      "description": "Festive confetti birthday montage",
+      "aspectRatio": "9:16",
+      "transitionType": "ZOOM_IN",
+      "transitionDurationMs": 450,
+      "effectType": "CONFETTI",
+      "effectIntensity": 0.45,
+      "filterPresetId": "social_pop",
+      "slots": [
+        {
+          "index": 0,
+          "label": "Clip 1",
+          "durationMs": 2000
+        },
+        {
+          "index": 1,
+          "label": "Clip 2",
+          "durationMs": 2000
+        },
+        {
+          "index": 2,
+          "label": "Clip 3",
+          "durationMs": 2000
+        },
+        {
+          "index": 3,
+          "label": "Clip 4",
+          "durationMs": 2500
+        }
+      ],
+      "texts": [
+        {
+          "text": "HAPPY",
+          "startMs": 200,
+          "endMs": 2400,
+          "y": 0.24,
+          "style": "title"
+        },
+        {
+          "text": "BIRTHDAY!",
+          "startMs": 6100,
+          "endMs": 8500,
+          "y": 0.72,
+          "style": "accent"
+        }
+      ]
+    },
+    {
+      "id": "cel_wedding_invite",
+      "name": "Wedding Invite",
+      "category": "Celebration",
+      "description": "Soft golden wedding invitation",
+      "aspectRatio": "9:16",
+      "transitionType": "DISSOLVE",
+      "transitionDurationMs": 450,
+      "effectType": "SPARKLES",
+      "effectIntensity": 0.45,
+      "filterPresetId": "social_glow",
+      "slots": [
+        {
+          "index": 0,
+          "label": "Clip 1",
+          "durationMs": 3000
+        },
+        {
+          "index": 1,
+          "label": "Clip 2",
+          "durationMs": 3000
+        },
+        {
+          "index": 2,
+          "label": "Clip 3",
+          "durationMs": 3000
+        }
+      ],
+      "texts": [
+        {
+          "text": "SAVE THE",
+          "startMs": 200,
+          "endMs": 2400,
+          "y": 0.24,
+          "style": "title"
+        },
+        {
+          "text": "DATE",
+          "startMs": 6600,
+          "endMs": 9000,
+          "y": 0.72,
+          "style": "accent"
+        }
+      ]
+    },
+    {
+      "id": "cel_anniversary",
+      "name": "Anniversary",
+      "category": "Celebration",
+      "description": "Romantic floating hearts recap",
+      "aspectRatio": "9:16",
+      "transitionType": "DREAMY",
+      "transitionDurationMs": 450,
+      "effectType": "HEARTS",
+      "effectIntensity": 0.45,
+      "filterPresetId": "film_portra",
+      "slots": [
+        {
+          "index": 0,
+          "label": "Clip 1",
+          "durationMs": 2600
+        },
+        {
+          "index": 1,
+          "label": "Clip 2",
+          "durationMs": 2600
+        },
+        {
+          "index": 2,
+          "label": "Clip 3",
+          "durationMs": 2600
+        },
+        {
+          "index": 3,
+          "label": "Clip 4",
+          "durationMs": 2600
+        }
+      ],
+      "texts": [
+        {
+          "text": "TOGETHER",
+          "startMs": 200,
+          "endMs": 2400,
+          "y": 0.24,
+          "style": "title"
+        },
+        {
+          "text": "ALWAYS",
+          "startMs": 8000,
+          "endMs": 10400,
+          "y": 0.72,
+          "style": "accent"
+        }
+      ]
+    },
+    {
+      "id": "cel_diwali",
+      "name": "Diwali",
+      "category": "Celebration",
+      "description": "Warm glowing festival of lights",
+      "aspectRatio": "9:16",
+      "transitionType": "FADE_WHITE",
+      "transitionDurationMs": 450,
+      "effectType": "SPARKLES",
+      "effectIntensity": 0.45,
+      "filterPresetId": "cine_sunset",
+      "slots": [
+        {
+          "index": 0,
+          "label": "Clip 1",
+          "durationMs": 2200
+        },
+        {
+          "index": 1,
+          "label": "Clip 2",
+          "durationMs": 2200
+        },
+        {
+          "index": 2,
+          "label": "Clip 3",
+          "durationMs": 2200
+        },
+        {
+          "index": 3,
+          "label": "Clip 4",
+          "durationMs": 2400
+        }
+      ],
+      "texts": [
+        {
+          "text": "HAPPY",
+          "startMs": 200,
+          "endMs": 2400,
+          "y": 0.24,
+          "style": "title"
+        },
+        {
+          "text": "DIWALI",
+          "startMs": 6600,
+          "endMs": 9000,
+          "y": 0.72,
+          "style": "accent"
+        }
+      ]
+    },
+    {
+      "id": "cel_eid",
+      "name": "Eid",
+      "category": "Celebration",
+      "description": "Elegant warm gold Eid greeting",
+      "aspectRatio": "9:16",
+      "transitionType": "DISSOLVE",
+      "transitionDurationMs": 450,
+      "effectType": "BOKEH",
+      "effectIntensity": 0.45,
+      "filterPresetId": "social_summer",
+      "slots": [
+        {
+          "index": 0,
+          "label": "Clip 1",
+          "durationMs": 2400
+        },
+        {
+          "index": 1,
+          "label": "Clip 2",
+          "durationMs": 2400
+        },
+        {
+          "index": 2,
+          "label": "Clip 3",
+          "durationMs": 2400
+        },
+        {
+          "index": 3,
+          "label": "Clip 4",
+          "durationMs": 2400
+        }
+      ],
+      "texts": [
+        {
+          "text": "EID",
+          "startMs": 200,
+          "endMs": 2400,
+          "y": 0.24,
+          "style": "title"
+        },
+        {
+          "text": "MUBARAK",
+          "startMs": 7200,
+          "endMs": 9600,
+          "y": 0.72,
+          "style": "accent"
+        }
+      ]
+    },
+    {
+      "id": "cel_new_year",
+      "name": "New Year",
+      "category": "Celebration",
+      "description": "Sparkling countdown celebration",
+      "aspectRatio": "9:16",
+      "transitionType": "ZOOM_IN",
+      "transitionDurationMs": 450,
+      "effectType": "CONFETTI",
+      "effectIntensity": 0.45,
+      "filterPresetId": "social_neon",
+      "slots": [
+        {
+          "index": 0,
+          "label": "Clip 1",
+          "durationMs": 1800
+        },
+        {
+          "index": 1,
+          "label": "Clip 2",
+          "durationMs": 1800
+        },
+        {
+          "index": 2,
+          "label": "Clip 3",
+          "durationMs": 1800
+        },
+        {
+          "index": 3,
+          "label": "Clip 4",
+          "durationMs": 2800
+        }
+      ],
+      "texts": [
+        {
+          "text": "HAPPY",
+          "startMs": 200,
+          "endMs": 2400,
+          "y": 0.24,
+          "style": "title"
+        },
+        {
+          "text": "NEW YEAR",
+          "startMs": 5800,
+          "endMs": 8200,
+          "y": 0.72,
+          "style": "accent"
+        }
+      ]
+    },
+    {
+      "id": "cel_holi",
+      "name": "Holi",
+      "category": "Celebration",
+      "description": "Vibrant rainbow splash festival edit",
+      "aspectRatio": "9:16",
+      "transitionType": "CROSS_ZOOM",
+      "transitionDurationMs": 450,
+      "effectType": "RAINBOW_LEAK",
+      "effectIntensity": 0.45,
+      "filterPresetId": "social_pop",
+      "slots": [
+        {
+          "index": 0,
+          "label": "Clip 1",
+          "durationMs": 1800
+        },
+        {
+          "index": 1,
+          "label": "Clip 2",
+          "durationMs": 1800
+        },
+        {
+          "index": 2,
+          "label": "Clip 3",
+          "durationMs": 1800
+        },
+        {
+          "index": 3,
+          "label": "Clip 4",
+          "durationMs": 2200
+        }
+      ],
+      "texts": [
+        {
+          "text": "HAPPY",
+          "startMs": 200,
+          "endMs": 2400,
+          "y": 0.24,
+          "style": "title"
+        },
+        {
+          "text": "HOLI",
+          "startMs": 5200,
+          "endMs": 7600,
+          "y": 0.72,
+          "style": "accent"
+        }
+      ]
+    },
+    {
+      "id": "biz_product_showcase",
+      "name": "Product Showcase",
+      "category": "Business",
+      "description": "Clean spotlight product highlight",
+      "aspectRatio": "9:16",
+      "transitionType": "SLIDE_LEFT",
+      "transitionDurationMs": 450,
+      "effectType": "SPOTLIGHT",
+      "effectIntensity": 0.45,
+      "filterPresetId": "social_crisp",
+      "slots": [
+        {
+          "index": 0,
+          "label": "Clip 1",
+          "durationMs": 2000
+        },
+        {
+          "index": 1,
+          "label": "Clip 2",
+          "durationMs": 2000
+        },
+        {
+          "index": 2,
+          "label": "Clip 3",
+          "durationMs": 2000
+        },
+        {
+          "index": 3,
+          "label": "Clip 4",
+          "durationMs": 2500
+        }
+      ],
+      "texts": [
+        {
+          "text": "NEW DROP",
+          "startMs": 200,
+          "endMs": 2400,
+          "y": 0.24,
+          "style": "title"
+        },
+        {
+          "text": "SHOP NOW",
+          "startMs": 6100,
+          "endMs": 8500,
+          "y": 0.72,
+          "style": "accent"
+        }
+      ]
+    },
+    {
+      "id": "biz_sale_announcement",
+      "name": "Sale Announcement",
+      "category": "Business",
+      "description": "High-impact promo teaser",
+      "aspectRatio": "9:16",
+      "transitionType": "ZOOM_IN",
+      "transitionDurationMs": 450,
+      "effectType": "BEAT_ZOOM",
+      "effectIntensity": 0.45,
+      "filterPresetId": "social_pop",
+      "slots": [
+        {
+          "index": 0,
+          "label": "Clip 1",
+          "durationMs": 1500
+        },
+        {
+          "index": 1,
+          "label": "Clip 2",
+          "durationMs": 1500
+        },
+        {
+          "index": 2,
+          "label": "Clip 3",
+          "durationMs": 2000
+        }
+      ],
+      "texts": [
+        {
+          "text": "BIG SALE",
+          "startMs": 200,
+          "endMs": 2400,
+          "y": 0.24,
+          "style": "title"
+        },
+        {
+          "text": "UP TO 50% OFF",
+          "startMs": 2600,
+          "endMs": 5000,
+          "y": 0.72,
+          "style": "accent"
+        }
+      ]
+    },
+    {
+      "id": "biz_restaurant_menu",
+      "name": "Restaurant Menu",
+      "category": "Business",
+      "description": "Warm appetizing food showcase",
+      "aspectRatio": "9:16",
+      "transitionType": "WIPE_UP",
+      "transitionDurationMs": 450,
+      "effectType": "DREAMY_GLOW",
+      "effectIntensity": 0.45,
+      "filterPresetId": "social_food",
+      "slots": [
+        {
+          "index": 0,
+          "label": "Clip 1",
+          "durationMs": 2200
+        },
+        {
+          "index": 1,
+          "label": "Clip 2",
+          "durationMs": 2200
+        },
+        {
+          "index": 2,
+          "label": "Clip 3",
+          "durationMs": 2200
+        },
+        {
+          "index": 3,
+          "label": "Clip 4",
+          "durationMs": 2200
+        }
+      ],
+      "texts": [
+        {
+          "text": "FRESH",
+          "startMs": 200,
+          "endMs": 2400,
+          "y": 0.24,
+          "style": "title"
+        },
+        {
+          "text": "TODAY'S MENU",
+          "startMs": 6400,
+          "endMs": 8800,
+          "y": 0.72,
+          "style": "accent"
+        }
+      ]
+    },
+    {
+      "id": "biz_real_estate",
+      "name": "Real Estate Tour",
+      "category": "Business",
+      "description": "Smooth architectural walkthrough",
+      "aspectRatio": "16:9",
+      "transitionType": "DISSOLVE",
+      "transitionDurationMs": 450,
+      "effectType": "BLOOM",
+      "effectIntensity": 0.45,
+      "filterPresetId": "mood_studio",
+      "slots": [
+        {
+          "index": 0,
+          "label": "Clip 1",
+          "durationMs": 2800
+        },
+        {
+          "index": 1,
+          "label": "Clip 2",
+          "durationMs": 2800
+        },
+        {
+          "index": 2,
+          "label": "Clip 3",
+          "durationMs": 2800
+        },
+        {
+          "index": 3,
+          "label": "Clip 4",
+          "durationMs": 2800
+        }
+      ],
+      "texts": [
+        {
+          "text": "MODERN",
+          "startMs": 200,
+          "endMs": 2400,
+          "y": 0.24,
+          "style": "title"
+        },
+        {
+          "text": "LIVING",
+          "startMs": 8800,
+          "endMs": 11200,
+          "y": 0.72,
+          "style": "accent"
+        }
+      ]
+    },
+    {
+      "id": "biz_event_promo",
+      "name": "Event Promo",
+      "category": "Business",
+      "description": "Bold neon event invitation",
+      "aspectRatio": "9:16",
+      "transitionType": "CROSS_ZOOM",
+      "transitionDurationMs": 450,
+      "effectType": "NEON_EDGES",
+      "effectIntensity": 0.45,
+      "filterPresetId": "social_neon",
+      "slots": [
+        {
+          "index": 0,
+          "label": "Clip 1",
+          "durationMs": 1600
+        },
+        {
+          "index": 1,
+          "label": "Clip 2",
+          "durationMs": 1600
+        },
+        {
+          "index": 2,
+          "label": "Clip 3",
+          "durationMs": 1600
+        },
+        {
+          "index": 3,
+          "label": "Clip 4",
+          "durationMs": 2400
+        }
+      ],
+      "texts": [
+        {
+          "text": "LIVE NOW",
+          "startMs": 200,
+          "endMs": 2400,
+          "y": 0.24,
+          "style": "title"
+        },
+        {
+          "text": "JOIN US",
+          "startMs": 4800,
+          "endMs": 7200,
+          "y": 0.72,
+          "style": "accent"
+        }
+      ]
+    },
+    {
+      "id": "biz_app_promo",
+      "name": "App Promo",
+      "category": "Business",
+      "description": "Sleek modern mobile app showcase",
+      "aspectRatio": "9:16",
+      "transitionType": "SLIDE_RIGHT",
+      "transitionDurationMs": 450,
+      "effectType": "PRISM",
+      "effectIntensity": 0.45,
+      "filterPresetId": "social_crisp",
+      "slots": [
+        {
+          "index": 0,
+          "label": "Clip 1",
+          "durationMs": 2000
+        },
+        {
+          "index": 1,
+          "label": "Clip 2",
+          "durationMs": 2000
+        },
+        {
+          "index": 2,
+          "label": "Clip 3",
+          "durationMs": 2000
+        },
+        {
+          "index": 3,
+          "label": "Clip 4",
+          "durationMs": 2200
+        }
+      ],
+      "texts": [
+        {
+          "text": "MEET",
+          "startMs": 200,
+          "endMs": 2400,
+          "y": 0.24,
+          "style": "title"
+        },
+        {
+          "text": "YOUR APP",
+          "startMs": 5800,
+          "endMs": 8200,
+          "y": 0.72,
+          "style": "accent"
+        }
+      ]
+    },
+    {
+      "id": "per_travel_diary",
+      "name": "Travel Diary",
+      "category": "Personal",
+      "description": "Warm sunlit journey recap",
+      "aspectRatio": "16:9",
+      "transitionType": "DISSOLVE",
+      "transitionDurationMs": 450,
+      "effectType": "GOD_RAYS",
+      "effectIntensity": 0.45,
+      "filterPresetId": "cine_dune",
+      "slots": [
+        {
+          "index": 0,
+          "label": "Clip 1",
+          "durationMs": 2500
+        },
+        {
+          "index": 1,
+          "label": "Clip 2",
+          "durationMs": 2500
+        },
+        {
+          "index": 2,
+          "label": "Clip 3",
+          "durationMs": 2500
+        },
+        {
+          "index": 3,
+          "label": "Clip 4",
+          "durationMs": 2500
+        },
+        {
+          "index": 4,
+          "label": "Clip 5",
+          "durationMs": 2500
+        }
+      ],
+      "texts": [
+        {
+          "text": "TRAVEL",
+          "startMs": 200,
+          "endMs": 2400,
+          "y": 0.24,
+          "style": "title"
+        },
+        {
+          "text": "DIARY",
+          "startMs": 10100,
+          "endMs": 12500,
+          "y": 0.72,
+          "style": "accent"
+        }
+      ]
+    },
+    {
+      "id": "per_gym_progress",
+      "name": "Gym Progress",
+      "category": "Personal",
+      "description": "Gritty energetic fitness cut",
+      "aspectRatio": "9:16",
+      "transitionType": "ZOOM_IN",
+      "transitionDurationMs": 450,
+      "effectType": "CAMERA_SHAKE",
+      "effectIntensity": 0.45,
+      "filterPresetId": "mood_dark",
+      "slots": [
+        {
+          "index": 0,
+          "label": "Clip 1",
+          "durationMs": 1800
+        },
+        {
+          "index": 1,
+          "label": "Clip 2",
+          "durationMs": 1800
+        },
+        {
+          "index": 2,
+          "label": "Clip 3",
+          "durationMs": 1800
+        },
+        {
+          "index": 3,
+          "label": "Clip 4",
+          "durationMs": 2200
+        }
+      ],
+      "texts": [
+        {
+          "text": "DAY 1",
+          "startMs": 200,
+          "endMs": 2400,
+          "y": 0.24,
+          "style": "title"
+        },
+        {
+          "text": "NO EXCUSES",
+          "startMs": 5200,
+          "endMs": 7600,
+          "y": 0.72,
+          "style": "accent"
+        }
+      ]
+    },
+    {
+      "id": "per_food_recipe",
+      "name": "Food Recipe",
+      "category": "Personal",
+      "description": "Clean step-by-step recipe reel",
+      "aspectRatio": "9:16",
+      "transitionType": "WIPE_LEFT",
+      "transitionDurationMs": 450,
+      "effectType": "BLOOM",
+      "effectIntensity": 0.45,
+      "filterPresetId": "social_food",
+      "slots": [
+        {
+          "index": 0,
+          "label": "Clip 1",
+          "durationMs": 2000
+        },
+        {
+          "index": 1,
+          "label": "Clip 2",
+          "durationMs": 2000
+        },
+        {
+          "index": 2,
+          "label": "Clip 3",
+          "durationMs": 2000
+        },
+        {
+          "index": 3,
+          "label": "Clip 4",
+          "durationMs": 2000
+        },
+        {
+          "index": 4,
+          "label": "Clip 5",
+          "durationMs": 2400
+        }
+      ],
+      "texts": [
+        {
+          "text": "QUICK",
+          "startMs": 200,
+          "endMs": 2400,
+          "y": 0.24,
+          "style": "title"
+        },
+        {
+          "text": "RECIPE",
+          "startMs": 8000,
+          "endMs": 10400,
+          "y": 0.72,
+          "style": "accent"
+        }
+      ]
+    },
+    {
+      "id": "per_pet_moments",
+      "name": "Pet Moments",
+      "category": "Personal",
+      "description": "Cute upbeat pet highlight reel",
+      "aspectRatio": "9:16",
+      "transitionType": "DISSOLVE",
+      "transitionDurationMs": 450,
+      "effectType": "HEARTS",
+      "effectIntensity": 0.45,
+      "filterPresetId": "social_summer",
+      "slots": [
+        {
+          "index": 0,
+          "label": "Clip 1",
+          "durationMs": 1800
+        },
+        {
+          "index": 1,
+          "label": "Clip 2",
+          "durationMs": 1800
+        },
+        {
+          "index": 2,
+          "label": "Clip 3",
+          "durationMs": 1800
+        },
+        {
+          "index": 3,
+          "label": "Clip 4",
+          "durationMs": 2000
+        }
+      ],
+      "texts": [
+        {
+          "text": "BEST",
+          "startMs": 200,
+          "endMs": 2400,
+          "y": 0.24,
+          "style": "title"
+        },
+        {
+          "text": "BUDDY",
+          "startMs": 5000,
+          "endMs": 7400,
+          "y": 0.72,
+          "style": "accent"
+        }
+      ]
+    },
+    {
+      "id": "per_friendship",
+      "name": "Friendship",
+      "category": "Personal",
+      "description": "Nostalgic best-friends montage",
+      "aspectRatio": "9:16",
+      "transitionType": "DISSOLVE",
+      "transitionDurationMs": 450,
+      "effectType": "RAINBOW_LEAK",
+      "effectIntensity": 0.45,
+      "filterPresetId": "film_polaroid",
+      "slots": [
+        {
+          "index": 0,
+          "label": "Clip 1",
+          "durationMs": 2000
+        },
+        {
+          "index": 1,
+          "label": "Clip 2",
+          "durationMs": 2000
+        },
+        {
+          "index": 2,
+          "label": "Clip 3",
+          "durationMs": 2000
+        },
+        {
+          "index": 3,
+          "label": "Clip 4",
+          "durationMs": 2400
+        }
+      ],
+      "texts": [
+        {
+          "text": "FOREVER",
+          "startMs": 200,
+          "endMs": 2400,
+          "y": 0.24,
+          "style": "title"
+        },
+        {
+          "text": "CREW",
+          "startMs": 6000,
+          "endMs": 8400,
+          "y": 0.72,
+          "style": "accent"
+        }
+      ]
+    },
+    {
+      "id": "per_year_recap",
+      "name": "Year Recap",
+      "category": "Personal",
+      "description": "Full-year highlight reel with sparkle",
+      "aspectRatio": "9:16",
+      "transitionType": "CROSS_ZOOM",
+      "transitionDurationMs": 450,
+      "effectType": "SPARKLES",
+      "effectIntensity": 0.45,
+      "filterPresetId": "film_kodak",
+      "slots": [
+        {
+          "index": 0,
+          "label": "Clip 1",
+          "durationMs": 1600
+        },
+        {
+          "index": 1,
+          "label": "Clip 2",
+          "durationMs": 1600
+        },
+        {
+          "index": 2,
+          "label": "Clip 3",
+          "durationMs": 1600
+        },
+        {
+          "index": 3,
+          "label": "Clip 4",
+          "durationMs": 1600
+        },
+        {
+          "index": 4,
+          "label": "Clip 5",
+          "durationMs": 1600
+        },
+        {
+          "index": 5,
+          "label": "Clip 6",
+          "durationMs": 2500
+        }
+      ],
+      "texts": [
+        {
+          "text": "MY YEAR",
+          "startMs": 200,
+          "endMs": 2400,
+          "y": 0.24,
+          "style": "title"
+        },
+        {
+          "text": "IN REVIEW",
+          "startMs": 8100,
+          "endMs": 10500,
+          "y": 0.72,
+          "style": "accent"
+        }
+      ]
+    }
+  ]
+}

@@ -277,7 +277,7 @@ def write_minimal_sources(root: Path, readme: str) -> None:
     write_fixture(root, "README.md", readme)
     write_fixture(
         root,
-        "app/src/main/java/com/novacut/editor/engine/AiToolRequirements.kt",
+        "app/src/main/java/com/ruakstudio/arkeditor/engine/AiToolRequirements.kt",
         '''
         Tool.AUTO_CAPTIONS to ToolRequirement(modelRegistryId = "whisper.tiny.en.onnx", availability = Availability.MODEL_DOWNLOAD_REQUIRED)
         Tool.AI_STABILIZE to ToolRequirement(availability = Availability.DEPENDENCY_MISSING)
@@ -291,8 +291,8 @@ def write_minimal_sources(root: Path, readme: str) -> None:
         Tool.CAPTION_TRANSLATE to ToolRequirement(availability = Availability.DEPENDENCY_MISSING)
         ''',
     )
-    write_fixture(root, "app/src/main/java/com/novacut/editor/engine/C2paExportEngine.kt", '"Content Credentials are unavailable because no C2PA signing library is bundled."\n')
-    write_fixture(root, "app/src/main/java/com/novacut/editor/engine/DirectPublishEngine.kt", "Today only the share-intent fallback is wired. Method.SHARE_INTENT\n")
+    write_fixture(root, "app/src/main/java/com/ruakstudio/arkeditor/engine/C2paExportEngine.kt", '"Content Credentials are unavailable because no C2PA signing library is bundled."\n')
+    write_fixture(root, "app/src/main/java/com/ruakstudio/arkeditor/engine/DirectPublishEngine.kt", "Today only the share-intent fallback is wired. Method.SHARE_INTENT\n")
 
 
 def run_self_tests() -> None:

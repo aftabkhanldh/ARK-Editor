@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ARK Editor</string>
+    <string name="projects_app_title">ARK Editor</string>
+    <string name="settings_subtitle">ARK Editor को अपने तरीके से सेट करें।</string>
+    <string name="settings_about">परिचय</string>
+    <string name="settings_version">संस्करण</string>
+    <string name="settings_build_abi">इंस्टॉल बिल्ड</string>
+    <string name="shortcut_new_project_short">नया प्रोजेक्ट</string>
+    <string name="shortcut_new_project_long">नया वीडियो प्रोजेक्ट बनाएँ</string>
+    <string name="shortcut_recent_short">हाल के प्रोजेक्ट</string>
+    <string name="shortcut_recent_long">सबसे नया प्रोजेक्ट खोलें</string>
+</resources>

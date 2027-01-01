@@ -19,44 +19,44 @@ GRADLE_TASK = ":app:clearCutApi37QaAndroidTest"
 
 EXPECTED_TESTS = frozenset(
     {
-        "com.novacut.editor.ClearCutSmokeTest.highContrastPhoneAndDesktopEditorSurfacesRender",
-        "com.novacut.editor.ClearCutSmokeTest.projectEditorExportAndSettingsSurfacesOpen",
-        "com.novacut.editor.ClearCutSmokeTest.pseudoLocalesRenderExpandedAndRtlExportSurfaces",
-        "com.novacut.editor.QaTimelineGestureTest.draggingAClipAlongItsTrackSlidesItAndRecordsOneUndoEntry",
-        "com.novacut.editor.QaTimelineGestureTest.draggingAKeyframeHandleMovesItAndRecordsOneUndoEntry",
-        "com.novacut.editor.QaTimelineGestureTest.draggingATrimEdgeTrimsTheClipAndRecordsOneUndoEntry",
-        "com.novacut.editor.QaTimelineGestureTest.pinchingTheTimelineZoomsInWithoutAnUndoEntry",
-        "com.novacut.editor.QaTimelineGestureTest.swipingTheTimelineScrollsItWithoutAnUndoEntry",
-        "com.novacut.editor.QaTimelineInstrumentationTest.importEditUndoRedoAndRelaunchStayInsideQaStorage",
-        "com.novacut.editor.LargeTextLayoutTest.fontScale200_desktopSurfacesRemainUsable",
-        "com.novacut.editor.LargeTextLayoutTest.fontScale200_largeScreenSurfacesRemainUsable",
-        "com.novacut.editor.LargeTextLayoutTest.fontScale200_phoneSurfacesRemainUsable",
-        "com.novacut.editor.LargeTextLayoutTest.fontScale300_desktopSurfacesRemainUsable",
-        "com.novacut.editor.LargeTextLayoutTest.fontScale300_largeScreenSurfacesRemainUsable",
-        "com.novacut.editor.LargeTextLayoutTest.fontScale300_phoneSurfacesRemainUsable",
-        "com.novacut.editor.engine.AudioOnlyExportContractTest.audioOnlyExportProducesTrackVerifiedM4a",
-        "com.novacut.editor.engine.AudioOnlyExportContractTest.verifierRejectsRequestedVideoCodecMismatch",
-        "com.novacut.editor.engine.AudioOnlyExportContractTest.verifierRejectsVideoOutputWhenAudioOnlyExpected",
-        "com.novacut.editor.engine.AudioRenderGoldenInstrumentationTest.panAndDspRemainDeterministicAcrossMedia3Buffers",
-        "com.novacut.editor.engine.FailureClassDeviceAcceptanceTest.failureClassFixturesStayWithinDeviceContracts",
-        "com.novacut.editor.engine.FcpxmlDeviceParserInstrumentationTest.aNestedEntityBombIsRefusedWithoutExpanding",
-        "com.novacut.editor.engine.FcpxmlDeviceParserInstrumentationTest.anExportedFcpxmlImportsBackThroughTheDeviceParser",
-        "com.novacut.editor.engine.FcpxmlDeviceParserInstrumentationTest.anExternalEntityNeverReadsALocalFile",
-        "com.novacut.editor.engine.InpaintingDeviceAcceptanceTest.stillAndAudioVideoObjectRemovalProduceUsableOutputs",
-        "com.novacut.editor.engine.Media3ExportRobustnessInstrumentationTest.batchSourceRangeExportsOnlyTheQueuedSourceInterval",
-        "com.novacut.editor.engine.Media3ExportRobustnessInstrumentationTest.constantFrameRateExportNormalizesVariableInputCadence",
-        "com.novacut.editor.engine.Media3ExportRobustnessInstrumentationTest.speedExportRemainsValidAndDoesNotAdvertiseBalloonedFrameRate",
-        "com.novacut.editor.engine.Media3TrimOptimizationInstrumentationTest.pureTrimOutputPassesTheExistingVerifier",
-        "com.novacut.editor.engine.OnnxSessionFactoryInstrumentationTest.xnnpackRegistrationProbeIsSafeAndReportsCapability",
-        "com.novacut.editor.engine.PreviewCompositionPlayerTest.gapOnlyCompositionReplacesStaleVisualContent",
-        "com.novacut.editor.engine.PreviewCompositionPlayerTest.trimmedAndExtendedCompositionsDecodeTheirBoundaryFrames",
-        "com.novacut.editor.engine.PreviewCompositionPlayerTest.twoVisualSequencesPrepareAndSeekOnOneAbsoluteTimeline",
-        "com.novacut.editor.engine.StabilizationDeviceAcceptanceTest.analysisCancellationStopsWithoutProducingAResult",
-        "com.novacut.editor.engine.StabilizationDeviceAcceptanceTest.analysisProducesReversibleMotionDataAndSharedKeyframes",
-        "com.novacut.editor.engine.db.ProjectDatabaseMigrationTest.committedSchemaVersionsMigrateToCurrentWithoutProjectLoss",
-        "com.novacut.editor.ui.editor.MaskHandleDragInstrumentationTest.aDragThatMissesEveryHandleLeavesTheMaskAndTheUndoStackAlone",
-        "com.novacut.editor.ui.editor.MaskHandleDragInstrumentationTest.draggingAHandleMovesThatPointAndOpensAndClosesOneGesture",
-        "com.novacut.editor.ui.editor.MediaStoreExportClassificationInstrumentationTest.publishedMp4IsVideoWithDurationAndTimeMetadata",
+        "com.ruakstudio.arkeditor.ClearCutSmokeTest.highContrastPhoneAndDesktopEditorSurfacesRender",
+        "com.ruakstudio.arkeditor.ClearCutSmokeTest.projectEditorExportAndSettingsSurfacesOpen",
+        "com.ruakstudio.arkeditor.ClearCutSmokeTest.pseudoLocalesRenderExpandedAndRtlExportSurfaces",
+        "com.ruakstudio.arkeditor.QaTimelineGestureTest.draggingAClipAlongItsTrackSlidesItAndRecordsOneUndoEntry",
+        "com.ruakstudio.arkeditor.QaTimelineGestureTest.draggingAKeyframeHandleMovesItAndRecordsOneUndoEntry",
+        "com.ruakstudio.arkeditor.QaTimelineGestureTest.draggingATrimEdgeTrimsTheClipAndRecordsOneUndoEntry",
+        "com.ruakstudio.arkeditor.QaTimelineGestureTest.pinchingTheTimelineZoomsInWithoutAnUndoEntry",
+        "com.ruakstudio.arkeditor.QaTimelineGestureTest.swipingTheTimelineScrollsItWithoutAnUndoEntry",
+        "com.ruakstudio.arkeditor.QaTimelineInstrumentationTest.importEditUndoRedoAndRelaunchStayInsideQaStorage",
+        "com.ruakstudio.arkeditor.LargeTextLayoutTest.fontScale200_desktopSurfacesRemainUsable",
+        "com.ruakstudio.arkeditor.LargeTextLayoutTest.fontScale200_largeScreenSurfacesRemainUsable",
+        "com.ruakstudio.arkeditor.LargeTextLayoutTest.fontScale200_phoneSurfacesRemainUsable",
+        "com.ruakstudio.arkeditor.LargeTextLayoutTest.fontScale300_desktopSurfacesRemainUsable",
+        "com.ruakstudio.arkeditor.LargeTextLayoutTest.fontScale300_largeScreenSurfacesRemainUsable",
+        "com.ruakstudio.arkeditor.LargeTextLayoutTest.fontScale300_phoneSurfacesRemainUsable",
+        "com.ruakstudio.arkeditor.engine.AudioOnlyExportContractTest.audioOnlyExportProducesTrackVerifiedM4a",
+        "com.ruakstudio.arkeditor.engine.AudioOnlyExportContractTest.verifierRejectsRequestedVideoCodecMismatch",
+        "com.ruakstudio.arkeditor.engine.AudioOnlyExportContractTest.verifierRejectsVideoOutputWhenAudioOnlyExpected",
+        "com.ruakstudio.arkeditor.engine.AudioRenderGoldenInstrumentationTest.panAndDspRemainDeterministicAcrossMedia3Buffers",
+        "com.ruakstudio.arkeditor.engine.FailureClassDeviceAcceptanceTest.failureClassFixturesStayWithinDeviceContracts",
+        "com.ruakstudio.arkeditor.engine.FcpxmlDeviceParserInstrumentationTest.aNestedEntityBombIsRefusedWithoutExpanding",
+        "com.ruakstudio.arkeditor.engine.FcpxmlDeviceParserInstrumentationTest.anExportedFcpxmlImportsBackThroughTheDeviceParser",
+        "com.ruakstudio.arkeditor.engine.FcpxmlDeviceParserInstrumentationTest.anExternalEntityNeverReadsALocalFile",
+        "com.ruakstudio.arkeditor.engine.InpaintingDeviceAcceptanceTest.stillAndAudioVideoObjectRemovalProduceUsableOutputs",
+        "com.ruakstudio.arkeditor.engine.Media3ExportRobustnessInstrumentationTest.batchSourceRangeExportsOnlyTheQueuedSourceInterval",
+        "com.ruakstudio.arkeditor.engine.Media3ExportRobustnessInstrumentationTest.constantFrameRateExportNormalizesVariableInputCadence",
+        "com.ruakstudio.arkeditor.engine.Media3ExportRobustnessInstrumentationTest.speedExportRemainsValidAndDoesNotAdvertiseBalloonedFrameRate",
+        "com.ruakstudio.arkeditor.engine.Media3TrimOptimizationInstrumentationTest.pureTrimOutputPassesTheExistingVerifier",
+        "com.ruakstudio.arkeditor.engine.OnnxSessionFactoryInstrumentationTest.xnnpackRegistrationProbeIsSafeAndReportsCapability",
+        "com.ruakstudio.arkeditor.engine.PreviewCompositionPlayerTest.gapOnlyCompositionReplacesStaleVisualContent",
+        "com.ruakstudio.arkeditor.engine.PreviewCompositionPlayerTest.trimmedAndExtendedCompositionsDecodeTheirBoundaryFrames",
+        "com.ruakstudio.arkeditor.engine.PreviewCompositionPlayerTest.twoVisualSequencesPrepareAndSeekOnOneAbsoluteTimeline",
+        "com.ruakstudio.arkeditor.engine.StabilizationDeviceAcceptanceTest.analysisCancellationStopsWithoutProducingAResult",
+        "com.ruakstudio.arkeditor.engine.StabilizationDeviceAcceptanceTest.analysisProducesReversibleMotionDataAndSharedKeyframes",
+        "com.ruakstudio.arkeditor.engine.db.ProjectDatabaseMigrationTest.committedSchemaVersionsMigrateToCurrentWithoutProjectLoss",
+        "com.ruakstudio.arkeditor.ui.editor.MaskHandleDragInstrumentationTest.aDragThatMissesEveryHandleLeavesTheMaskAndTheUndoStackAlone",
+        "com.ruakstudio.arkeditor.ui.editor.MaskHandleDragInstrumentationTest.draggingAHandleMovesThatPointAndOpensAndClosesOneGesture",
+        "com.ruakstudio.arkeditor.ui.editor.MediaStoreExportClassificationInstrumentationTest.publishedMp4IsVideoWithDurationAndTimeMetadata",
     }
 )
 
@@ -69,12 +69,12 @@ class KnownAssumption:
 
 
 KNOWN_FAILURES = {
-    "com.novacut.editor.engine.Media3ExportRobustnessInstrumentationTest.batchSourceRangeExportsOnlyTheQueuedSourceInterval": KnownAssumption(
+    "com.ruakstudio.arkeditor.engine.Media3ExportRobustnessInstrumentationTest.batchSourceRangeExportsOnlyTheQueuedSourceInterval": KnownAssumption(
         "emulator-codec",
         "The API 37 goldfish H.264 decoder fails while Media3 reads the generated AVC fixture.",
         ("Codec exception", "c2.goldfish.h264.decoder"),
     ),
-    "com.novacut.editor.engine.Media3ExportRobustnessInstrumentationTest.constantFrameRateExportNormalizesVariableInputCadence": KnownAssumption(
+    "com.ruakstudio.arkeditor.engine.Media3ExportRobustnessInstrumentationTest.constantFrameRateExportNormalizesVariableInputCadence": KnownAssumption(
         "emulator-codec",
         "The API 37 managed image's MediaCodec encoder rejects the CFR pre-render frame.",
         (
@@ -84,22 +84,22 @@ KNOWN_FAILURES = {
             "Error flushing encoder: Try again",
         ),
     ),
-    "com.novacut.editor.engine.Media3ExportRobustnessInstrumentationTest.speedExportRemainsValidAndDoesNotAdvertiseBalloonedFrameRate": KnownAssumption(
+    "com.ruakstudio.arkeditor.engine.Media3ExportRobustnessInstrumentationTest.speedExportRemainsValidAndDoesNotAdvertiseBalloonedFrameRate": KnownAssumption(
         "emulator-codec",
         "The API 37 goldfish H.264 decoder fails while Media3 reads the generated AVC fixture.",
         ("Codec exception", "c2.goldfish.h264.decoder"),
     ),
-    "com.novacut.editor.engine.Media3TrimOptimizationInstrumentationTest.pureTrimOutputPassesTheExistingVerifier": KnownAssumption(
+    "com.ruakstudio.arkeditor.engine.Media3TrimOptimizationInstrumentationTest.pureTrimOutputPassesTheExistingVerifier": KnownAssumption(
         "emulator-codec",
         "The API 37 goldfish H.264 decoder fails before the trim verifier can inspect its output.",
         ("Codec exception", "c2.goldfish.h264.decoder"),
     ),
-    "com.novacut.editor.engine.PreviewCompositionPlayerTest.trimmedAndExtendedCompositionsDecodeTheirBoundaryFrames": KnownAssumption(
+    "com.ruakstudio.arkeditor.engine.PreviewCompositionPlayerTest.trimmedAndExtendedCompositionsDecodeTheirBoundaryFrames": KnownAssumption(
         "emulator-preview",
         "The API 37 goldfish player cannot decode the preview fixture's requested boundary frame.",
         ("trimmed preview failed", "error from player 0"),
     ),
-    "com.novacut.editor.engine.PreviewCompositionPlayerTest.twoVisualSequencesPrepareAndSeekOnOneAbsoluteTimeline": KnownAssumption(
+    "com.ruakstudio.arkeditor.engine.PreviewCompositionPlayerTest.twoVisualSequencesPrepareAndSeekOnOneAbsoluteTimeline": KnownAssumption(
         "emulator-preview",
         "The API 37 goldfish player reports three preview errors while preparing two visual sequences.",
         ("expected:<0> but was:<3>",),
@@ -107,7 +107,7 @@ KNOWN_FAILURES = {
 }
 
 KNOWN_SKIPS = {
-    "com.novacut.editor.engine.InpaintingDeviceAcceptanceTest.stillAndAudioVideoObjectRemovalProduceUsableOutputs": (
+    "com.ruakstudio.arkeditor.engine.InpaintingDeviceAcceptanceTest.stillAndAudioVideoObjectRemovalProduceUsableOutputs": (
         "The optional 174 MiB LaMa model is not installed in the clean managed-device image."
     )
 }

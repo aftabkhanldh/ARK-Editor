@@ -1,0 +1,855 @@
+{
+ "version": 1,
+ "categories": [
+  {
+   "category": "Cartoon",
+   "prompts": [
+    {
+     "id": "cartoon_01",
+     "title": "Tiny Chef",
+     "aspectRatio": "9:16",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "A mouse chef flips a huge pancake that lands on its head. Style: 3D animated feature style, soft global illumination, expressive faces, original character design. Aspect ratio 9:16, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    },
+    {
+     "id": "cartoon_02",
+     "title": "Robot Gardener",
+     "aspectRatio": "9:16",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "A small rusty robot waters a single flower that suddenly blooms into a giant one. Style: 3D animated feature style, soft global illumination, expressive faces, original character design. Aspect ratio 9:16, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    },
+    {
+     "id": "cartoon_03",
+     "title": "Cloud Shepherd",
+     "aspectRatio": "9:16",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "A child herds fluffy sheep-shaped clouds across a sunset sky. Style: 3D animated feature style, soft global illumination, expressive faces, original character design. Aspect ratio 9:16, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    },
+    {
+     "id": "cartoon_04",
+     "title": "Penguin Delivery",
+     "aspectRatio": "9:16",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "A penguin courier slides across ice balancing a tower of parcels. Style: 3D animated feature style, soft global illumination, expressive faces, original character design. Aspect ratio 9:16, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    },
+    {
+     "id": "cartoon_05",
+     "title": "Dragon Hiccups",
+     "aspectRatio": "9:16",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "A baby dragon gets hiccups and toasts marshmallows by accident. Style: 3D animated feature style, soft global illumination, expressive faces, original character design. Aspect ratio 9:16, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    },
+    {
+     "id": "cartoon_06",
+     "title": "Underwater Band",
+     "aspectRatio": "9:16",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "Fish and a crab play instruments made of shells on a coral stage. Style: 3D animated feature style, soft global illumination, expressive faces, original character design. Aspect ratio 9:16, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    },
+    {
+     "id": "cartoon_07",
+     "title": "Moon Picnic",
+     "aspectRatio": "9:16",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "Two astronaut kittens share tea on the moon while Earth rises. Style: 3D animated feature style, soft global illumination, expressive faces, original character design. Aspect ratio 9:16, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    },
+    {
+     "id": "cartoon_08",
+     "title": "Library Ghost",
+     "aspectRatio": "9:16",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "A shy friendly ghost sorts floating books at midnight. Style: 3D animated feature style, soft global illumination, expressive faces, original character design. Aspect ratio 9:16, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    },
+    {
+     "id": "cartoon_09",
+     "title": "Monsoon Frog",
+     "aspectRatio": "9:16",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "A frog in a leaf raincoat surfs a paper boat down a rainy lane. Style: 3D animated feature style, soft global illumination, expressive faces, original character design. Aspect ratio 9:16, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    },
+    {
+     "id": "cartoon_10",
+     "title": "Sock Monster",
+     "aspectRatio": "9:16",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "A fuzzy monster under the bed proudly matches lost socks. Style: 3D animated feature style, soft global illumination, expressive faces, original character design. Aspect ratio 9:16, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    }
+   ]
+  },
+  {
+   "category": "Instagram Reels",
+   "prompts": [
+    {
+     "id": "instagram_reels_01",
+     "title": "Outfit Snap",
+     "aspectRatio": "9:16",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "The person snaps fingers and the outfit changes three times in the same room. Style: bright social media look, punchy colors, fast rhythmic cuts on the beat. Aspect ratio 9:16, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    },
+    {
+     "id": "instagram_reels_02",
+     "title": "Desk Glow Up",
+     "aspectRatio": "9:16",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "A messy desk transforms into a clean aesthetic setup in one whip pan. Style: bright social media look, punchy colors, fast rhythmic cuts on the beat. Aspect ratio 9:16, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    },
+    {
+     "id": "instagram_reels_03",
+     "title": "Morning Loop",
+     "aspectRatio": "9:16",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "A seamless morning routine where the last frame matches the first. Style: bright social media look, punchy colors, fast rhythmic cuts on the beat. Aspect ratio 9:16, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    },
+    {
+     "id": "instagram_reels_04",
+     "title": "Day vs Night",
+     "aspectRatio": "9:16",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "The same street pose switches from daylight to neon night with a spin. Style: bright social media look, punchy colors, fast rhythmic cuts on the beat. Aspect ratio 9:16, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    },
+    {
+     "id": "instagram_reels_05",
+     "title": "Hand Cover",
+     "aspectRatio": "9:16",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "A hand covers the lens and reveals a new location. Style: bright social media look, punchy colors, fast rhythmic cuts on the beat. Aspect ratio 9:16, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    },
+    {
+     "id": "instagram_reels_06",
+     "title": "Bullet Orbit",
+     "aspectRatio": "9:16",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "The camera orbits the frozen person while confetti hangs in mid air. Style: bright social media look, punchy colors, fast rhythmic cuts on the beat. Aspect ratio 9:16, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    },
+    {
+     "id": "instagram_reels_07",
+     "title": "Mirror Portal",
+     "aspectRatio": "9:16",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "The person steps through a mirror into a pastel world. Style: bright social media look, punchy colors, fast rhythmic cuts on the beat. Aspect ratio 9:16, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    },
+    {
+     "id": "instagram_reels_08",
+     "title": "Floating Items",
+     "aspectRatio": "9:16",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "Bag contents float and arrange themselves neatly around the person. Style: bright social media look, punchy colors, fast rhythmic cuts on the beat. Aspect ratio 9:16, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    },
+    {
+     "id": "instagram_reels_09",
+     "title": "Shoe Step",
+     "aspectRatio": "9:16",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "Each footstep changes the ground from road to grass to sand. Style: bright social media look, punchy colors, fast rhythmic cuts on the beat. Aspect ratio 9:16, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    },
+    {
+     "id": "instagram_reels_10",
+     "title": "Zoom Story",
+     "aspectRatio": "9:16",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "A continuous zoom travels from the eye into a memory scene. Style: bright social media look, punchy colors, fast rhythmic cuts on the beat. Aspect ratio 9:16, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    }
+   ]
+  },
+  {
+   "category": "Cinematic",
+   "prompts": [
+    {
+     "id": "cinematic_01",
+     "title": "Rain Walk",
+     "aspectRatio": "16:9",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "A lone figure walks under a red umbrella through a rain soaked city at night. Style: cinematic film look, anamorphic lens, shallow depth of field, filmic color grade. Aspect ratio 16:9, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    },
+    {
+     "id": "cinematic_02",
+     "title": "Desert Arrival",
+     "aspectRatio": "16:9",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "A traveller crests a dune as wind lifts sand into golden light. Style: cinematic film look, anamorphic lens, shallow depth of field, filmic color grade. Aspect ratio 16:9, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    },
+    {
+     "id": "cinematic_03",
+     "title": "Train Window",
+     "aspectRatio": "16:9",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "A passenger watches fields pass while reflections drift over their face. Style: cinematic film look, anamorphic lens, shallow depth of field, filmic color grade. Aspect ratio 16:9, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    },
+    {
+     "id": "cinematic_04",
+     "title": "Lighthouse Storm",
+     "aspectRatio": "16:9",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "Huge waves hit a lighthouse as the keeper raises a lantern. Style: cinematic film look, anamorphic lens, shallow depth of field, filmic color grade. Aspect ratio 16:9, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    },
+    {
+     "id": "cinematic_05",
+     "title": "Rooftop Dawn",
+     "aspectRatio": "16:9",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "Slow push in on a person on a rooftop as the city wakes. Style: cinematic film look, anamorphic lens, shallow depth of field, filmic color grade. Aspect ratio 16:9, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    },
+    {
+     "id": "cinematic_06",
+     "title": "Forest Light",
+     "aspectRatio": "16:9",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "A walker follows a floating firefly deeper into a misty forest. Style: cinematic film look, anamorphic lens, shallow depth of field, filmic color grade. Aspect ratio 16:9, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    },
+    {
+     "id": "cinematic_07",
+     "title": "Old Workshop",
+     "aspectRatio": "16:9",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "Close ups of aged hands repairing a pocket watch in dusty light. Style: cinematic film look, anamorphic lens, shallow depth of field, filmic color grade. Aspect ratio 16:9, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    },
+    {
+     "id": "cinematic_08",
+     "title": "Snow Road",
+     "aspectRatio": "16:9",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "A vintage motorbike crosses an empty snow covered mountain road. Style: cinematic film look, anamorphic lens, shallow depth of field, filmic color grade. Aspect ratio 16:9, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    },
+    {
+     "id": "cinematic_09",
+     "title": "Neon Diner",
+     "aspectRatio": "16:9",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "Two friends laugh in a diner booth lit by pink and blue signs. Style: cinematic film look, anamorphic lens, shallow depth of field, filmic color grade. Aspect ratio 16:9, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    },
+    {
+     "id": "cinematic_10",
+     "title": "Last Train",
+     "aspectRatio": "16:9",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "An empty platform, a dropped letter, and a train pulling away. Style: cinematic film look, anamorphic lens, shallow depth of field, filmic color grade. Aspect ratio 16:9, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    }
+   ]
+  },
+  {
+   "category": "Product Ad",
+   "prompts": [
+    {
+     "id": "product_ad_01",
+     "title": "Splash Bottle",
+     "aspectRatio": "1:1",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "A drink bottle rises through a ring of water and fruit. Style: premium commercial, studio lighting, crisp macro detail, no invented brand names or text. Aspect ratio 1:1, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    },
+    {
+     "id": "product_ad_02",
+     "title": "Floating Sneaker",
+     "aspectRatio": "1:1",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "A sneaker rotates in mid air as its layers separate and rejoin. Style: premium commercial, studio lighting, crisp macro detail, no invented brand names or text. Aspect ratio 1:1, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    },
+    {
+     "id": "product_ad_03",
+     "title": "Perfume Silk",
+     "aspectRatio": "1:1",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "A perfume bottle sits while flowing silk wraps around it. Style: premium commercial, studio lighting, crisp macro detail, no invented brand names or text. Aspect ratio 1:1, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    },
+    {
+     "id": "product_ad_04",
+     "title": "Watch Macro",
+     "aspectRatio": "1:1",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "Macro glide across a watch face with light sweeping the metal. Style: premium commercial, studio lighting, crisp macro detail, no invented brand names or text. Aspect ratio 1:1, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    },
+    {
+     "id": "product_ad_05",
+     "title": "Coffee Pour",
+     "aspectRatio": "1:1",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "Slow motion coffee pours into a glass with swirling milk. Style: premium commercial, studio lighting, crisp macro detail, no invented brand names or text. Aspect ratio 1:1, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    },
+    {
+     "id": "product_ad_06",
+     "title": "Phone Reveal",
+     "aspectRatio": "1:1",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "A phone emerges from liquid glass and catches a rim light. Style: premium commercial, studio lighting, crisp macro detail, no invented brand names or text. Aspect ratio 1:1, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    },
+    {
+     "id": "product_ad_07",
+     "title": "Skincare Drop",
+     "aspectRatio": "1:1",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "A single serum drop falls and ripples turn into petals. Style: premium commercial, studio lighting, crisp macro detail, no invented brand names or text. Aspect ratio 1:1, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    },
+    {
+     "id": "product_ad_08",
+     "title": "Headphone Bass",
+     "aspectRatio": "1:1",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "Headphones pulse as visible sound waves push colored dust. Style: premium commercial, studio lighting, crisp macro detail, no invented brand names or text. Aspect ratio 1:1, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    },
+    {
+     "id": "product_ad_09",
+     "title": "Burger Stack",
+     "aspectRatio": "1:1",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "Burger ingredients fall and stack perfectly in slow motion. Style: premium commercial, studio lighting, crisp macro detail, no invented brand names or text. Aspect ratio 1:1, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    },
+    {
+     "id": "product_ad_10",
+     "title": "Lamp Mood",
+     "aspectRatio": "1:1",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "A lamp switches on and transforms a dark room into a warm one. Style: premium commercial, studio lighting, crisp macro detail, no invented brand names or text. Aspect ratio 1:1, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    }
+   ]
+  },
+  {
+   "category": "Travel",
+   "prompts": [
+    {
+     "id": "travel_01",
+     "title": "Himalaya Rise",
+     "aspectRatio": "16:9",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "Drone rises over a ridge to reveal snow peaks at sunrise. Style: vivid travel film, smooth drone and gimbal motion, natural light. Aspect ratio 16:9, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    },
+    {
+     "id": "travel_02",
+     "title": "Kerala Backwater",
+     "aspectRatio": "16:9",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "A houseboat glides between palms on calm green water. Style: vivid travel film, smooth drone and gimbal motion, natural light. Aspect ratio 16:9, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    },
+    {
+     "id": "travel_03",
+     "title": "Old City Lanes",
+     "aspectRatio": "16:9",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "Gimbal walk through a colorful bazaar with hanging lamps. Style: vivid travel film, smooth drone and gimbal motion, natural light. Aspect ratio 16:9, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    },
+    {
+     "id": "travel_04",
+     "title": "Island Dive",
+     "aspectRatio": "16:9",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "The camera dips from a turquoise surface down to a reef. Style: vivid travel film, smooth drone and gimbal motion, natural light. Aspect ratio 16:9, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    },
+    {
+     "id": "travel_05",
+     "title": "Desert Camp",
+     "aspectRatio": "16:9",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "Timelapse from sunset to stars above glowing tents. Style: vivid travel film, smooth drone and gimbal motion, natural light. Aspect ratio 16:9, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    },
+    {
+     "id": "travel_06",
+     "title": "Road Trip",
+     "aspectRatio": "16:9",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "A car follows a winding coastal road with the sea beside it. Style: vivid travel film, smooth drone and gimbal motion, natural light. Aspect ratio 16:9, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    },
+    {
+     "id": "travel_07",
+     "title": "Temple Bells",
+     "aspectRatio": "16:9",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "Morning mist around stone steps as bells sway. Style: vivid travel film, smooth drone and gimbal motion, natural light. Aspect ratio 16:9, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    },
+    {
+     "id": "travel_08",
+     "title": "Northern Sky",
+     "aspectRatio": "16:9",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "Green aurora ripples above a small wooden cabin. Style: vivid travel film, smooth drone and gimbal motion, natural light. Aspect ratio 16:9, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    },
+    {
+     "id": "travel_09",
+     "title": "Waterfall Reveal",
+     "aspectRatio": "16:9",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "Push through leaves to reveal a tall waterfall with a rainbow. Style: vivid travel film, smooth drone and gimbal motion, natural light. Aspect ratio 16:9, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    },
+    {
+     "id": "travel_10",
+     "title": "Night Market",
+     "aspectRatio": "16:9",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "Steam, sizzling stalls and lanterns in a busy night market. Style: vivid travel film, smooth drone and gimbal motion, natural light. Aspect ratio 16:9, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    }
+   ]
+  },
+  {
+   "category": "Food",
+   "prompts": [
+    {
+     "id": "food_01",
+     "title": "Biryani Lid",
+     "aspectRatio": "9:16",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "The lid lifts off a biryani pot and fragrant steam rolls out. Style: appetizing food film, macro lens, warm side light, slow motion. Aspect ratio 9:16, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    },
+    {
+     "id": "food_02",
+     "title": "Chai Pour",
+     "aspectRatio": "9:16",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "Chai is poured from height into a glass on a rainy evening. Style: appetizing food film, macro lens, warm side light, slow motion. Aspect ratio 9:16, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    },
+    {
+     "id": "food_03",
+     "title": "Chocolate Core",
+     "aspectRatio": "9:16",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "A spoon breaks a lava cake and chocolate flows. Style: appetizing food film, macro lens, warm side light, slow motion. Aspect ratio 9:16, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    },
+    {
+     "id": "food_04",
+     "title": "Pizza Pull",
+     "aspectRatio": "9:16",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "A slice is lifted with a long cheese pull. Style: appetizing food film, macro lens, warm side light, slow motion. Aspect ratio 9:16, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    },
+    {
+     "id": "food_05",
+     "title": "Dosa Spread",
+     "aspectRatio": "9:16",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "Batter spirals on a hot griddle and turns crisp and golden. Style: appetizing food film, macro lens, warm side light, slow motion. Aspect ratio 9:16, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    },
+    {
+     "id": "food_06",
+     "title": "Mango Splash",
+     "aspectRatio": "9:16",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "Mango cubes drop into swirling lassi. Style: appetizing food film, macro lens, warm side light, slow motion. Aspect ratio 9:16, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    },
+    {
+     "id": "food_07",
+     "title": "Tandoor Glow",
+     "aspectRatio": "9:16",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "Naan is pulled from a glowing clay oven. Style: appetizing food film, macro lens, warm side light, slow motion. Aspect ratio 9:16, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    },
+    {
+     "id": "food_08",
+     "title": "Sushi Line",
+     "aspectRatio": "9:16",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "A knife slices a roll and the pieces fan out. Style: appetizing food film, macro lens, warm side light, slow motion. Aspect ratio 9:16, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    },
+    {
+     "id": "food_09",
+     "title": "Gulab Jamun",
+     "aspectRatio": "9:16",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "Warm syrup drizzles over gulab jamun with pistachio. Style: appetizing food film, macro lens, warm side light, slow motion. Aspect ratio 9:16, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    },
+    {
+     "id": "food_10",
+     "title": "Salad Toss",
+     "aspectRatio": "9:16",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "Fresh vegetables fly up in a bowl and land neatly. Style: appetizing food film, macro lens, warm side light, slow motion. Aspect ratio 9:16, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    }
+   ]
+  },
+  {
+   "category": "Fashion",
+   "prompts": [
+    {
+     "id": "fashion_01",
+     "title": "Fabric Storm",
+     "aspectRatio": "9:16",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "A model turns as long fabric billows around them. Style: editorial fashion film, controlled studio or golden hour light, confident slow motion. Aspect ratio 9:16, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    },
+    {
+     "id": "fashion_02",
+     "title": "Color Room",
+     "aspectRatio": "9:16",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "Each step moves the model into a room of a new single color. Style: editorial fashion film, controlled studio or golden hour light, confident slow motion. Aspect ratio 9:16, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    },
+    {
+     "id": "fashion_03",
+     "title": "Street Editorial",
+     "aspectRatio": "9:16",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "Low angle walk on a city crossing with coat flowing. Style: editorial fashion film, controlled studio or golden hour light, confident slow motion. Aspect ratio 9:16, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    },
+    {
+     "id": "fashion_04",
+     "title": "Heritage Look",
+     "aspectRatio": "9:16",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "Traditional embroidered outfit in a sunlit courtyard with arches. Style: editorial fashion film, controlled studio or golden hour light, confident slow motion. Aspect ratio 9:16, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    },
+    {
+     "id": "fashion_05",
+     "title": "Mirror Hall",
+     "aspectRatio": "9:16",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "Multiple reflections move slightly out of sync. Style: editorial fashion film, controlled studio or golden hour light, confident slow motion. Aspect ratio 9:16, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    },
+    {
+     "id": "fashion_06",
+     "title": "Water Floor",
+     "aspectRatio": "9:16",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "A model walks on a thin layer of water that ripples with color. Style: editorial fashion film, controlled studio or golden hour light, confident slow motion. Aspect ratio 9:16, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    },
+    {
+     "id": "fashion_07",
+     "title": "Petal Rain",
+     "aspectRatio": "9:16",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "Petals fall around a slow head turn and direct gaze. Style: editorial fashion film, controlled studio or golden hour light, confident slow motion. Aspect ratio 9:16, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    },
+    {
+     "id": "fashion_08",
+     "title": "Shadow Stripes",
+     "aspectRatio": "9:16",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "Blind shadows sweep across a sharp tailored suit. Style: editorial fashion film, controlled studio or golden hour light, confident slow motion. Aspect ratio 9:16, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    },
+    {
+     "id": "fashion_09",
+     "title": "Wind Tunnel",
+     "aspectRatio": "9:16",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "Hair and jacket whip as the camera pushes in. Style: editorial fashion film, controlled studio or golden hour light, confident slow motion. Aspect ratio 9:16, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    },
+    {
+     "id": "fashion_10",
+     "title": "Jewel Focus",
+     "aspectRatio": "9:16",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "Rack focus from earrings to eyes under soft light. Style: editorial fashion film, controlled studio or golden hour light, confident slow motion. Aspect ratio 9:16, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    }
+   ]
+  },
+  {
+   "category": "Festivals",
+   "prompts": [
+    {
+     "id": "festivals_01",
+     "title": "Diwali Diyas",
+     "aspectRatio": "9:16",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "Hands light a row of diyas and the glow spreads across the home. Style: joyful Indian and global celebration, rich warm colors, glowing bokeh. Aspect ratio 9:16, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    },
+    {
+     "id": "festivals_02",
+     "title": "Holi Burst",
+     "aspectRatio": "9:16",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "Friends throw colored powder in slow motion. Style: joyful Indian and global celebration, rich warm colors, glowing bokeh. Aspect ratio 9:16, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    },
+    {
+     "id": "festivals_03",
+     "title": "Eid Moon",
+     "aspectRatio": "9:16",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "A child points at the crescent moon from a lantern lit terrace. Style: joyful Indian and global celebration, rich warm colors, glowing bokeh. Aspect ratio 9:16, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    },
+    {
+     "id": "festivals_04",
+     "title": "Christmas Window",
+     "aspectRatio": "9:16",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "Snow falls outside as a tree lights up inside. Style: joyful Indian and global celebration, rich warm colors, glowing bokeh. Aspect ratio 9:16, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    },
+    {
+     "id": "festivals_05",
+     "title": "New Year Sky",
+     "aspectRatio": "9:16",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "Fireworks bloom above a skyline while friends cheer. Style: joyful Indian and global celebration, rich warm colors, glowing bokeh. Aspect ratio 9:16, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    },
+    {
+     "id": "festivals_06",
+     "title": "Rakhi Bond",
+     "aspectRatio": "9:16",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "A sister ties a rakhi and the siblings laugh. Style: joyful Indian and global celebration, rich warm colors, glowing bokeh. Aspect ratio 9:16, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    },
+    {
+     "id": "festivals_07",
+     "title": "Kite Day",
+     "aspectRatio": "9:16",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "Colorful kites fill a blue sky above rooftops. Style: joyful Indian and global celebration, rich warm colors, glowing bokeh. Aspect ratio 9:16, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    },
+    {
+     "id": "festivals_08",
+     "title": "Birthday Wish",
+     "aspectRatio": "9:16",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "Candles are blown out and sparks turn into stars. Style: joyful Indian and global celebration, rich warm colors, glowing bokeh. Aspect ratio 9:16, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    },
+    {
+     "id": "festivals_09",
+     "title": "Navratri Circle",
+     "aspectRatio": "9:16",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "Top view of dancers circling in swirling skirts. Style: joyful Indian and global celebration, rich warm colors, glowing bokeh. Aspect ratio 9:16, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    },
+    {
+     "id": "festivals_10",
+     "title": "Independence Morning",
+     "aspectRatio": "9:16",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "A flag unfurls at sunrise with petals falling. Style: joyful Indian and global celebration, rich warm colors, glowing bokeh. Aspect ratio 9:16, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    }
+   ]
+  },
+  {
+   "category": "Fantasy",
+   "prompts": [
+    {
+     "id": "fantasy_01",
+     "title": "Floating Isles",
+     "aspectRatio": "16:9",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "A glider weaves between floating islands with waterfalls. Style: epic original fantasy, volumetric light, painterly detail. Aspect ratio 16:9, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    },
+    {
+     "id": "fantasy_02",
+     "title": "Crystal Cave",
+     "aspectRatio": "16:9",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "A lantern awakens giant crystals one by one. Style: epic original fantasy, volumetric light, painterly detail. Aspect ratio 16:9, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    },
+    {
+     "id": "fantasy_03",
+     "title": "Sky Whale",
+     "aspectRatio": "16:9",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "A gentle whale swims through clouds above a village. Style: epic original fantasy, volumetric light, painterly detail. Aspect ratio 16:9, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    },
+    {
+     "id": "fantasy_04",
+     "title": "Time Door",
+     "aspectRatio": "16:9",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "A door in a field opens to a star filled ocean. Style: epic original fantasy, volumetric light, painterly detail. Aspect ratio 16:9, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    },
+    {
+     "id": "fantasy_05",
+     "title": "Phoenix Birth",
+     "aspectRatio": "16:9",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "Embers swirl and form a bird that lifts into the night. Style: epic original fantasy, volumetric light, painterly detail. Aspect ratio 16:9, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    },
+    {
+     "id": "fantasy_06",
+     "title": "Forest Guardian",
+     "aspectRatio": "16:9",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "A moss covered giant slowly opens its glowing eyes. Style: epic original fantasy, volumetric light, painterly detail. Aspect ratio 16:9, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    },
+    {
+     "id": "fantasy_07",
+     "title": "Ice Palace",
+     "aspectRatio": "16:9",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "Frost grows into towers as a traveller approaches. Style: epic original fantasy, volumetric light, painterly detail. Aspect ratio 16:9, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    },
+    {
+     "id": "fantasy_08",
+     "title": "Paper World",
+     "aspectRatio": "16:9",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "A city folds itself up from the pages of a book. Style: epic original fantasy, volumetric light, painterly detail. Aspect ratio 16:9, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    },
+    {
+     "id": "fantasy_09",
+     "title": "Star Fisher",
+     "aspectRatio": "16:9",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "A child fishes for stars from a crescent moon. Style: epic original fantasy, volumetric light, painterly detail. Aspect ratio 16:9, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    },
+    {
+     "id": "fantasy_10",
+     "title": "Clockwork Sea",
+     "aspectRatio": "16:9",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "Brass fish swim around a sunken clock tower. Style: epic original fantasy, volumetric light, painterly detail. Aspect ratio 16:9, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    }
+   ]
+  },
+  {
+   "category": "Motivation",
+   "prompts": [
+    {
+     "id": "motivation_01",
+     "title": "Before Sunrise",
+     "aspectRatio": "9:16",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "A runner ties shoes in the dark and heads out as the sky brightens. Style: inspiring, high contrast, determined mood, dynamic camera. Aspect ratio 9:16, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    },
+    {
+     "id": "motivation_02",
+     "title": "Last Rep",
+     "aspectRatio": "9:16",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "Close up of chalked hands completing one more lift. Style: inspiring, high contrast, determined mood, dynamic camera. Aspect ratio 9:16, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    },
+    {
+     "id": "motivation_03",
+     "title": "Night Study",
+     "aspectRatio": "9:16",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "A student under a desk lamp as pages and hours pass. Style: inspiring, high contrast, determined mood, dynamic camera. Aspect ratio 9:16, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    },
+    {
+     "id": "motivation_04",
+     "title": "Summit Step",
+     "aspectRatio": "9:16",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "A climber takes the final step above the clouds. Style: inspiring, high contrast, determined mood, dynamic camera. Aspect ratio 9:16, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    },
+    {
+     "id": "motivation_05",
+     "title": "Restart",
+     "aspectRatio": "9:16",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "A potter rebuilds a collapsed pot with patience. Style: inspiring, high contrast, determined mood, dynamic camera. Aspect ratio 9:16, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    },
+    {
+     "id": "motivation_06",
+     "title": "Rain Practice",
+     "aspectRatio": "9:16",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "A footballer keeps shooting on a muddy field. Style: inspiring, high contrast, determined mood, dynamic camera. Aspect ratio 9:16, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    },
+    {
+     "id": "motivation_07",
+     "title": "Builder",
+     "aspectRatio": "9:16",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "A small workshop grows into a busy studio in one continuous shot. Style: inspiring, high contrast, determined mood, dynamic camera. Aspect ratio 9:16, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    },
+    {
+     "id": "motivation_08",
+     "title": "Stage Fright",
+     "aspectRatio": "9:16",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "A singer breathes, opens their eyes, and steps into the spotlight. Style: inspiring, high contrast, determined mood, dynamic camera. Aspect ratio 9:16, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    },
+    {
+     "id": "motivation_09",
+     "title": "First Flight",
+     "aspectRatio": "9:16",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "A young bird hesitates then soars. Style: inspiring, high contrast, determined mood, dynamic camera. Aspect ratio 9:16, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    },
+    {
+     "id": "motivation_10",
+     "title": "Team Row",
+     "aspectRatio": "9:16",
+     "durationSeconds": 8,
+     "referenceImage": null,
+     "prompt": "Rowers find the same rhythm and surge ahead. Style: inspiring, high contrast, determined mood, dynamic camera. Aspect ratio 9:16, about 8 seconds. If a reference photo is attached, keep that subject's face and identity consistent."
+    }
+   ]
+  }
+ ]
+}

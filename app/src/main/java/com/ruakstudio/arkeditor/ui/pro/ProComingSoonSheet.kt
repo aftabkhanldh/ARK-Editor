@@ -60,6 +60,7 @@ fun ProComingSoonSheet(
         ) {
             LiquidGlassCard(
                 modifier = Modifier.fillMaxWidth(),
+                tint = theme.spec.panelHighest.copy(alpha = 0.96f),
                 contentPadding = PaddingValues(22.dp),
             ) {
                 Column(

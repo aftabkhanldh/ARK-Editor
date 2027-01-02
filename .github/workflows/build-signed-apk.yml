@@ -70,49 +70,53 @@ jobs:
           AAPT="$ANDROID_HOME/build-tools/37.0.0/aapt"
           ARM64="app/build/outputs/apk/release/app-arm64-v8a-release.apk"
           ARMV7="app/build/outputs/apk/release/app-armeabi-v7a-release.apk"
-          if [ ! -f "$ARM64" ] || [ ! -f "$ARMV7" ]; then
-            echo "Missing split release APK(s): $ARM64 / $ARMV7" >&2
+          X8664="app/build/outputs/apk/release/app-x86_64-release.apk"
+          if [ ! -f "$ARM64" ] || [ ! -f "$ARMV7" ] || [ ! -f "$X8664" ]; then
+            echo "Missing split release APK(s): $ARM64 / $ARMV7 / $X8664" >&2
             exit 1
           fi
           "$APKSIGNER" verify --verbose --print-certs "$ARM64"
           "$APKSIGNER" verify --verbose --print-certs "$ARMV7"
+          "$APKSIGNER" verify --verbose --print-certs "$X8664"
           "$AAPT" dump badging "$ARM64" | head -n 5
-          echo "--- Native libraries check (arm64-v8a) ---"
-          unzip -l "$ARM64" | grep -E "lib/arm64-v8a/(libffmpegkit|libonnxruntime|libmediapipe)" | head -n 10
-          for lib in libffmpegkit libonnxruntime libmediapipe; do
-            if ! unzip -l "$ARM64" | grep -q "lib/arm64-v8a/$lib"; then
-              echo "Missing arm64-v8a $lib" >&2
-              exit 1
-            fi
-          done
-          echo "--- Native libraries check (armeabi-v7a) ---"
-          unzip -l "$ARMV7" | grep -E "lib/armeabi-v7a/(libffmpegkit|libonnxruntime|libmediapipe)" | head -n 10
-          for lib in libffmpegkit libonnxruntime libmediapipe; do
-            if ! unzip -l "$ARMV7" | grep -q "lib/armeabi-v7a/$lib"; then
-              echo "Missing armeabi-v7a $lib" >&2
-              exit 1
-            fi
+          for pair in "arm64-v8a:$ARM64" "armeabi-v7a:$ARMV7" "x86_64:$X8664"; do
+            ABI="${pair%%:*}"
+            APK="${pair##*:}"
+            echo "--- Native libraries check ($ABI) ---"
+            unzip -l "$APK" | grep -E "lib/$ABI/(libffmpegkit|libonnxruntime|libmediapipe)" | head -n 10
+            for lib in libffmpegkit libonnxruntime libmediapipe; do
+              if ! unzip -l "$APK" | grep -q "lib/$ABI/$lib"; then
+                echo "Missing $ABI $lib" >&2
+                exit 1
+              fi
+            done
           done
           python3 scripts/check_16kb_alignment.py "$ARM64"
+          python3 scripts/check_16kb_alignment.py "$X8664"
           ARM64_SHA=$(sha256sum "$ARM64" | awk '{print $1}')
           ARM64_SIZE=$(stat -c%s "$ARM64")
           ARMV7_SHA=$(sha256sum "$ARMV7" | awk '{print $1}')
           ARMV7_SIZE=$(stat -c%s "$ARMV7")
+          X8664_SHA=$(sha256sum "$X8664" | awk '{print $1}')
+          X8664_SIZE=$(stat -c%s "$X8664")
           echo "arm64_sha=$ARM64_SHA" >> "$GITHUB_OUTPUT"
           echo "arm64_size=$ARM64_SIZE" >> "$GITHUB_OUTPUT"
           echo "armv7_sha=$ARMV7_SHA" >> "$GITHUB_OUTPUT"
           echo "armv7_size=$ARMV7_SIZE" >> "$GITHUB_OUTPUT"
+          echo "x8664_sha=$X8664_SHA" >> "$GITHUB_OUTPUT"
+          echo "x8664_size=$X8664_SIZE" >> "$GITHUB_OUTPUT"
           mkdir -p "$RUNNER_TEMP/deliverable"
-          cp "$ARM64" "$ARMV7" "$RUNNER_TEMP/deliverable/"
+          cp "$ARM64" "$ARMV7" "$X8664" "$RUNNER_TEMP/deliverable/"
           ls -lh "$RUNNER_TEMP/deliverable/"
 
       - name: Upload per-ABI signed APK workflow artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: ark-editor-nextgen-split-signed-apks
+          name: ark-editor-final-split-signed-apks
           path: |
             ${{ runner.temp }}/deliverable/app-arm64-v8a-release.apk
             ${{ runner.temp }}/deliverable/app-armeabi-v7a-release.apk
+            ${{ runner.temp }}/deliverable/app-x86_64-release.apk
           retention-days: 30
           if-no-files-found: error
 
@@ -123,33 +127,36 @@ jobs:
           ARM64_SIZE: ${{ steps.verify.outputs.arm64_size }}
           ARMV7_SHA: ${{ steps.verify.outputs.armv7_sha }}
           ARMV7_SIZE: ${{ steps.verify.outputs.armv7_size }}
+          X8664_SHA: ${{ steps.verify.outputs.x8664_sha }}
+          X8664_SIZE: ${{ steps.verify.outputs.x8664_size }}
         run: |
-          TAG="v1.0.0-nextgen"
+          TAG="v1.0.0-final"
           ARM64="$RUNNER_TEMP/deliverable/app-arm64-v8a-release.apk"
           ARMV7="$RUNNER_TEMP/deliverable/app-armeabi-v7a-release.apk"
-          NOTES="Signed, R8-shrunk **per-ABI split** release APKs built from \`master\` (\`${GITHUB_SHA::7}\`) with the ARK Editor NextGen Upgrade.
+          X8664="$RUNNER_TEMP/deliverable/app-x86_64-release.apk"
+          NOTES="Signed, R8-shrunk **per-ABI split** release APKs built from \`master\` (\`${GITHUB_SHA::7}\`) with the final ARK Editor UI overhaul, 3D reflective Liquid Glass, new icon/logo/3.2s animated splash, 4-tab layout, CapCut/VN-style editor chrome, and Gaussian Blur live RenderEffect fix.
 
-          **Direct Downloads (pick one for your phone):**
+          **Direct Downloads (pick one for your device):**
           - \`app-arm64-v8a-release.apk\` ($ARM64_SIZE bytes — 64-bit modern Android phones, recommended) — SHA-256: \`$ARM64_SHA\`
           - \`app-armeabi-v7a-release.apk\` ($ARMV7_SIZE bytes — 32-bit older Android phones) — SHA-256: \`$ARMV7_SHA\`
+          - \`app-x86_64-release.apk\` ($X8664_SIZE bytes — x86_64 tablets / emulators / ChromeOS) — SHA-256: \`$X8664_SHA\`
 
           **Checks verified in CI:**
           - \`assembleRelease -x :app:generateNativeSbom\` (upstream \`native-lock.json\` reviewUntil \`2026-10-31\` expired)
           - \`lintVitalRelease\`
-          - \`apksigner verify --print-certs\` (APK Signature Scheme v2, RSA 4096-bit) on both APKs
+          - \`apksigner verify --print-certs\` (APK Signature Scheme v2, RSA 4096-bit) on all 3 APKs
           - \`aapt dump badging\` (\`com.ruakstudio.arkeditor\`, \`minSdk 26\`, \`targetSdk 37\`)
-          - Native libraries verified for both \`arm64-v8a\` and \`armeabi-v7a\` (\`libffmpegkit\`, \`libonnxruntime\`, \`libmediapipe\`)
-          - \`scripts/check_16kb_alignment.py\` on \`app-arm64-v8a-release.apk\`"
+          - Native libraries verified for all 3 ABIs (\`arm64-v8a\`, \`armeabi-v7a\`, \`x86_64\`: \`libffmpegkit\`, \`libonnxruntime\`, \`libmediapipe\`)
+          - \`scripts/check_16kb_alignment.py\` on \`arm64-v8a\` and \`x86_64\`"
 
           if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" "$ARM64" "$ARMV7" --clobber
-            gh release delete-asset "$TAG" "app-universal-release.apk" --yes || true
-            gh release edit "$TAG" --title "ARK Editor $TAG (Split Signed Release APKs)" --notes "$NOTES" --prerelease
+            gh release upload "$TAG" "$ARM64" "$ARMV7" "$X8664" --clobber
+            gh release edit "$TAG" --title "ARK Editor $TAG (Signed Split Release APKs)" --notes "$NOTES" --prerelease
           else
-            gh release create "$TAG" "$ARM64" "$ARMV7" \
+            gh release create "$TAG" "$ARM64" "$ARMV7" "$X8664" \
               --target "$GITHUB_SHA" \
               --prerelease \
-              --title "ARK Editor $TAG (Split Signed Release APKs)" \
+              --title "ARK Editor $TAG (Signed Split Release APKs)" \
               --notes "$NOTES"
           fi
 

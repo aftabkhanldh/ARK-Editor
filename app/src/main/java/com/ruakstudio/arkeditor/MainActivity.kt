@@ -261,8 +261,8 @@ class MainActivity : ComponentActivity() {
                 val lightBars = LocalArkTheme.current.spec.isLight && currentRoute?.startsWith("editor") != true && !showSplash
                 LaunchedEffect(lightBars, showSplash) {
                     WindowCompat.getInsetsController(window, window.decorView).apply {
-                        isAppearanceLightStatusBars = lightBars || showSplash
-                        isAppearanceLightNavigationBars = lightBars || showSplash
+                        isAppearanceLightStatusBars = lightBars
+                        isAppearanceLightNavigationBars = lightBars
                     }
                 }
 

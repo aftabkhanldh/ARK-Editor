@@ -420,9 +420,8 @@ fun Timeline(
             (timelineWidthPx / pixelsPerMs).toLong().coerceAtLeast(0L)
         }
     }
-    // The compact rail uses single-character track marks, leaving the canvas
-    // more room while retaining two full 48dp track targets.
-    val headerWidth = if (isCompactTimeline) 108.dp else 128.dp
+    // Slim flat pro mobile track rail (40dp compact / 48dp wide) gives maximum horizontal room to clips.
+    val headerWidth = if (isCompactTimeline) 40.dp else 48.dp
     val chromePadding = if (isCompactTimeline) 4.dp else 10.dp
     val contentPadding = if (isCompactTimeline) 2.dp else 8.dp
     val trimHandleVisualWidth = 14.dp
@@ -914,28 +913,15 @@ fun Timeline(
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .height(rulerHeight)
-                            .padding(horizontal = if (isCompactTimeline) 4.dp else 8.dp),
-                        contentAlignment = Alignment.CenterStart
+                            .height(rulerHeight),
+                        contentAlignment = Alignment.Center
                     ) {
-                        Column(verticalArrangement = Arrangement.spacedBy(1.dp)) {
-                            Text(
-                                text = stringResource(R.string.timeline_tracks_label),
-                                color = semanticColors.text,
-                                style = if (isCompactTimeline) {
-                                    MaterialTheme.typography.labelMedium
-                                } else {
-                                    MaterialTheme.typography.labelLarge
-                                }
-                            )
-                            if (!isCompactTimeline) {
-                                Text(
-                                    text = totalClipLabel,
-                                    color = semanticColors.subtext,
-                                    style = MaterialTheme.typography.labelSmall
-                                )
-                            }
-                        }
+                        Icon(
+                            imageVector = Icons.Default.Layers,
+                            contentDescription = stringResource(R.string.timeline_tracks_label),
+                            tint = semanticColors.subtext,
+                            modifier = Modifier.size(14.dp)
+                        )
                     }
 
                     tracks.forEach { track ->
@@ -948,178 +934,68 @@ fun Timeline(
                             } else {
                                 null
                             }
-                            val trackOffsetStatusLabel = if (track.timelineOffsetMs != 0L) {
-                                stringResource(
-                                    R.string.timeline_track_offset,
-                                    formatTrackOffsetLabel(track.timelineOffsetMs),
-                                )
-                            } else {
-                                null
-                            }
-                            val statusBits = buildList {
-                                if (track.isLocked) add(lockedShortLabel)
-                                if (track.isMuted) add(mutedShortLabel)
-                                if (!track.isVisible) add(hiddenShortLabel)
-                                trackOffsetStatusLabel?.let(::add)
-                            }
-                            val trackItemCount = if (track.type == TrackType.TEXT) textOverlays.size else track.clips.size
-                            val trackSummary = statusBits.joinToString(" · ").ifEmpty {
-                                pluralStringResource(
-                                    R.plurals.timeline_clip_count,
-                                    trackItemCount,
-                                    trackItemCount
-                                )
-                            }
                             Surface(
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .height(currentTrackHeight)
-                                    .padding(bottom = 4.dp),
-                                color = semanticColors.onAccent.copy(alpha = 0.98f),
-                                shape = RoundedCornerShape(Radius.sm),
+                                    .padding(bottom = 3.dp),
+                                color = semanticColors.panel.copy(alpha = 0.85f),
+                                shape = RoundedCornerShape(Radius.xs),
                                 border = BorderStroke(
-                                    1.dp,
-                                    if (track.id == selectedTrackId) {
-                                        trackColor.copy(alpha = 0.52f)
+                                    width = if (track.id == selectedTrackId) 1.dp else 0.5.dp,
+                                    color = if (track.id == selectedTrackId) {
+                                        trackColor.copy(alpha = 0.72f)
                                     } else {
-                                        semanticColors.cardStroke.copy(alpha = 0.72f)
+                                        semanticColors.cardStroke.copy(alpha = 0.45f)
                                     }
                                 )
                             ) {
-                                Box(
+                                Column(
                                     modifier = Modifier
                                         .fillMaxSize()
-                                        .background(
-                                            Brush.horizontalGradient(
-                                                listOf(
-                                                    trackColor.copy(alpha = 0.12f),
-                                                    semanticColors.onAccent,
-                                                    semanticColors.backgroundMid
-                                                )
-                                            )
-                                        )
+                                        .background(trackColor.copy(alpha = if (track.id == selectedTrackId) 0.14f else 0.06f))
+                                        .padding(vertical = 2.dp),
+                                    horizontalAlignment = Alignment.CenterHorizontally,
+                                    verticalArrangement = Arrangement.SpaceEvenly
                                 ) {
-                                    Column(
-                                        modifier = Modifier
-                                            .fillMaxSize()
-                                            .padding(
-                                                horizontal = if (isCompactTimeline) 4.dp else 9.dp,
-                                                vertical = if (isCompactTimeline) 3.dp else if (track.isCollapsed) 6.dp else 7.dp
-                                            ),
-                                        verticalArrangement = Arrangement.Center
-                                    ) {
-                                        Row(
-                                            modifier = Modifier.fillMaxWidth(),
-                                            verticalAlignment = Alignment.CenterVertically
+                                    Box {
+                                        TimelineMiniIconButton(
+                                            icon = trackIcon(track.type),
+                                            contentDescription = trackLabelForType(track.type),
+                                            active = track.id == selectedTrackId,
+                                            accent = trackColor,
+                                            compact = true,
+                                            onClick = { trackMenuExpanded = true }
+                                        )
+                                        DropdownMenu(
+                                            expanded = trackMenuExpanded,
+                                            onDismissRequest = { trackMenuExpanded = false },
+                                            containerColor = semanticColors.panelHighest,
+                                            shape = RoundedCornerShape(Radius.md)
                                         ) {
-                                            Surface(
-                                                color = trackColor.copy(alpha = 0.14f),
-                                                shape = RoundedCornerShape(Radius.xs)
-                                            ) {
-                                                Icon(
-                                                    imageVector = trackIcon(track.type),
-                                                    contentDescription = null,
-                                                    tint = trackColor,
-                                                    modifier = Modifier
-                                                        .padding(if (isCompactTimeline) 4.dp else 7.dp)
-                                                        .size(if (isCompactTimeline) 12.dp else 14.dp)
-                                                )
-                                            }
-                                            Spacer(modifier = Modifier.width(if (isCompactTimeline) 4.dp else 8.dp))
-                                            Column(modifier = Modifier.weight(1f)) {
-                                                Text(
-                                                    text = if (isCompactTimeline) {
-                                                        compactTrackInitialForType(track.type)
-                                                    } else {
-                                                        stringResource(
-                                                            R.string.timeline_track_number,
-                                                            compactTrackLabelForType(track.type),
-                                                            track.index + 1,
-                                                        )
-                                                    },
-                                                    color = semanticColors.text,
-                                                    style = if (isCompactTimeline) {
-                                                        MaterialTheme.typography.labelLarge
-                                                    } else {
-                                                        MaterialTheme.typography.labelLarge
-                                                    },
-                                                    maxLines = 1,
-                                                    overflow = TextOverflow.Ellipsis,
-                                                    modifier = if (isCompactTimeline) {
-                                                        Modifier.semantics {
-                                                            contentDescription = trackLabelForType(track.type)
-                                                        }
-                                                    } else {
-                                                        Modifier
-                                                    },
-                                                )
-                                                if (!isCompactTimeline) {
+                                            DropdownMenuItem(
+                                                text = {
                                                     Text(
-                                                        text = trackSummary,
-                                                        color = semanticColors.subtext,
-                                                        style = MaterialTheme.typography.labelSmall,
-                                                        maxLines = 1,
-                                                        overflow = TextOverflow.Ellipsis
+                                                        stringResource(
+                                                            if (track.isCollapsed) R.string.track_expand else R.string.track_collapse
+                                                        )
                                                     )
-                                                }
-                                            }
-                                            TimelineMiniIconButton(
-                                                icon = if (track.isCollapsed) {
-                                                    Icons.AutoMirrored.Filled.KeyboardArrowRight
-                                                } else {
-                                                    Icons.Default.KeyboardArrowDown
                                                 },
-                                                contentDescription = stringResource(
-                                                    if (track.isCollapsed) R.string.track_expand else R.string.track_collapse
-                                                ),
-                                                active = true,
-                                                accent = trackColor,
-                                                compact = true,
-                                                onClick = { onToggleTrackCollapsed(track.id) }
-                                            )
-                                        }
-
-                                        if (!track.isCollapsed) {
-                                            Spacer(modifier = Modifier.height(if (isCompactTimeline) 2.dp else 6.dp))
-                                            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                                                if (track.type == TrackType.AUDIO) {
-                                                    TimelineMiniIconButton(
-                                                        icon = if (track.isMuted) {
-                                                            Icons.AutoMirrored.Filled.VolumeOff
+                                                leadingIcon = {
+                                                    Icon(
+                                                        if (track.isCollapsed) {
+                                                            Icons.AutoMirrored.Filled.KeyboardArrowRight
                                                         } else {
-                                                            Icons.AutoMirrored.Filled.VolumeUp
+                                                            Icons.Default.KeyboardArrowDown
                                                         },
-                                                        contentDescription = stringResource(R.string.timeline_toggle_mute),
-                                                        active = !track.isMuted,
-                                                        accent = trackColor,
-                                                        compact = true,
-                                                        onClick = { onToggleTrackMute(track.id) }
+                                                        contentDescription = null,
                                                     )
-                                                } else {
-                                                    TimelineMiniIconButton(
-                                                        icon = if (track.isVisible) Icons.Default.Visibility else Icons.Default.VisibilityOff,
-                                                        contentDescription = stringResource(R.string.timeline_toggle_visibility),
-                                                        active = track.isVisible,
-                                                        accent = trackColor,
-                                                        compact = true,
-                                                        onClick = { onToggleTrackVisible(track.id) }
-                                                    )
-                                                }
-                                                Box {
-                                                    TimelineMiniIconButton(
-                                                        icon = Icons.Default.MoreHoriz,
-                                                        contentDescription = stringResource(R.string.timeline_track_more_options),
-                                                        active = false,
-                                                        accent = trackColor,
-                                                        compact = true,
-                                                        onClick = { trackMenuExpanded = true }
-                                                    )
-                                                    DropdownMenu(
-                                                        expanded = trackMenuExpanded,
-                                                        onDismissRequest = { trackMenuExpanded = false },
-                                                        containerColor = semanticColors.panelHighest,
-                                                        shape = RoundedCornerShape(Radius.md)
-                                                    ) {
+                                                },
+                                                onClick = {
+                                                    trackMenuExpanded = false
+                                                    onToggleTrackCollapsed(track.id)
+                                                },
+                                            )
                                                         DropdownMenuItem(
                                                             text = { Text(stringResource(R.string.timeline_toggle_lock)) },
                                                             leadingIcon = {
@@ -1314,10 +1190,30 @@ fun Timeline(
                                                                 onSetTrackHeight(track.id, track.trackHeight + 16)
                                                             }
                                                         )
-                                                    }
-                                                }
-                                            }
                                         }
+                                    }
+                                    if (track.type == TrackType.AUDIO) {
+                                        TimelineMiniIconButton(
+                                            icon = if (track.isMuted) {
+                                                Icons.AutoMirrored.Filled.VolumeOff
+                                            } else {
+                                                Icons.AutoMirrored.Filled.VolumeUp
+                                            },
+                                            contentDescription = stringResource(R.string.timeline_toggle_mute),
+                                            active = !track.isMuted,
+                                            accent = trackColor,
+                                            compact = true,
+                                            onClick = { onToggleTrackMute(track.id) }
+                                        )
+                                    } else {
+                                        TimelineMiniIconButton(
+                                            icon = if (track.isVisible) Icons.Default.Visibility else Icons.Default.VisibilityOff,
+                                            contentDescription = stringResource(R.string.timeline_toggle_visibility),
+                                            active = track.isVisible,
+                                            accent = trackColor,
+                                            compact = true,
+                                            onClick = { onToggleTrackVisible(track.id) }
+                                        )
                                     }
                                 }
                             }

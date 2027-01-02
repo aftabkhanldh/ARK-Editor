@@ -7,7 +7,7 @@ internal object PreviewRenderPolicy {
     /** Single-input transitions are an export effect, not a live-preview effect. */
     fun includesTransitions(previewMode: Boolean): Boolean = !previewMode
 
-    /** Background removal is intentionally omitted from the interactive preview. */
+    /** Background removal and heavy multi-tap blur are omitted from the interactive GL graph (blur previews live via RenderEffect / soft haze; full GLSL runs on export). */
     fun includesEffect(effectType: EffectType, previewMode: Boolean): Boolean =
-        !previewMode || effectType != EffectType.BG_REMOVAL
+        !previewMode || (effectType != EffectType.BG_REMOVAL && effectType != EffectType.GAUSSIAN_BLUR)
 }

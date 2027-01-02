@@ -45,6 +45,7 @@ import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asComposeRenderEffect
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
@@ -339,6 +340,31 @@ fun PreviewPanel(
                             }
                         }
 
+                        // Real-time silky-smooth GPU blur on API 31+ without tearing down MediaCodec!
+                        val activeGaussianRadius = remember(currentTimelineClip?.id, currentTimelineClip?.effects) {
+                            currentTimelineClip?.effects
+                                ?.firstOrNull { it.enabled && it.type == com.ruakstudio.arkeditor.model.EffectType.GAUSSIAN_BLUR }
+                                ?.let { (it.params["radius"] ?: 5f).coerceIn(0f, 25f) }
+                                ?: 0f
+                        }
+                        val liveBlurModifier = if (
+                            Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
+                            activeGaussianRadius > 0.25f &&
+                            !hasPlaybackError &&
+                            !showGapState
+                        ) {
+                            Modifier.graphicsLayer {
+                                val px = activeGaussianRadius.dp.toPx().coerceAtLeast(1f)
+                                renderEffect = android.graphics.RenderEffect.createBlurEffect(
+                                    px,
+                                    px,
+                                    android.graphics.Shader.TileMode.CLAMP,
+                                ).asComposeRenderEffect()
+                            }
+                        } else {
+                            Modifier
+                        }
+
                         // Keep one PlayerView mounted for the lifetime of the preview. Removing
                         // the AndroidView for a timeline gap, still image, or transient error
                         // destroys its SurfaceView while the hardware codec is active. On some
@@ -359,7 +385,7 @@ fun PreviewPanel(
                                         ?.setDesiredHdrHeadroom(desiredPreviewHdrHeadroom)
                                 }
                             },
-                            modifier = Modifier.fillMaxSize()
+                            modifier = Modifier.fillMaxSize().then(liveBlurModifier)
                         )
 
                         when {
@@ -408,9 +434,8 @@ fun PreviewPanel(
                                 frameHeight = frameHeight,
                             )
 
-                            // Live effect visualisation. Translucent by design: it shows
-                            // what an applied effect does (and animates while scrubbing)
-                            // without ever covering the video with an opaque surface.
+                            // Live effect visualisation. Skip GAUSSIAN_BLUR haze on API 31+ since
+                            // real RenderEffect blur is already applied directly to the video surface.
                             PreviewEffectLayer(
                                 clip = currentTimelineClip,
                                 playheadMs = playheadMs,
@@ -432,65 +457,8 @@ fun PreviewPanel(
                             }
                         }
 
-                        if (totalDurationMs > 0 && !showGapState) {
-                            Column(
-                                modifier = Modifier
-                                    .align(Alignment.TopEnd)
-                                    .padding(10.dp),
-                                verticalArrangement = Arrangement.spacedBy(6.dp)
-                            ) {
-                                ClearCutChromeIconButton(
-                                    icon = if (isFullscreenPreview) {
-                                        Icons.Default.FullscreenExit
-                                    } else {
-                                        Icons.Default.Fullscreen
-                                    },
-                                    contentDescription = stringResource(
-                                        if (isFullscreenPreview) {
-                                            R.string.preview_exit_fullscreen
-                                        } else {
-                                            R.string.preview_enter_fullscreen
-                                        }
-                                    ),
-                                    onClick = onToggleFullscreenPreview,
-                                    tint = semanticColors.subtext.copy(alpha = 0.9f),
-                                    containerColor = semanticColors.background.copy(alpha = 0.72f),
-                                    borderColor = semanticColors.cardStroke,
-                                    shape = RoundedCornerShape(Radius.md),
-                                )
-                                if (showScopesButton) {
-                                    ClearCutChromeIconButton(
-                                        icon = Icons.Default.Insights,
-                                        contentDescription = stringResource(R.string.preview_scopes),
-                                        onClick = onToggleScopes,
-                                        tint = semanticColors.subtext.copy(alpha = 0.9f),
-                                        containerColor = semanticColors.background.copy(alpha = 0.72f),
-                                        borderColor = semanticColors.cardStroke,
-                                        shape = RoundedCornerShape(Radius.md)
-                                    )
-                                }
-                                ClearCutChromeIconButton(
-                                    icon = Icons.Default.GridOn,
-                                    contentDescription = stringResource(R.string.preview_composition_guides),
-                                    onClick = onToggleCompositionGuides,
-                                    tint = if (showCompositionGuides) ClearCutAccents.Sky else semanticColors.subtext.copy(alpha = 0.9f),
-                                    containerColor = if (showCompositionGuides) ClearCutAccents.Sky.copy(alpha = 0.22f) else semanticColors.background.copy(alpha = 0.72f),
-                                    borderColor = if (showCompositionGuides) ClearCutAccents.Sky.copy(alpha = 0.6f) else semanticColors.cardStroke,
-                                    shape = RoundedCornerShape(Radius.md),
-                                )
-                                if (hasActiveEffects) {
-                                    ClearCutChromeIconButton(
-                                        icon = Icons.Default.Compare,
-                                        contentDescription = stringResource(R.string.preview_compare),
-                                        onClick = onToggleSplitPreview,
-                                        tint = if (isSplitPreviewEnabled) ClearCutAccents.Teal else semanticColors.subtext.copy(alpha = 0.9f),
-                                        containerColor = if (isSplitPreviewEnabled) ClearCutAccents.Teal.copy(alpha = 0.3f) else semanticColors.background.copy(alpha = 0.72f),
-                                        borderColor = if (isSplitPreviewEnabled) ClearCutAccents.Teal.copy(alpha = 0.6f) else semanticColors.cardStroke,
-                                        shape = RoundedCornerShape(Radius.md),
-                                    )
-                                }
-                            }
-                        }
+                        // Floating overlay buttons removed from the video face — moved to the
+                        // slim utility rail below the preview frame so the subject stays clear.
 
                         if (isBuffering && isPlaybackRequested && totalDurationMs > 0 && !showGapState) {
                             CircularProgressIndicator(
@@ -498,28 +466,6 @@ fun PreviewPanel(
                                 color = ClearCutAccents.Sky,
                                 strokeWidth = 3.dp
                             )
-                        }
-
-                        if (totalDurationMs > 0L && !showGapState) {
-                            Surface(
-                                modifier = Modifier
-                                    .align(Alignment.BottomStart)
-                                    .padding(8.dp),
-                                color = semanticColors.background.copy(alpha = 0.82f),
-                                shape = RoundedCornerShape(Radius.sm),
-                                border = androidx.compose.foundation.BorderStroke(
-                                    1.dp,
-                                    semanticColors.cardStroke.copy(alpha = 0.82f),
-                                ),
-                            ) {
-                                Text(
-                                    text = "${formatTimecode(playheadMs)} / ${formatTimecode(totalDurationMs)}",
-                                    color = semanticColors.text,
-                                    style = MaterialTheme.typography.labelMedium,
-                                    fontWeight = FontWeight.Medium,
-                                    modifier = Modifier.padding(horizontal = 9.dp, vertical = 6.dp),
-                                )
-                            }
                         }
 
                         if (!isPlaying && totalDurationMs == 0L) {
@@ -562,6 +508,78 @@ fun PreviewPanel(
         }
 
         HorizontalDivider(color = semanticColors.cardStroke.copy(alpha = 0.72f))
+
+        // Slim utility rail right below the video frame — keeps preview subject 100% unobstructed.
+        if (totalDurationMs > 0L && !showGapState) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(semanticColors.backgroundMid.copy(alpha = 0.85f))
+                    .padding(horizontal = 10.dp, vertical = 2.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+                Text(
+                    text = "${formatTimecode(playheadMs)} / ${formatTimecode(totalDurationMs)}",
+                    color = semanticColors.subtextStrong,
+                    style = MaterialTheme.typography.labelSmall,
+                    fontWeight = FontWeight.Medium,
+                    maxLines = 1,
+                )
+                Spacer(modifier = Modifier.weight(1f))
+                if (hasActiveEffects) {
+                    ClearCutChromeIconButton(
+                        icon = Icons.Default.Compare,
+                        contentDescription = stringResource(R.string.preview_compare),
+                        onClick = onToggleSplitPreview,
+                        tint = if (isSplitPreviewEnabled) ClearCutAccents.Teal else semanticColors.subtext,
+                        containerColor = if (isSplitPreviewEnabled) ClearCutAccents.Teal.copy(alpha = 0.22f) else Color.Transparent,
+                        borderColor = Color.Transparent,
+                        shape = RoundedCornerShape(Radius.sm),
+                        size = 32.dp,
+                        iconSize = 17.dp,
+                    )
+                }
+                ClearCutChromeIconButton(
+                    icon = Icons.Default.GridOn,
+                    contentDescription = stringResource(R.string.preview_composition_guides),
+                    onClick = onToggleCompositionGuides,
+                    tint = if (showCompositionGuides) ClearCutAccents.Sky else semanticColors.subtext,
+                    containerColor = if (showCompositionGuides) ClearCutAccents.Sky.copy(alpha = 0.20f) else Color.Transparent,
+                    borderColor = Color.Transparent,
+                    shape = RoundedCornerShape(Radius.sm),
+                    size = 32.dp,
+                    iconSize = 17.dp,
+                )
+                if (showScopesButton) {
+                    ClearCutChromeIconButton(
+                        icon = Icons.Default.Insights,
+                        contentDescription = stringResource(R.string.preview_scopes),
+                        onClick = onToggleScopes,
+                        tint = semanticColors.subtext,
+                        containerColor = Color.Transparent,
+                        borderColor = Color.Transparent,
+                        shape = RoundedCornerShape(Radius.sm),
+                        size = 32.dp,
+                        iconSize = 17.dp,
+                    )
+                }
+                ClearCutChromeIconButton(
+                    icon = if (isFullscreenPreview) Icons.Default.FullscreenExit else Icons.Default.Fullscreen,
+                    contentDescription = stringResource(
+                        if (isFullscreenPreview) R.string.preview_exit_fullscreen else R.string.preview_enter_fullscreen
+                    ),
+                    onClick = onToggleFullscreenPreview,
+                    tint = semanticColors.subtext,
+                    containerColor = Color.Transparent,
+                    borderColor = Color.Transparent,
+                    shape = RoundedCornerShape(Radius.sm),
+                    size = 32.dp,
+                    iconSize = 18.dp,
+                )
+            }
+            HorizontalDivider(color = semanticColors.cardStroke.copy(alpha = 0.45f))
+        }
 
         Surface(
             color = semanticColors.background,
@@ -626,12 +644,7 @@ fun PreviewPanel(
                     iconSize = 20.dp,
                 )
                 Spacer(modifier = Modifier.weight(1f))
-                Text(
-                    text = "${formatTimecode(playheadMs)} / ${formatTimecode(totalDurationMs)}",
-                    color = semanticColors.subtext,
-                    style = MaterialTheme.typography.labelSmall,
-                    maxLines = 1,
-                )
+                Spacer(modifier = Modifier.width(40.dp))
             }
         }
     }

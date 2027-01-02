@@ -45,6 +45,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.AsyncImage
@@ -74,6 +75,11 @@ import com.ruakstudio.arkeditor.ui.theme.ClearCutPrimaryButton
 import com.ruakstudio.arkeditor.ui.theme.ClearCutScreenBackground
 import com.ruakstudio.arkeditor.ui.theme.ClearCutSectionHeader
 import com.ruakstudio.arkeditor.ui.theme.ClearCutSecondaryButton
+import com.ruakstudio.arkeditor.ui.glass.GlassChip
+import com.ruakstudio.arkeditor.ui.glass.LiquidGlassCard
+import com.ruakstudio.arkeditor.ui.glass.LiquidPill
+import com.ruakstudio.arkeditor.ui.theme.ArkFonts
+import com.ruakstudio.arkeditor.ui.theme.LocalArkTheme
 import com.ruakstudio.arkeditor.ui.theme.LocalClearCutColors
 import com.ruakstudio.arkeditor.ui.theme.Radius
 import com.ruakstudio.arkeditor.ui.theme.Spacing
@@ -159,7 +165,7 @@ fun ProjectListScreen(
         }
     }
 
-    ClearCutScreenBackground(
+    Box(
         modifier = Modifier
             .fillMaxSize()
             .testTag(ClearCutTestTags.PROJECTS_SCREEN)
@@ -168,6 +174,7 @@ fun ProjectListScreen(
         val showCollectionControls = projectTotalCount > 1 ||
             searchQuery.isNotBlank() ||
             filterMode != ProjectFilterMode.ALL
+        var showFilters by remember { mutableStateOf(false) }
 
         Column(
             modifier = Modifier
@@ -195,16 +202,6 @@ fun ProjectListScreen(
                             .padding(horizontal = Spacing.lg, vertical = Spacing.xs)
                     )
                 }
-            }
-
-            if (showCollectionControls) {
-                ProjectFilterChipsRow(
-                    filterMode = filterMode,
-                    onFilterModeChanged = viewModel::setFilterMode,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = Spacing.lg, vertical = Spacing.xs)
-                )
             }
 
             AnimatedVisibility(
@@ -720,152 +717,82 @@ private fun ProjectHomeHero(
     showSortControls: Boolean,
     actionsEnabled: Boolean
 ) {
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(horizontal = Spacing.lg, vertical = Spacing.lg),
-        verticalArrangement = Arrangement.spacedBy(Spacing.lg)
+    val arkTheme = LocalArkTheme.current
+    LiquidGlassCard(
+        modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
+        contentPadding = PaddingValues(horizontal = 18.dp, vertical = 18.dp),
     ) {
-        Row(
+        Column(
             modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically
+            verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
-            Icon(
-                imageVector = Icons.Default.Movie,
-                contentDescription = null,
-                tint = ClearCutAccents.Mauve,
-                modifier = Modifier.size(24.dp)
-            )
-            Spacer(Modifier.width(Spacing.sm))
-            Text(
-                text = stringResource(R.string.projects_app_title),
-                color = LocalClearCutColors.current.text,
-                style = MaterialTheme.typography.headlineMedium,
-                fontWeight = FontWeight.Bold
-            )
-            Spacer(modifier = Modifier.weight(1f))
-            ClearCutChromeIconButton(
-                icon = Icons.Default.WorkspacePremium,
-                contentDescription = "ARK Editor Pro",
-                onClick = onOpenPro,
-            )
-            Spacer(Modifier.width(Spacing.sm))
-            ClearCutChromeIconButton(
-                icon = Icons.Default.Settings,
-                contentDescription = stringResource(R.string.projects_settings),
-                onClick = onSettings,
-                modifier = Modifier.testTag(ClearCutTestTags.PROJECTS_SETTINGS)
-            )
-        }
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(
+                    text = stringResource(R.string.projects_ready_title),
+                    fontFamily = ArkFonts.Display,
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 22.sp,
+                    color = arkTheme.spec.text,
+                )
+                Text(
+                    text = stringResource(R.string.projects_ready_body),
+                    fontFamily = ArkFonts.Body,
+                    fontSize = 12.sp,
+                    color = arkTheme.spec.subtext,
+                )
+            }
 
-        HorizontalDivider(color = LocalClearCutColors.current.cardStroke)
-
-        Column(verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
-            Text(
-                text = stringResource(R.string.projects_ready_title),
-                color = LocalClearCutColors.current.text,
-                style = MaterialTheme.typography.displayLarge,
-                fontWeight = FontWeight.Bold
-            )
-            Text(
-                text = stringResource(R.string.projects_ready_body),
-                color = LocalClearCutColors.current.subtext,
-                style = MaterialTheme.typography.bodyLarge,
-                modifier = Modifier.widthIn(max = 520.dp)
-            )
-        }
-
-        ProjectActionRow(
-            primaryLabel = stringResource(R.string.projects_new_project),
-            primaryIcon = Icons.Default.Add,
-            onPrimary = onCreateProject,
-            secondaryLabel = stringResource(R.string.project_document_import_confirm),
-            secondaryIcon = Icons.Default.FileOpen,
-            onSecondary = onImportTemplate,
-            enabled = actionsEnabled,
-            primaryTestTag = ClearCutTestTags.PROJECTS_CREATE_PROJECT
-        )
-
-        TextButton(
-            onClick = onOpenBundleFolder,
-            enabled = actionsEnabled,
-            shape = RoundedCornerShape(Radius.md),
-            colors = ButtonDefaults.textButtonColors(contentColor = LocalClearCutColors.current.subtext)
-        ) {
-            Icon(
-                imageVector = Icons.Default.FolderOpen,
-                contentDescription = null,
-                modifier = Modifier.size(18.dp)
-            )
-            Spacer(Modifier.width(Spacing.xs))
-            Text(
-                text = stringResource(R.string.projects_open_fcpxml_bundle_folder),
-                style = MaterialTheme.typography.labelLarge
-            )
-        }
-
-        if (showSearch) {
-            OutlinedTextField(
-                value = searchQuery,
-                onValueChange = onSearchQueryChanged,
-                placeholder = {
-                    Text(
-                        text = stringResource(R.string.projects_search_placeholder),
-                        style = MaterialTheme.typography.bodyMedium
-                    )
-                },
-                leadingIcon = {
-                    Icon(
-                        imageVector = Icons.Default.Search,
-                        contentDescription = stringResource(R.string.projects_search),
-                        tint = LocalClearCutColors.current.subtext,
-                        modifier = Modifier.size(20.dp)
-                    )
-                },
-                trailingIcon = {
-                    if (searchQuery.isNotEmpty()) {
-                        ClearCutChromeIconButton(
-                            icon = Icons.Default.Clear,
-                            contentDescription = stringResource(R.string.projects_clear),
-                            onClick = onClearSearch,
-                            size = 40.dp
-                        )
-                    }
-                },
-                singleLine = true,
-                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+            Row(
                 modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(Radius.lg),
-                colors = OutlinedTextFieldDefaults.colors(
-                    focusedContainerColor = LocalClearCutColors.current.panelRaised.copy(alpha = 0.92f),
-                    unfocusedContainerColor = LocalClearCutColors.current.panelRaised.copy(alpha = 0.82f),
-                    focusedBorderColor = ClearCutAccents.Mauve.copy(alpha = 0.55f),
-                    unfocusedBorderColor = LocalClearCutColors.current.cardStroke,
-                    cursorColor = LocalClearCutColors.current.accent,
-                    focusedTextColor = LocalClearCutColors.current.text,
-                    unfocusedTextColor = LocalClearCutColors.current.text,
-                    focusedPlaceholderColor = LocalClearCutColors.current.overlayStrong,
-                    unfocusedPlaceholderColor = LocalClearCutColors.current.overlayStrong
-                ),
-                textStyle = MaterialTheme.typography.bodyLarge.copy(color = LocalClearCutColors.current.text)
-            )
-        }
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                LiquidPill(
+                    text = stringResource(R.string.projects_new_project),
+                    icon = Icons.Default.Add,
+                    primary = true,
+                    compact = true,
+                    enabled = actionsEnabled,
+                    onClick = onCreateProject,
+                    modifier = Modifier.weight(1f).testTag(ClearCutTestTags.PROJECTS_CREATE_PROJECT),
+                )
+                LiquidPill(
+                    text = stringResource(R.string.project_document_import_confirm),
+                    icon = Icons.Default.FileOpen,
+                    primary = false,
+                    compact = true,
+                    enabled = actionsEnabled,
+                    onClick = onImportTemplate,
+                    modifier = Modifier.weight(1f),
+                )
+            }
 
-        if (showSortControls) {
-            LazyRow(horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
-                items(SortMode.entries.toList()) { mode ->
-                    ClearCutFilterChip(
-                        onClick = { onSortModeChanged(mode) },
-                        text = mode.localizedLabel(),
-                        selected = sortMode == mode,
-                        accent = ClearCutAccents.Rosewater,
-                        icon = if (sortMode == mode) Icons.Default.Check else null
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.Start,
+            ) {
+                TextButton(
+                    onClick = onOpenBundleFolder,
+                    enabled = actionsEnabled,
+                    shape = RoundedCornerShape(Radius.md),
+                    contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
+                    colors = ButtonDefaults.textButtonColors(contentColor = arkTheme.spec.subtextStrong),
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.FolderOpen,
+                        contentDescription = null,
+                        modifier = Modifier.size(16.dp),
+                        tint = arkTheme.accent,
+                    )
+                    Spacer(Modifier.width(6.dp))
+                    Text(
+                        text = stringResource(R.string.projects_open_fcpxml_bundle_folder),
+                        fontFamily = ArkFonts.Body,
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.Medium,
                     )
                 }
             }
         }
-
-        HorizontalDivider(color = LocalClearCutColors.current.cardStroke.copy(alpha = 0.82f))
     }
 }
 

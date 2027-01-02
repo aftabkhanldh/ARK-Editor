@@ -94,14 +94,14 @@ fun PremiumEditorPanel(
         ) {
             Surface(
                 color = accent.copy(alpha = if (colors.highContrast) 0.24f else 0.14f),
-                shape = RoundedCornerShape(Radius.md),
+                shape = RoundedCornerShape(Radius.sm),
                 border = BorderStroke(
                     1.dp,
-                    accent.copy(alpha = if (colors.highContrast) 0.52f else 0.22f)
+                    accent.copy(alpha = if (colors.highContrast) 0.52f else 0.26f)
                 )
             ) {
                 Box(
-                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+                    modifier = Modifier.padding(8.dp),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
@@ -113,20 +113,20 @@ fun PremiumEditorPanel(
                 }
             }
 
-            Spacer(modifier = Modifier.width(Spacing.md))
+            Spacer(modifier = Modifier.width(10.dp))
 
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = title,
                     color = colors.text,
-                    style = MaterialTheme.typography.headlineMedium,
+                    style = MaterialTheme.typography.titleMedium,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
             }
 
             Row(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 headerActions()

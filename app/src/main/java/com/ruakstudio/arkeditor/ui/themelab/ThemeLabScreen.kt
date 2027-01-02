@@ -85,17 +85,7 @@ fun ThemeLabScreen(
         ),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        item {
-            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text("Theme Lab", fontFamily = ArkFonts.Display, fontWeight = FontWeight.Bold, fontSize = 26.sp, color = theme.spec.text)
-                Text(
-                    "Appearance, palettes and the Live Canvas Engine — every choice re-skins the whole app.",
-                    fontFamily = ArkFonts.Body,
-                    fontSize = 12.sp,
-                    color = theme.spec.subtext,
-                )
-            }
-        }
+        // Title is rendered in the single top Liquid Glass header plate.
 
         // Appearance mode: Light / Dark / System.
         item {

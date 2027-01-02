@@ -1,41 +1,42 @@
 package com.ruakstudio.arkeditor.ui.settings
 
-import androidx.compose.material.icons.rounded.ChevronRight
-import androidx.compose.material.icons.rounded.Language
-import androidx.compose.material.icons.rounded.Storage
-import androidx.compose.material.icons.rounded.Upload
-import androidx.compose.material.icons.rounded.Movie
-import androidx.compose.material.icons.rounded.Dashboard
-import androidx.compose.material.icons.rounded.WorkspacePremium
-import com.ruakstudio.arkeditor.ui.glass.arkPressable
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.activity.compose.BackHandler
 import android.app.LocaleManager
 import android.os.Build
 import android.os.LocaleList
 import android.widget.Toast
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.rounded.ChevronRight
 import androidx.compose.material.icons.rounded.Code
+import androidx.compose.material.icons.rounded.Dashboard
 import androidx.compose.material.icons.rounded.DeleteSweep
 import androidx.compose.material.icons.rounded.Info
+import androidx.compose.material.icons.rounded.Language
+import androidx.compose.material.icons.rounded.Movie
 import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.RestartAlt
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Settings
+import androidx.compose.material.icons.rounded.Storage
 import androidx.compose.material.icons.rounded.Tune
+import androidx.compose.material.icons.rounded.Upload
+import androidx.compose.material.icons.rounded.WorkspacePremium
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedTextField
@@ -49,11 +50,16 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.ruakstudio.arkeditor.engine.AppSettings
@@ -63,14 +69,25 @@ import com.ruakstudio.arkeditor.engine.SettingsRepository
 import com.ruakstudio.arkeditor.ui.glass.GlassButton
 import com.ruakstudio.arkeditor.ui.glass.GlassChip
 import com.ruakstudio.arkeditor.ui.glass.GlassSlider
-import com.ruakstudio.arkeditor.ui.glass.GlassSurface
-import com.ruakstudio.arkeditor.ui.glass.LiquidSegmented
+import com.ruakstudio.arkeditor.ui.glass.LiquidGlassCard
+import com.ruakstudio.arkeditor.ui.glass.LiquidPill
+import com.ruakstudio.arkeditor.ui.glass.arkPressable
 import com.ruakstudio.arkeditor.ui.theme.ArkFonts
 import com.ruakstudio.arkeditor.ui.theme.LocalArkTheme
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
+/**
+ * Categorized Settings Hub in 4 clean groups:
+ *  1. Pro & Personalization (ARK Pro, merged Appearance & Themes)
+ *  2. Editing & Export (Layout & Display, Editor & Timeline, Export Defaults)
+ *  3. Storage & General (Storage & Backup, General)
+ *  4. Engine, AI & Developer (Engine/AI/Privacy, Developer, About)
+ *
+ * The page title lives in the single top Liquid Glass header plate so nothing
+ * duplicates or gets sliced while scrolling.
+ */
 @Composable
 fun ArkSettingsHubScreen(
     settings: AppSettings,
@@ -107,18 +124,11 @@ fun ArkSettingsHubScreen(
         contentPadding = PaddingValues(
             start = 16.dp,
             end = 16.dp,
-            top = contentPadding.calculateTopPadding() + 14.dp,
-            bottom = contentPadding.calculateBottomPadding() + 16.dp,
+            top = contentPadding.calculateTopPadding() + 4.dp,
+            bottom = contentPadding.calculateBottomPadding() + 12.dp,
         ),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        item {
-            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text("Settings", fontFamily = ArkFonts.Display, fontWeight = FontWeight.Bold, fontSize = 26.sp, color = theme.spec.text)
-                Text("Customize appearance, layout, editor behavior, export defaults, storage, and language.", fontFamily = ArkFonts.Body, fontSize = 12.sp, color = theme.spec.subtext)
-            }
-        }
-
         item {
             OutlinedTextField(
                 value = query,
@@ -132,63 +142,47 @@ fun ArkSettingsHubScreen(
                     unfocusedBorderColor = theme.spec.cardStroke,
                     focusedTextColor = theme.spec.text,
                     unfocusedTextColor = theme.spec.text,
-                    focusedContainerColor = theme.spec.glassBase.copy(alpha = 0.5f),
-                    unfocusedContainerColor = theme.spec.glassBase.copy(alpha = 0.35f),
+                    focusedContainerColor = theme.spec.glassBase.copy(alpha = 0.62f),
+                    unfocusedContainerColor = theme.spec.glassBase.copy(alpha = 0.42f),
                 ),
                 modifier = Modifier.fillMaxWidth(),
             )
         }
 
         if (query.isBlank() && openCategory == null) {
-            item { CategoryRow("ARK Editor Pro", "Crown tools and daily prompts", Icons.Rounded.WorkspacePremium, onOpenPro) }
-            item { CategoryRow("Appearance", "Light, dark or system liquid glass", Icons.Rounded.Palette) { openCategory = "appearance" } }
-            item { CategoryRow("Themes and live engine", "Palettes, engines, glass, motion", Icons.Rounded.Palette, onOpenThemeLab) }
-            item { CategoryRow("Layout & display", "Density, dock labels, track height", Icons.Rounded.Dashboard) { openCategory = "layout" } }
-            item { CategoryRow("Editor and timeline", "Snapping, waveforms, undo, delete", Icons.Rounded.Movie) { openCategory = "editor" } }
-            item { CategoryRow("Export", "Presets, watermark, notification", Icons.Rounded.Upload) { openCategory = "export" } }
-            item { CategoryRow("Storage and backup", "Autosave and cache", Icons.Rounded.Storage) { openCategory = "storage" } }
-            item { CategoryRow("General", "Language, tutorial, reset", Icons.Rounded.Language) { openCategory = "general" } }
-            item { CategoryRow("Engine, AI and privacy", "Models, diagnostics, licences", Icons.Rounded.Tune, onOpenEngineSettings) }
-            item { CategoryRow("Developer", "Aftab Khan, Ruak Studio", Icons.Rounded.Code, onOpenDeveloper) }
-            item { CategoryRow("About", "Version and licences", Icons.Rounded.Info, onOpenAbout) }
-        } else if (query.isBlank()) {
-            item { GlassButton("All settings", { openCategory = null }, icon = Icons.AutoMirrored.Rounded.ArrowBack, primary = false) }
-        }
+            item { SettingsGroupLabel("PRO & PERSONALIZATION") }
+            item { CategoryRow("ARK Editor Pro", "Unlock crown tools & daily prompts", Icons.Rounded.WorkspacePremium, Color(0xFFFFC247), onOpenPro) }
+            item { CategoryRow("Appearance & Themes", "Light/Dark/System, palettes, Live Engine & glass", Icons.Rounded.Palette, theme.accent, onOpenThemeLab) }
 
-        // Appearance: Light / Dark / System.
-        if (show("appearance", "appearance light dark system mode theme")) {
+            item { SettingsGroupLabel("EDITING & EXPORT") }
+            item { CategoryRow("Layout & display", "Density, dock labels & track height", Icons.Rounded.Dashboard, theme.spec.secondary) { openCategory = "layout" } }
+            item { CategoryRow("Editor & timeline", "Snapping, waveforms, undo & delete", Icons.Rounded.Movie, theme.accent) { openCategory = "editor" } }
+            item { CategoryRow("Export defaults", "Presets, watermark & notifications", Icons.Rounded.Upload, theme.spec.tertiary) { openCategory = "export" } }
+
+            item { SettingsGroupLabel("STORAGE & GENERAL") }
+            item { CategoryRow("Storage & backup", "Autosave interval & cache cleanup", Icons.Rounded.Storage, theme.spec.secondary) { openCategory = "storage" } }
+            item { CategoryRow("General", "Language, tutorial & reset settings", Icons.Rounded.Language, theme.accent) { openCategory = "general" } }
+
+            item { SettingsGroupLabel("ENGINE, AI & DEVELOPER") }
+            item { CategoryRow("Engine, AI & privacy", "Models, diagnostics & licences", Icons.Rounded.Tune, theme.spec.tertiary, onOpenEngineSettings) }
+            item { CategoryRow("Developer", "Aftab Khan · Ruak Studio", Icons.Rounded.Code, theme.accent, onOpenDeveloper) }
+            item { CategoryRow("About", "Version ${com.ruakstudio.arkeditor.ArkEditorApp.VERSION} & open-source notices", Icons.Rounded.Info, theme.spec.secondary, onOpenAbout) }
+        } else if (query.isBlank()) {
             item {
-                GlassSurface(modifier = Modifier.fillMaxWidth(), contentPadding = PaddingValues(16.dp)) {
-                    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                        Text("Appearance", fontFamily = ArkFonts.Display, fontWeight = FontWeight.SemiBold, fontSize = 16.sp, color = theme.spec.text)
-                        LiquidSegmented(
-                            options = listOf(AppearanceMode.LIGHT, AppearanceMode.DARK, AppearanceMode.SYSTEM),
-                            selected = settings.appearanceMode,
-                            label = { mode ->
-                                when (mode) {
-                                    AppearanceMode.LIGHT -> "Light"
-                                    AppearanceMode.DARK -> "Dark"
-                                    AppearanceMode.SYSTEM -> "System"
-                                    AppearanceMode.HIGH_CONTRAST_DARK -> "Contrast"
-                                }
-                            },
-                            onSelect = onSelectAppearanceMode,
-                        )
-                        Text(
-                            "Light is pearlescent glass with dark ink; Dark is obsidian glass with luminous edges; System follows the phone.",
-                            fontFamily = ArkFonts.Body,
-                            fontSize = 11.sp,
-                            color = theme.spec.subtext,
-                        )
-                    }
-                }
+                LiquidPill(
+                    text = "All settings",
+                    icon = Icons.AutoMirrored.Rounded.ArrowBack,
+                    primary = false,
+                    compact = true,
+                    onClick = { openCategory = null },
+                )
             }
         }
 
-        // Layout (hand / dock mode removed: one ergonomic layout ships for everyone).
+        // Layout
         if (show("layout", "layout dock labels density compact track height")) {
             item {
-                GlassSurface(modifier = Modifier.fillMaxWidth(), contentPadding = PaddingValues(16.dp)) {
+                LiquidGlassCard(contentPadding = PaddingValues(16.dp)) {
                     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                         Text("Layout & display", fontFamily = ArkFonts.Display, fontWeight = FontWeight.SemiBold, fontSize = 16.sp, color = theme.spec.text)
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -200,7 +194,7 @@ fun ArkSettingsHubScreen(
                                 )
                             }
                         }
-                        SettingToggleRow("Show dock labels", "Display text under editor dock icons", settings.showDockLabels) { v ->
+                        SettingToggleRow("Show dock labels", "Display text under navigation icons", settings.showDockLabels) { v ->
                             scope.launch { settingsRepository.updateShowDockLabels(v) }
                         }
                         GlassSlider(
@@ -218,7 +212,7 @@ fun ArkSettingsHubScreen(
         // Editor
         if (show("editor", "editor photo duration snapping waveforms screen confirm delete undo")) {
             item {
-                GlassSurface(modifier = Modifier.fillMaxWidth(), contentPadding = PaddingValues(16.dp)) {
+                LiquidGlassCard(contentPadding = PaddingValues(16.dp)) {
                     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                         Text("Editor & Timeline", fontFamily = ArkFonts.Display, fontWeight = FontWeight.SemiBold, fontSize = 16.sp, color = theme.spec.text)
                         GlassSlider(
@@ -255,7 +249,7 @@ fun ArkSettingsHubScreen(
         // Export
         if (show("export", "export watermark notification preset whatsapp reels shorts tiktok youtube")) {
             item {
-                GlassSurface(modifier = Modifier.fillMaxWidth(), contentPadding = PaddingValues(16.dp)) {
+                LiquidGlassCard(contentPadding = PaddingValues(16.dp)) {
                     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                         Text("Export Defaults", fontFamily = ArkFonts.Display, fontWeight = FontWeight.SemiBold, fontSize = 16.sp, color = theme.spec.text)
                         Row(
@@ -284,7 +278,7 @@ fun ArkSettingsHubScreen(
         // Storage & Data
         if (show("storage", "storage cache clear backup autosave")) {
             item {
-                GlassSurface(modifier = Modifier.fillMaxWidth(), contentPadding = PaddingValues(16.dp)) {
+                LiquidGlassCard(contentPadding = PaddingValues(16.dp)) {
                     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                         Text("Storage & Backup", fontFamily = ArkFonts.Display, fontWeight = FontWeight.SemiBold, fontSize = 16.sp, color = theme.spec.text)
                         SettingToggleRow("Autosave projects", "Save changes automatically in the background", settings.autoSaveEnabled) { v ->
@@ -305,7 +299,7 @@ fun ArkSettingsHubScreen(
                             onValueChange = { scope.launch { settingsRepository.updateCacheLimitMb(it.toInt()) } },
                         )
                         val cacheMb = cacheBytes / (1024f * 1024f)
-                        GlassButton(
+                        LiquidPill(
                             text = "Clear Cache (${"%.1f".format(cacheMb)} MB)",
                             icon = Icons.Rounded.DeleteSweep,
                             primary = false,
@@ -328,7 +322,7 @@ fun ArkSettingsHubScreen(
         // General: Language (incl. Hindi), Tutorial replay, Reset
         if (show("general", "general language hindi english spanish chinese tutorial reset")) {
             item {
-                GlassSurface(modifier = Modifier.fillMaxWidth(), contentPadding = PaddingValues(16.dp)) {
+                LiquidGlassCard(contentPadding = PaddingValues(16.dp)) {
                     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                         Text("General", fontFamily = ArkFonts.Display, fontWeight = FontWeight.SemiBold, fontSize = 16.sp, color = theme.spec.text)
                         Text("Language", fontFamily = ArkFonts.Body, fontWeight = FontWeight.Medium, fontSize = 13.sp, color = theme.spec.text)
@@ -351,7 +345,6 @@ fun ArkSettingsHubScreen(
                                 )
                             }
                         }
-                        // Full-width stacked buttons: side-by-side weights truncated both labels.
                         GlassButton("Replay tutorial", onReplayTutorial, Modifier.fillMaxWidth(), icon = Icons.Rounded.Settings, primary = false)
                         GlassButton("Reset settings", { showResetConfirm = true }, Modifier.fillMaxWidth(), icon = Icons.Rounded.RestartAlt, primary = false)
                     }
@@ -382,17 +375,67 @@ fun ArkSettingsHubScreen(
 }
 
 @Composable
-private fun CategoryRow(title: String, subtitle: String, icon: ImageVector, onClick: () -> Unit) {
+private fun SettingsGroupLabel(text: String) {
     val theme = LocalArkTheme.current
-    GlassSurface(
-        modifier = Modifier.fillMaxWidth().arkPressable(label = title, onClick = onClick),
-        contentPadding = PaddingValues(14.dp),
+    Text(
+        text = text,
+        fontFamily = ArkFonts.Display,
+        fontWeight = FontWeight.Bold,
+        fontSize = 11.sp,
+        letterSpacing = 1.2.sp,
+        color = theme.accent.copy(alpha = 0.90f),
+        modifier = Modifier.padding(start = 6.dp, top = 6.dp, bottom = 2.dp),
+    )
+}
+
+@Composable
+private fun CategoryRow(
+    title: String,
+    subtitle: String,
+    icon: ImageVector,
+    iconTint: Color,
+    onClick: () -> Unit,
+) {
+    val theme = LocalArkTheme.current
+    val badgeShape = RoundedCornerShape(12.dp)
+    LiquidGlassCard(
+        modifier = Modifier.fillMaxWidth(),
+        contentPadding = PaddingValues(13.dp),
+        onClick = onClick,
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-            Icon(icon, contentDescription = null, tint = theme.accent)
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(40.dp)
+                    .clip(badgeShape)
+                    .background(iconTint.copy(alpha = 0.16f))
+                    .border(1.dp, iconTint.copy(alpha = 0.34f), badgeShape),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(icon, contentDescription = null, tint = iconTint, modifier = Modifier.size(20.dp))
+            }
             Column(Modifier.weight(1f)) {
-                Text(title, fontFamily = ArkFonts.Display, fontWeight = FontWeight.SemiBold, fontSize = 15.sp, color = theme.spec.text)
-                Text(subtitle, fontFamily = ArkFonts.Body, fontSize = 11.sp, color = theme.spec.subtext)
+                Text(
+                    title,
+                    fontFamily = ArkFonts.Display,
+                    fontWeight = FontWeight.SemiBold,
+                    fontSize = 14.sp,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    color = theme.spec.text,
+                )
+                Text(
+                    subtitle,
+                    fontFamily = ArkFonts.Body,
+                    fontSize = 11.sp,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                    color = theme.spec.subtext,
+                )
             }
             Icon(Icons.Rounded.ChevronRight, contentDescription = null, tint = theme.spec.subtext)
         }

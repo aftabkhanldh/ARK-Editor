@@ -222,23 +222,7 @@ fun PromptHubScreen(
         ),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        item {
-            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text(
-                    text = "AI Prompt Hub",
-                    fontFamily = ArkFonts.Display,
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 26.sp,
-                    color = theme.spec.text,
-                )
-                Text(
-                    text = "${allPrompts.size} offline direct-action prompts — copy, open a free-tier tool, generate.",
-                    fontFamily = ArkFonts.Body,
-                    fontSize = 12.sp,
-                    color = theme.spec.subtext,
-                )
-            }
-        }
+        // Title lives inside the single top Liquid Glass header plate.
 
         item {
             OutlinedTextField(
@@ -473,6 +457,7 @@ private fun PromptDetailDialog(
         ) {
             LiquidGlassCard(
                 modifier = Modifier.fillMaxWidth(),
+                tint = theme.spec.panelHighest.copy(alpha = 0.96f),
                 contentPadding = PaddingValues(18.dp),
             ) {
                 Column(

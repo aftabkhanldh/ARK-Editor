@@ -419,8 +419,8 @@ private fun BottomTabBar(
                     LazyRow(
                         state = listState,
                         modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(4.dp),
-                        contentPadding = PaddingValues(start = 4.dp, end = 18.dp)
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        contentPadding = PaddingValues(start = 6.dp, end = 28.dp)
                     ) {
                         items(tabs, key = { it.id }) { tab ->
                             BottomTabBarItem(

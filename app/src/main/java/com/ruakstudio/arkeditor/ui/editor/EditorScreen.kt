@@ -1987,15 +1987,8 @@ private fun EditorTopBar(
                     Spacer(modifier = Modifier.width(4.dp))
                 }
 
-                // Glossy liquid-glass Export pill: gradient fill, hairline highlight,
-                // full-round shape. Keeps the EDITOR_EXPORT test tag and touch height.
-                val exportHeight = if (layoutMode == LayoutMode.DESKTOP) {
-                    68.dp
-                } else if (isCompactBar) {
-                    60.dp
-                } else {
-                    TouchTarget.minimum
-                }
+                // Sleek 3D reflective liquid-glass Export pill (36dp-38dp).
+                val exportHeight = if (layoutMode == LayoutMode.DESKTOP) 38.dp else 36.dp
                 val exportLabel = stringResource(R.string.editor_export)
                 Box(
                     modifier = Modifier
@@ -2013,24 +2006,24 @@ private fun EditorTopBar(
                         .clickable(onClick = onExport)
                         .semantics { contentDescription = exportLabel }
                         .testTag(ClearCutTestTags.EDITOR_EXPORT)
-                        .padding(horizontal = if (isCompactBar) 14.dp else 16.dp),
+                        .padding(horizontal = 13.dp),
                     contentAlignment = Alignment.Center,
                 ) {
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        horizontalArrangement = Arrangement.spacedBy(5.dp),
                     ) {
                         Icon(
                             Icons.Default.Upload,
                             contentDescription = null,
                             tint = semanticColors.background,
-                            modifier = Modifier.size(if (isCompactBar) 16.dp else 17.dp),
+                            modifier = Modifier.size(15.dp),
                         )
                         Text(
                             text = stringResource(R.string.editor_export),
                             color = semanticColors.background,
-                            style = MaterialTheme.typography.labelLarge,
-                            fontWeight = FontWeight.SemiBold,
+                            style = MaterialTheme.typography.labelMedium,
+                            fontWeight = FontWeight.Bold,
                             maxLines = 1,
                         )
                     }
@@ -2042,7 +2035,7 @@ private fun EditorTopBar(
                             .height(exportHeight / 2)
                             .background(
                                 Brush.verticalGradient(
-                                    listOf(Color.White.copy(alpha = 0.28f), Color.Transparent)
+                                    listOf(Color.White.copy(alpha = 0.34f), Color.Transparent)
                                 )
                             )
                     )

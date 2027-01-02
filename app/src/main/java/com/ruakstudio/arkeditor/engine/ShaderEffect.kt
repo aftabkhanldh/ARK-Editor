@@ -176,7 +176,22 @@ private class ShaderProgram(
         if (s[0] == 0) {
             val log = GLES30.glGetProgramInfoLog(glProgram)
             GLES30.glDeleteProgram(glProgram); glProgram = 0
-            throw RuntimeException("GL program link failed: $log")
+            degradationLedger?.record(RenderDegradationType.SHADER_COMPILE, "$effectName (link: $log)")
+            val pVs = compile(GLES30.GL_VERTEX_SHADER, VERT)
+            val pFs = compile(GLES30.GL_FRAGMENT_SHADER, FRAG_PASSTHROUGH)
+            glProgram = GLES30.glCreateProgram()
+            GLES30.glAttachShader(glProgram, pVs)
+            GLES30.glAttachShader(glProgram, pFs)
+            GLES30.glLinkProgram(glProgram)
+            GLES30.glDeleteShader(pVs)
+            GLES30.glDeleteShader(pFs)
+            val ps = IntArray(1)
+            GLES30.glGetProgramiv(glProgram, GLES30.GL_LINK_STATUS, ps, 0)
+            if (ps[0] == 0) {
+                val pLog = GLES30.glGetProgramInfoLog(glProgram)
+                GLES30.glDeleteProgram(glProgram); glProgram = 0
+                throw RuntimeException("GL fallback program link failed: $pLog")
+            }
         }
         val vaos = IntArray(1); GLES30.glGenVertexArrays(1, vaos, 0); vao = vaos[0]
         val vbos = IntArray(1); GLES30.glGenBuffers(1, vbos, 0); vbo = vbos[0]
@@ -619,32 +634,23 @@ object EffectShaders {
     private const val FRAG_GAUSSIAN_BLUR = H +
         "uniform vec2 uResolution;\nuniform float uRadius;\n" +
         "void main() {\n" +
-        "  vec2 t = uRadius / uResolution;\n" +
-        "  float w0 = 0.2270270270;\n" +
-        "  float w1 = 0.1945945946;\n" +
-        "  float w2 = 0.1216216216;\n" +
-        "  float w3 = 0.0540540541;\n" +
-        "  float w4 = 0.0162162162;\n" +
-        "  vec4 s = texture(uTexSampler, vTexCoord) * w0;\n" +
-        "  s += texture(uTexSampler, vTexCoord + vec2(t.x, 0.0)) * w1;\n" +
-        "  s += texture(uTexSampler, vTexCoord - vec2(t.x, 0.0)) * w1;\n" +
-        "  s += texture(uTexSampler, vTexCoord + vec2(t.x * 2.0, 0.0)) * w2;\n" +
-        "  s += texture(uTexSampler, vTexCoord - vec2(t.x * 2.0, 0.0)) * w2;\n" +
-        "  s += texture(uTexSampler, vTexCoord + vec2(t.x * 3.0, 0.0)) * w3;\n" +
-        "  s += texture(uTexSampler, vTexCoord - vec2(t.x * 3.0, 0.0)) * w3;\n" +
-        "  s += texture(uTexSampler, vTexCoord + vec2(t.x * 4.0, 0.0)) * w4;\n" +
-        "  s += texture(uTexSampler, vTexCoord - vec2(t.x * 4.0, 0.0)) * w4;\n" +
-        "  vec4 h = s;\n" +
-        "  s = h * w0;\n" +
-        "  s += texture(uTexSampler, vTexCoord + vec2(0.0, t.y)) * w1;\n" +
-        "  s += texture(uTexSampler, vTexCoord - vec2(0.0, t.y)) * w1;\n" +
-        "  s += texture(uTexSampler, vTexCoord + vec2(0.0, t.y * 2.0)) * w2;\n" +
-        "  s += texture(uTexSampler, vTexCoord - vec2(0.0, t.y * 2.0)) * w2;\n" +
-        "  s += texture(uTexSampler, vTexCoord + vec2(0.0, t.y * 3.0)) * w3;\n" +
-        "  s += texture(uTexSampler, vTexCoord - vec2(0.0, t.y * 3.0)) * w3;\n" +
-        "  s += texture(uTexSampler, vTexCoord + vec2(0.0, t.y * 4.0)) * w4;\n" +
-        "  s += texture(uTexSampler, vTexCoord - vec2(0.0, t.y * 4.0)) * w4;\n" +
-        "  fragColor = mix(h, s, 0.5);\n}"
+        "  vec2 safeRes = max(uResolution, vec2(1.0));\n" +
+        "  vec2 t = clamp(uRadius, 0.0, 25.0) / safeRes;\n" +
+        "  vec2 uv = clamp(vTexCoord, vec2(0.001), vec2(0.999));\n" +
+        "  vec4 s = texture(uTexSampler, uv) * 0.227027;\n" +
+        "  s += texture(uTexSampler, clamp(uv + vec2(t.x, 0.0), vec2(0.001), vec2(0.999))) * 0.12;\n" +
+        "  s += texture(uTexSampler, clamp(uv - vec2(t.x, 0.0), vec2(0.001), vec2(0.999))) * 0.12;\n" +
+        "  s += texture(uTexSampler, clamp(uv + vec2(0.0, t.y), vec2(0.001), vec2(0.999))) * 0.12;\n" +
+        "  s += texture(uTexSampler, clamp(uv - vec2(0.0, t.y), vec2(0.001), vec2(0.999))) * 0.12;\n" +
+        "  s += texture(uTexSampler, clamp(uv + vec2(t.x * 2.0, t.y * 2.0), vec2(0.001), vec2(0.999))) * 0.048;\n" +
+        "  s += texture(uTexSampler, clamp(uv + vec2(-t.x * 2.0, t.y * 2.0), vec2(0.001), vec2(0.999))) * 0.048;\n" +
+        "  s += texture(uTexSampler, clamp(uv + vec2(t.x * 2.0, -t.y * 2.0), vec2(0.001), vec2(0.999))) * 0.048;\n" +
+        "  s += texture(uTexSampler, clamp(uv + vec2(-t.x * 2.0, -t.y * 2.0), vec2(0.001), vec2(0.999))) * 0.048;\n" +
+        "  s += texture(uTexSampler, clamp(uv + vec2(t.x * 3.5, 0.0), vec2(0.001), vec2(0.999))) * 0.0252;\n" +
+        "  s += texture(uTexSampler, clamp(uv - vec2(t.x * 3.5, 0.0), vec2(0.001), vec2(0.999))) * 0.0252;\n" +
+        "  s += texture(uTexSampler, clamp(uv + vec2(0.0, t.y * 3.5), vec2(0.001), vec2(0.999))) * 0.0252;\n" +
+        "  s += texture(uTexSampler, clamp(uv - vec2(0.0, t.y * 3.5), vec2(0.001), vec2(0.999))) * 0.0252;\n" +
+        "  fragColor = vec4(clamp(s.rgb, 0.0, 1.0), s.a);\n}"
 
     private const val FRAG_RADIAL_BLUR = H +
         "uniform float uIntensity;\n" +

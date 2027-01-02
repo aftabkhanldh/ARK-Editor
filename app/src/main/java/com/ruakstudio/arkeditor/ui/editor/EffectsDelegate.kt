@@ -49,7 +49,9 @@ class EffectsDelegate(
     }
 
     fun endEffectAdjust() {
-        // Persist once when the slider is released. See note in `updateEffect`.
+        // Persist and rebuild preview once when the slider is released — keeps dragging
+        // silky smooth without tearing down MediaCodec on every tick.
+        updatePreview()
         saveProject()
     }
 
@@ -67,13 +69,8 @@ class EffectsDelegate(
             }
             state.copy(tracks = tracks)
         }
-        updatePreview()
-        // saveProject() moved to endEffectAdjust(). Effect sliders fire this method
-        // on every onValueChange event (~60 Hz during drag); serializing the whole
-        // project to JSON and writing it to disk 60 times/sec during a single
-        // slider adjustment was producing noticeable hitching. The beginEffectAdjust/
-        // endEffectAdjust pair already wraps the drag, so the saveProject call is
-        // deferred to the end-of-drag hook.
+        // State update drives instant 60 FPS live preview (RenderEffect blur + PreviewEffectLayer)
+        // without crashing MediaCodec by rebuilding the GL graph on every drag event.
     }
 
     fun toggleEffectEnabled(clipId: String, effectId: String) {

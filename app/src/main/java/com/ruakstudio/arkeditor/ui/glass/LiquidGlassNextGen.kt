@@ -202,22 +202,50 @@ fun Modifier.liquidGlass(
                     ),
                     cornerRadius = corners,
                 )
-                // 3. Specular rim: bright top-left arc fading to a cool bottom-right edge.
+                // 3. 3D convex glass top reflection band (classic water-drop specular gloss).
+                if (specular) {
+                    val glossAlpha = if (theme.spec.isLight) 0.34f else 0.22f
+                    drawRoundRect(
+                        brush = Brush.verticalGradient(
+                            colors = listOf(
+                                Color.White.copy(alpha = glossAlpha * rimAlpha.coerceAtLeast(0.75f)),
+                                Color.White.copy(alpha = glossAlpha * 0.32f),
+                                Color.Transparent,
+                            ),
+                            startY = 0f,
+                            endY = h * 0.44f,
+                        ),
+                        cornerRadius = corners,
+                    )
+                    // Subtle lower inner bounce light for 3D glass thickness.
+                    drawRoundRect(
+                        brush = Brush.verticalGradient(
+                            colors = listOf(
+                                Color.Transparent,
+                                glow.copy(alpha = if (theme.spec.isLight) 0.08f else 0.14f),
+                            ),
+                            startY = h * 0.65f,
+                            endY = h,
+                        ),
+                        cornerRadius = corners,
+                    )
+                }
+                // 4. Specular rim: bright top-left arc fading to a luminous bottom-right edge.
                 if (specular) {
                     val rim = if (isCircle) {
                         Brush.sweepGradient(
-                            0.0f to Color.White.copy(alpha = 0.85f * rimAlpha),
-                            0.25f to Color.White.copy(alpha = 0.10f),
-                            0.5f to glow.copy(alpha = 0.35f * rimAlpha),
-                            0.75f to Color.White.copy(alpha = 0.08f),
-                            1.0f to Color.White.copy(alpha = 0.85f * rimAlpha),
+                            0.0f to Color.White.copy(alpha = 0.88f * rimAlpha),
+                            0.25f to Color.White.copy(alpha = 0.14f),
+                            0.5f to glow.copy(alpha = 0.42f * rimAlpha),
+                            0.75f to Color.White.copy(alpha = 0.12f),
+                            1.0f to Color.White.copy(alpha = 0.88f * rimAlpha),
                         )
                     } else {
                         Brush.linearGradient(
                             colors = listOf(
-                                Color.White.copy(alpha = 0.80f * rimAlpha),
-                                Color.White.copy(alpha = 0.10f),
-                                glow.copy(alpha = 0.30f * rimAlpha),
+                                Color.White.copy(alpha = 0.85f * rimAlpha),
+                                Color.White.copy(alpha = 0.16f),
+                                glow.copy(alpha = 0.40f * rimAlpha),
                             ),
                             start = Offset(0f, 0f),
                             end = Offset(w, h),
@@ -226,7 +254,7 @@ fun Modifier.liquidGlass(
                     drawRoundRect(
                         brush = rim,
                         cornerRadius = corners,
-                        style = Stroke(width = 1.6f.dp.toPx()),
+                        style = Stroke(width = 1.5f.dp.toPx()),
                     )
                 }
                 // 4. Press burst: one expanding radial highlight from the touch point.
@@ -297,6 +325,7 @@ fun LiquidPill(
     icon: ImageVector? = null,
     primary: Boolean = true,
     enabled: Boolean = true,
+    compact: Boolean = false,
 ) {
     val theme = LocalArkTheme.current
     val shape = RoundedCornerShape(theme.buttonCorner)
@@ -312,7 +341,7 @@ fun LiquidPill(
     }
     Box(
         modifier = modifier
-            .defaultMinSize(minHeight = 48.dp)
+            .defaultMinSize(minHeight = if (compact) 36.dp else 46.dp)
             .background(fill, shape)
             .liquidGlass(
                 shape = shape,
@@ -326,18 +355,18 @@ fun LiquidPill(
                 contentDescription = text
             }
             .arkPressable(enabled = enabled, label = text, onClick = onClick)
-            .padding(horizontal = 18.dp, vertical = 12.dp),
+            .padding(horizontal = if (compact) 12.dp else 18.dp, vertical = if (compact) 6.dp else 10.dp),
         contentAlignment = Alignment.Center,
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(if (compact) 5.dp else 8.dp)) {
             if (icon != null) {
-                Icon(icon, contentDescription = null, tint = fg, modifier = Modifier.size(18.dp))
+                Icon(icon, contentDescription = null, tint = fg, modifier = Modifier.size(if (compact) 16.dp else 18.dp))
             }
             Text(
                 text = text,
                 fontFamily = ArkFonts.Display,
                 fontWeight = FontWeight.SemiBold,
-                fontSize = 14.sp,
+                fontSize = if (compact) 12.sp else 14.sp,
                 color = fg,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,

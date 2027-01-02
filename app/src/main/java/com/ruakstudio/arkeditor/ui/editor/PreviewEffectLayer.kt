@@ -112,7 +112,12 @@ fun PreviewEffectLayer(
 ) {
     val theme = LocalArkTheme.current
     val effects = remember(clip?.id, clip?.effects) {
-        clip?.effects?.filter { it.enabled && it.type.overlayKind() != OverlayKind.NONE }.orEmpty()
+        clip?.effects?.filter {
+            it.enabled &&
+                it.type.overlayKind() != OverlayKind.NONE &&
+                !(android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S &&
+                    it.type == com.ruakstudio.arkeditor.model.EffectType.GAUSSIAN_BLUR)
+        }.orEmpty()
     }
     if (effects.isEmpty()) return
 

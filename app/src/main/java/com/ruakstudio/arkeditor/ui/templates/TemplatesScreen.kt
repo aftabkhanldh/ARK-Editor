@@ -182,17 +182,7 @@ fun TemplatesScreen(
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        item(span = { GridItemSpan(maxLineSpan) }) {
-            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text("Templates", fontFamily = ArkFonts.Display, fontWeight = FontWeight.Bold, fontSize = 26.sp, color = theme.spec.text)
-                Text(
-                    "Reel templates, intro blur presets and transitions — pick your clips and open straight in the editor.",
-                    fontFamily = ArkFonts.Body,
-                    fontSize = 13.sp,
-                    color = theme.spec.subtext,
-                )
-            }
-        }
+        // Title lives inside the single top Liquid Glass header plate.
 
         item(span = { GridItemSpan(maxLineSpan) }) {
             LiquidSegmented(
@@ -263,6 +253,7 @@ fun TemplatesScreen(
         ) {
             LiquidGlassCard(
                 modifier = Modifier.fillMaxWidth().padding(18.dp),
+                tint = theme.spec.panelHighest.copy(alpha = 0.96f),
                 contentPadding = PaddingValues(18.dp),
             ) {
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {

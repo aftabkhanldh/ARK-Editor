@@ -334,14 +334,25 @@ fun GlassSurface(
             .background(
                 brush = Brush.verticalGradient(
                     colors = listOf(
-                        baseColor.copy(alpha = (alphaBase + 0.08f).coerceAtMost(0.97f)),
+                        baseColor.copy(alpha = (alphaBase + 0.10f).coerceAtMost(0.97f)),
                         baseColor.copy(alpha = alphaBase.coerceAtMost(0.95f)),
+                        baseColor.copy(alpha = (alphaBase - 0.04f).coerceAtLeast(0.18f)),
                     ),
+                ),
+            )
+            // 3D glossy top-reflection sheen so cards & buttons feel physically raised
+            .background(
+                brush = Brush.verticalGradient(
+                    0.0f to Color.White.copy(alpha = if (theme.spec.isLight) 0.32f else 0.15f),
+                    0.38f to Color.White.copy(alpha = if (theme.spec.isLight) 0.06f else 0.02f),
+                    0.40f to Color.Transparent,
+                    0.85f to Color.Transparent,
+                    1.0f to (borderAccent ?: theme.accent).copy(alpha = if (theme.spec.isLight) 0.06f else 0.10f),
                 ),
             )
             .border(
                 width = 1.dp,
-                brush = Brush.verticalGradient(colors = listOf(topBorder, bottomBorder)),
+                brush = Brush.linearGradient(colors = listOf(topBorder, Color.White.copy(alpha = 0.08f), bottomBorder)),
                 shape = resolvedShape,
             )
             .padding(contentPadding),

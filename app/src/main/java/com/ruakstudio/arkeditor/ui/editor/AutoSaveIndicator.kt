@@ -28,7 +28,6 @@ import com.ruakstudio.arkeditor.R
 import com.ruakstudio.arkeditor.model.SaveIndicatorState
 import com.ruakstudio.arkeditor.ui.theme.Elevation
 import com.ruakstudio.arkeditor.ui.theme.Motion
-import com.ruakstudio.arkeditor.ui.theme.Radius
 import com.ruakstudio.arkeditor.ui.theme.Spacing
 import kotlinx.coroutines.delay
 
@@ -73,9 +72,9 @@ fun AutoSaveIndicator(
         modifier = modifier
     ) {
         Surface(
-            color = semanticColors.panelHighest.copy(alpha = 0.96f),
-            shape = RoundedCornerShape(Radius.sm),
-            border = BorderStroke(1.dp, semanticColors.cardStroke.copy(alpha = 0.9f)),
+            color = semanticColors.panelHighest.copy(alpha = 0.82f),
+            shape = RoundedCornerShape(50),
+            border = BorderStroke(1.dp, accent.copy(alpha = 0.45f)),
             shadowElevation = Elevation.toast,
             modifier = Modifier.semantics {
                 contentDescription = label

@@ -57,13 +57,14 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.ruakstudio.arkeditor.engine.AppSettings
-import com.ruakstudio.arkeditor.engine.ArkHandedness
+import com.ruakstudio.arkeditor.engine.AppearanceMode
 import com.ruakstudio.arkeditor.engine.ArkUiDensity
 import com.ruakstudio.arkeditor.engine.SettingsRepository
 import com.ruakstudio.arkeditor.ui.glass.GlassButton
 import com.ruakstudio.arkeditor.ui.glass.GlassChip
 import com.ruakstudio.arkeditor.ui.glass.GlassSlider
 import com.ruakstudio.arkeditor.ui.glass.GlassSurface
+import com.ruakstudio.arkeditor.ui.glass.LiquidSegmented
 import com.ruakstudio.arkeditor.ui.theme.ArkFonts
 import com.ruakstudio.arkeditor.ui.theme.LocalArkTheme
 import kotlinx.coroutines.Dispatchers
@@ -80,6 +81,7 @@ fun ArkSettingsHubScreen(
     onOpenEngineSettings: () -> Unit,
     onReplayTutorial: () -> Unit,
     onOpenPro: () -> Unit,
+    onSelectAppearanceMode: (AppearanceMode) -> Unit = {},
     contentPadding: PaddingValues = PaddingValues(0.dp),
     modifier: Modifier = Modifier,
 ) {
@@ -139,8 +141,9 @@ fun ArkSettingsHubScreen(
 
         if (query.isBlank() && openCategory == null) {
             item { CategoryRow("ARK Editor Pro", "Crown tools and daily prompts", Icons.Rounded.WorkspacePremium, onOpenPro) }
+            item { CategoryRow("Appearance", "Light, dark or system liquid glass", Icons.Rounded.Palette) { openCategory = "appearance" } }
             item { CategoryRow("Themes and live engine", "Palettes, engines, glass, motion", Icons.Rounded.Palette, onOpenThemeLab) }
-            item { CategoryRow("Layout and dock", "Hand, density, labels, track height", Icons.Rounded.Dashboard) { openCategory = "layout" } }
+            item { CategoryRow("Layout & display", "Density, dock labels, track height", Icons.Rounded.Dashboard) { openCategory = "layout" } }
             item { CategoryRow("Editor and timeline", "Snapping, waveforms, undo, delete", Icons.Rounded.Movie) { openCategory = "editor" } }
             item { CategoryRow("Export", "Presets, watermark, notification", Icons.Rounded.Upload) { openCategory = "export" } }
             item { CategoryRow("Storage and backup", "Autosave and cache", Icons.Rounded.Storage) { openCategory = "storage" } }
@@ -152,21 +155,42 @@ fun ArkSettingsHubScreen(
             item { GlassButton("All settings", { openCategory = null }, icon = Icons.AutoMirrored.Rounded.ArrowBack, primary = false) }
         }
 
-        // Layout
-        if (show("layout", "layout handedness dock labels density compact track height")) {
+        // Appearance: Light / Dark / System.
+        if (show("appearance", "appearance light dark system mode theme")) {
+            item {
+                GlassSurface(modifier = Modifier.fillMaxWidth(), contentPadding = PaddingValues(16.dp)) {
+                    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        Text("Appearance", fontFamily = ArkFonts.Display, fontWeight = FontWeight.SemiBold, fontSize = 16.sp, color = theme.spec.text)
+                        LiquidSegmented(
+                            options = listOf(AppearanceMode.LIGHT, AppearanceMode.DARK, AppearanceMode.SYSTEM),
+                            selected = settings.appearanceMode,
+                            label = { mode ->
+                                when (mode) {
+                                    AppearanceMode.LIGHT -> "Light"
+                                    AppearanceMode.DARK -> "Dark"
+                                    AppearanceMode.SYSTEM -> "System"
+                                    AppearanceMode.HIGH_CONTRAST_DARK -> "Contrast"
+                                }
+                            },
+                            onSelect = onSelectAppearanceMode,
+                        )
+                        Text(
+                            "Light is pearlescent glass with dark ink; Dark is obsidian glass with luminous edges; System follows the phone.",
+                            fontFamily = ArkFonts.Body,
+                            fontSize = 11.sp,
+                            color = theme.spec.subtext,
+                        )
+                    }
+                }
+            }
+        }
+
+        // Layout (hand / dock mode removed: one ergonomic layout ships for everyone).
+        if (show("layout", "layout dock labels density compact track height")) {
             item {
                 GlassSurface(modifier = Modifier.fillMaxWidth(), contentPadding = PaddingValues(16.dp)) {
                     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                        Text("Layout & Dock", fontFamily = ArkFonts.Display, fontWeight = FontWeight.SemiBold, fontSize = 16.sp, color = theme.spec.text)
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            ArkHandedness.entries.forEach { h ->
-                                GlassChip(
-                                    label = if (h == ArkHandedness.RIGHT) "Right-handed" else "Left-handed",
-                                    selected = settings.handedness == h,
-                                    onClick = { scope.launch { settingsRepository.updateHandedness(h) } },
-                                )
-                            }
-                        }
+                        Text("Layout & display", fontFamily = ArkFonts.Display, fontWeight = FontWeight.SemiBold, fontSize = 16.sp, color = theme.spec.text)
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             ArkUiDensity.entries.forEach { d ->
                                 GlassChip(
@@ -327,10 +351,9 @@ fun ArkSettingsHubScreen(
                                 )
                             }
                         }
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-                            GlassButton("Replay Tutorial", onReplayTutorial, Modifier.weight(1f), icon = Icons.Rounded.Settings, primary = false)
-                            GlassButton("Reset Settings", { showResetConfirm = true }, Modifier.weight(1f), icon = Icons.Rounded.RestartAlt, primary = false)
-                        }
+                        // Full-width stacked buttons: side-by-side weights truncated both labels.
+                        GlassButton("Replay tutorial", onReplayTutorial, Modifier.fillMaxWidth(), icon = Icons.Rounded.Settings, primary = false)
+                        GlassButton("Reset settings", { showResetConfirm = true }, Modifier.fillMaxWidth(), icon = Icons.Rounded.RestartAlt, primary = false)
                     }
                 }
             }

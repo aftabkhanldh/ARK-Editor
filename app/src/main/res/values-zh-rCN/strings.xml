@@ -3633,9 +3633,6 @@
     <string name="pro_active">Pro 已激活</string>
     <string name="pro_get_button">获取 Pro - ₹49</string>
     <string name="pro_pay_button">支付 ₹49</string>
-    <string name="pro_payment_unavailable">支付暂不可用</string>
-    <string name="pro_payment_cancelled">已取消支付</string>
-    <string name="pro_payment_failed">支付失败，请重试。</string>
     <string name="pro_sheet_title">解锁 ARK Editor Pro</string>
     <string name="pro_sheet_price_note">一次性解锁（支付后端待接入）</string>
     <string name="pro_benefit_daily_prompt">每日精选 Pro 剪辑提示词</string>
@@ -3661,4 +3658,5 @@
     <string name="home_exit_body">你的项目已保存。</string>
     <string name="home_exit_ok">确定</string>
     <string name="home_exit_cancel">取消</string>
+    <string name="editor_rename_cd">重命名项目 %1$s</string>
 </resources>

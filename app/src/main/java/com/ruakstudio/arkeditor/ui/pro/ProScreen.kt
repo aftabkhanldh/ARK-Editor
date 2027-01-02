@@ -54,9 +54,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.ruakstudio.arkeditor.R
-import com.ruakstudio.arkeditor.engine.PaymentGateway
-import com.ruakstudio.arkeditor.engine.PurchaseResult
-import com.ruakstudio.arkeditor.engine.UnavailablePaymentGateway
 import com.ruakstudio.arkeditor.ui.glass.ArkAuroraBackground
 import com.ruakstudio.arkeditor.ui.glass.GlassButton
 import com.ruakstudio.arkeditor.ui.glass.GlassIconButton
@@ -89,7 +86,6 @@ private val GoldDeep = Color(0xFFB87400)
 @Composable
 fun ProScreen(
     unlocked: Boolean,
-    paymentGateway: PaymentGateway = UnavailablePaymentGateway,
     onProUnlocked: () -> Unit,
     onBack: () -> Unit,
 ) {
@@ -97,8 +93,6 @@ fun ProScreen(
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var showPaySheet by remember { mutableStateOf(false) }
-    var paymentStatus by remember { mutableStateOf<String?>(null) }
-    var isPurchasing by remember { mutableStateOf(false) }
 
     val daily = remember {
         val all = PromptHubRepository.load(context).flatMap { it.prompts }
@@ -106,15 +100,9 @@ fun ProScreen(
     }
 
     val openPaySheet: () -> Unit = {
-        if (!unlocked) {
-            paymentStatus = null
-            showPaySheet = true
-        }
+        if (!unlocked) showPaySheet = true
     }
 
-    val unavailableText = stringResource(R.string.pro_payment_unavailable)
-    val cancelledText = stringResource(R.string.pro_payment_cancelled)
-    val failedText = stringResource(R.string.pro_payment_failed)
     val promptCopiedText = stringResource(R.string.prompts_copied_toast)
 
     Box(Modifier.fillMaxSize()) {
@@ -321,43 +309,21 @@ fun ProScreen(
                                 }
                             }
                         }
-                        paymentStatus?.let { status ->
-                            Text(
-                                text = status,
-                                fontFamily = ArkFonts.Body,
-                                fontWeight = FontWeight.Medium,
-                                fontSize = 13.sp,
-                                color = theme.spec.warning,
-                                textAlign = TextAlign.Center,
-                                modifier = Modifier.fillMaxWidth(),
-                            )
-                        }
                         Spacer(Modifier.height(2.dp))
                         GlassButton(
                             text = stringResource(R.string.pro_pay_button),
-                            enabled = !isPurchasing,
-                            onClick = {
-                                scope.launch {
-                                    isPurchasing = true
-                                    val result = paymentGateway.purchasePro()
-                                    isPurchasing = false
-                                    when (result) {
-                                        is PurchaseResult.Success -> {
-                                            showPaySheet = false
-                                            onProUnlocked()
-                                        }
-                                        is PurchaseResult.Unavailable -> paymentStatus = unavailableText
-                                        is PurchaseResult.Cancelled -> paymentStatus = cancelledText
-                                        is PurchaseResult.Failed -> paymentStatus = result.reason?.takeIf { it.isNotBlank() } ?: failedText
-                                    }
-                                }
-                            },
+                            onClick = { showPaySheet = true },
                             modifier = Modifier.fillMaxWidth(),
                         )
                     }
                 }
             }
         }
+    }
+
+    if (showPaySheet) {
+        // Honest "Coming Soon" sheet: no checkout, no dead-end billing error.
+        ProComingSoonSheet(onDismiss = { showPaySheet = false })
     }
 }
 

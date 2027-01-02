@@ -37,6 +37,7 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
@@ -1618,48 +1619,69 @@ private fun EditorTopBar(
                     editConfidenceStatus.isDirty -> ClearCutAccents.Peach
                     else -> ClearCutAccents.Green
                 }
+                val renameDescription = stringResource(R.string.editor_rename_cd, projectName)
                 Column(
                     modifier = Modifier
                         .weight(1f)
                         .fillMaxHeight()
-                        .then(
-                            if (layoutMode == LayoutMode.DESKTOP && isCompactBar) {
-                                Modifier
-                            } else {
-                                Modifier
-                                    .clickable(onClick = onToggleEditorMode)
-                                    .semantics { contentDescription = modeChipDescription }
-                            }
-                        ),
+                        .clip(RoundedCornerShape(Radius.md))
+                        .clickable { showRenameDialog = true }
+                        .semantics { contentDescription = renameDescription },
                     verticalArrangement = Arrangement.Center,
                 ) {
-                    Text(
-                        text = projectName,
-                        color = semanticColors.text,
-                        style = MaterialTheme.typography.titleMedium.copy(lineHeight = 18.sp),
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
                     Row(
-                        horizontalArrangement = Arrangement.spacedBy(4.dp),
                         verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(5.dp),
                     ) {
+                        Text(
+                            text = projectName,
+                            color = semanticColors.text,
+                            style = MaterialTheme.typography.titleMedium.copy(lineHeight = 18.sp),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.weight(1f, fill = false),
+                        )
                         Icon(
-                            imageVector = when {
-                                editConfidenceStatus.saveNeedsAttention -> Icons.Default.Warning
-                                editConfidenceStatus.isDirty -> Icons.Default.Edit
-                                else -> Icons.Default.CheckCircle
-                            },
+                            imageVector = Icons.Default.Edit,
                             contentDescription = null,
-                            tint = saveAccent,
+                            tint = semanticColors.subtext,
                             modifier = Modifier.size(12.dp),
                         )
+                    }
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(5.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        // Autosave dot: green = saved, amber = unsaved, blue = saving, red = failed.
+                        Box(
+                            modifier = Modifier
+                                .size(7.dp)
+                                .clip(CircleShape)
+                                .background(saveAccent)
+                        )
                         Text(
-                            text = "$saveLabel  •  $modeLabel",
+                            text = saveLabel,
                             color = saveAccent,
                             style = MaterialTheme.typography.labelSmall,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
+                        )
+                        Text(
+                            text = "•",
+                            color = semanticColors.subtext,
+                            style = MaterialTheme.typography.labelSmall,
+                        )
+                        Text(
+                            text = modeLabel,
+                            color = semanticColors.subtextStrong,
+                            style = MaterialTheme.typography.labelSmall,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(Radius.sm))
+                                .clickable(onClick = onToggleEditorMode)
+                                .semantics { contentDescription = modeChipDescription }
+                                .padding(horizontal = 3.dp),
                         )
                     }
                 }
@@ -1965,25 +1987,65 @@ private fun EditorTopBar(
                     Spacer(modifier = Modifier.width(4.dp))
                 }
 
-                Button(
-                    onClick = onExport,
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = ClearCutAccents.Sky,
-                        contentColor = semanticColors.background
-                    ),
-                    shape = RoundedCornerShape(Radius.md),
-                    contentPadding = PaddingValues(horizontal = if (isCompactBar) 12.dp else 14.dp, vertical = 0.dp),
+                // Glossy liquid-glass Export pill: gradient fill, hairline highlight,
+                // full-round shape. Keeps the EDITOR_EXPORT test tag and touch height.
+                val exportHeight = if (layoutMode == LayoutMode.DESKTOP) {
+                    68.dp
+                } else if (isCompactBar) {
+                    60.dp
+                } else {
+                    TouchTarget.minimum
+                }
+                val exportLabel = stringResource(R.string.editor_export)
+                Box(
                     modifier = Modifier
-                        .height(if (layoutMode == LayoutMode.DESKTOP) 68.dp else if (isCompactBar) 60.dp else TouchTarget.minimum)
+                        .height(exportHeight)
+                        .clip(RoundedCornerShape(50))
+                        .background(
+                            Brush.horizontalGradient(
+                                listOf(
+                                    ClearCutAccents.Sky,
+                                    ClearCutAccents.Teal,
+                                    ClearCutAccents.Sky,
+                                )
+                            )
+                        )
+                        .clickable(onClick = onExport)
+                        .semantics { contentDescription = exportLabel }
                         .testTag(ClearCutTestTags.EDITOR_EXPORT)
+                        .padding(horizontal = if (isCompactBar) 14.dp else 16.dp),
+                    contentAlignment = Alignment.Center,
                 ) {
-                    Icon(
-                        Icons.Default.Upload,
-                        contentDescription = null,
-                        modifier = Modifier.size(if (isCompactBar) 16.dp else 17.dp)
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    ) {
+                        Icon(
+                            Icons.Default.Upload,
+                            contentDescription = null,
+                            tint = semanticColors.background,
+                            modifier = Modifier.size(if (isCompactBar) 16.dp else 17.dp),
+                        )
+                        Text(
+                            text = stringResource(R.string.editor_export),
+                            color = semanticColors.background,
+                            style = MaterialTheme.typography.labelLarge,
+                            fontWeight = FontWeight.SemiBold,
+                            maxLines = 1,
+                        )
+                    }
+                    // Specular highlight along the top edge of the pill.
+                    Box(
+                        modifier = Modifier
+                            .align(Alignment.TopCenter)
+                            .fillMaxWidth()
+                            .height(exportHeight / 2)
+                            .background(
+                                Brush.verticalGradient(
+                                    listOf(Color.White.copy(alpha = 0.28f), Color.Transparent)
+                                )
+                            )
                     )
-                    Spacer(modifier = Modifier.width(6.dp))
-                    Text(stringResource(R.string.editor_export), style = MaterialTheme.typography.labelLarge)
                 }
             }
         }

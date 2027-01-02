@@ -59,23 +59,31 @@ internal val genericAddableEffectTypes: List<EffectType> = EffectType.entries.fi
     )
 }
 
-// Project mode tabs (no clip selected)
+// Single-row dock: Edit, Audio, Text, Effects, Color, Transitions, Speed, Aspect, More.
+// Nine entries overflow a phone width, so BottomTabBar switches to a scrollable
+// LazyRow instead of squeezing every label into an unreadable stub.
 val projectTabs = listOf(
     TabItem("edit", Icons.Default.Edit, R.string.tool_tab_edit),
     TabItem("audio", Icons.Default.MusicNote, R.string.tool_tab_audio),
     TabItem("text", Icons.Default.Title, R.string.tool_tab_text),
     TabItem("effects", Icons.Default.AutoFixHigh, R.string.tool_tab_effects),
+    TabItem("color", Icons.Default.Palette, R.string.tool_tab_color),
+    TabItem("transition", Icons.Default.SwapHoriz, R.string.tool_tab_trans),
+    TabItem("speed", Icons.Default.Speed, R.string.tool_tab_speed),
     TabItem("aspect", Icons.Default.AspectRatio, R.string.tool_tab_aspect),
     TabItem("project_tools", Icons.Default.GridView, R.string.editor_more)
 )
 
-// Clip mode tabs (clip selected)
+// Clip mode tabs (clip selected) - the same nine-entry dock.
 val clipTabs = listOf(
     TabItem("edit", Icons.Default.Edit, R.string.tool_tab_edit),
     TabItem("audio", Icons.Default.MusicNote, R.string.tool_tab_audio),
     TabItem("text", Icons.Default.Title, R.string.tool_tab_text),
-    TabItem("color", Icons.Default.Palette, R.string.tool_tab_color),
     TabItem("effects", Icons.Default.AutoFixHigh, R.string.tool_tab_fx),
+    TabItem("color", Icons.Default.Palette, R.string.tool_tab_color),
+    TabItem("transition", Icons.Default.SwapHoriz, R.string.tool_tab_trans),
+    TabItem("speed", Icons.Default.Speed, R.string.tool_tab_speed),
+    TabItem("aspect", Icons.Default.AspectRatio, R.string.tool_tab_aspect),
     TabItem("more", Icons.Default.GridView, R.string.editor_more)
 )
 
@@ -630,228 +638,18 @@ fun EffectsPanel(
     onAddEffect: (EffectType) -> Unit,
     onAddTrackedMosaic: (TrackedObject) -> Unit = {},
     onClose: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
-    val semanticColors = LocalClearCutColors.current
-    var selectedCategory by remember { mutableStateOf(EffectCategory.COLOR) }
-    val accent = effectAccent(selectedCategory)
-    val effects = remember(selectedCategory) {
-        genericAddableEffectTypes.filter { it.category == selectedCategory }
-    }
-    val clipTrackedObjects = remember(selectedClip?.id, trackedObjects) {
-        selectedClip?.let { clip ->
-            trackedObjects.filter {
-                it.sourceClipId == clip.id && it.isEnabled && it.keyframes.isNotEmpty()
-            }
-        } ?: emptyList()
-    }
-
-    PremiumEditorPanel(
-        title = stringResource(R.string.tool_effects),
-        subtitle = stringResource(R.string.panel_effects_subtitle),
-        icon = Icons.Default.AutoFixHigh,
-        accent = accent,
+    NextGenEffectsPanel(
+        selectedClip = selectedClip,
+        trackedObjects = trackedObjects,
+        onAddEffect = onAddEffect,
+        onAddTrackedMosaic = onAddTrackedMosaic,
         onClose = onClose,
-        modifier = modifier.heightIn(max = 360.dp)
-    ) {
-        PremiumPanelCard(accent = accent) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                PremiumPanelPill(
-                    text = stringResource(R.string.panel_effects_available_count, effects.size),
-                    accent = ClearCutAccents.Sapphire
-                )
-                if (selectedClip != null) {
-                    PremiumPanelPill(
-                        text = stringResource(R.string.panel_effects_applied_count, selectedClip.effects.size),
-                        accent = accent
-                    )
-                }
-            }
-
-            Text(
-                text = stringResource(R.string.panel_effects_categories),
-                color = ClearCutAccents.Rosewater,
-                style = MaterialTheme.typography.labelLarge
-            )
-
-            Row(
-                modifier = Modifier.horizontalScroll(rememberScrollState()),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                EffectCategory.entries
-                    .filter { category -> genericAddableEffectTypes.any { it.category == category } }
-                    .forEach { category ->
-                    val isSelected = selectedCategory == category
-                    val categoryAccent = effectAccent(category)
-                    FilterChip(
-                        selected = isSelected,
-                        onClick = { selectedCategory = category },
-                        label = {
-                            Text(
-                                text = category.displayName,
-                                style = MaterialTheme.typography.labelMedium
-                            )
-                        },
-                        colors = FilterChipDefaults.filterChipColors(
-                            containerColor = semanticColors.panel,
-                            labelColor = semanticColors.subtext,
-                            selectedContainerColor = categoryAccent.copy(alpha = 0.18f),
-                            selectedLabelColor = categoryAccent
-                        )
-                    )
-                }
-            }
-        }
-
-        Spacer(modifier = Modifier.height(12.dp))
-
-        if (clipTrackedObjects.isNotEmpty()) {
-            PremiumPanelCard(accent = ClearCutAccents.Sky) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Row(
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.GpsFixed,
-                            contentDescription = null,
-                            tint = ClearCutAccents.Sky,
-                            modifier = Modifier.size(18.dp)
-                        )
-                        Text(
-                            text = stringResource(R.string.tool_tracked_masks),
-                            color = semanticColors.text,
-                            style = MaterialTheme.typography.titleSmall
-                        )
-                    }
-                    PremiumPanelPill(
-                        text = clipTrackedObjects.size.toString(),
-                        accent = ClearCutAccents.Sky
-                    )
-                }
-
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .horizontalScroll(rememberScrollState()),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    clipTrackedObjects.forEach { trackedObject ->
-                        val isApplied = selectedClip?.effects?.any {
-                            it.type == EffectType.TRACKED_MOSAIC &&
-                                it.targetTrackedObjectId == trackedObject.id
-                        } == true
-                        FilterChip(
-                            selected = isApplied,
-                            onClick = {
-                                if (!isApplied) onAddTrackedMosaic(trackedObject)
-                            },
-                            leadingIcon = {
-                                Icon(
-                                    imageVector = Icons.Default.GridOn,
-                                    contentDescription = null,
-                                    modifier = Modifier.size(16.dp)
-                                )
-                            },
-                            label = {
-                                Text(
-                                    text = stringResource(R.string.tool_tracked_mosaic_format, trackedObject.label),
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis
-                                )
-                            },
-                            colors = FilterChipDefaults.filterChipColors(
-                                containerColor = semanticColors.panel,
-                                labelColor = semanticColors.subtext,
-                                iconColor = semanticColors.subtext,
-                                selectedContainerColor = ClearCutAccents.Sky.copy(alpha = 0.18f),
-                                selectedLabelColor = ClearCutAccents.Sky,
-                                selectedLeadingIconColor = ClearCutAccents.Sky
-                            )
-                        )
-                    }
-                }
-            }
-
-            Spacer(modifier = Modifier.height(12.dp))
-        }
-
-        LazyRow(
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
-            contentPadding = PaddingValues(end = 4.dp)
-        ) {
-            items(effects) { effectType ->
-                val isApplied = selectedClip?.effects?.any { it.type == effectType } == true
-                Surface(
-                    modifier = Modifier.width(112.dp),
-                    onClick = { onAddEffect(effectType) },
-                    color = semanticColors.panelHighest,
-                    shape = RoundedCornerShape(Radius.xl),
-                    border = BorderStroke(
-                        width = 1.dp,
-                        color = if (isApplied) accent.copy(alpha = 0.34f) else semanticColors.cardStroke
-                    )
-                ) {
-                    Column(
-                        modifier = Modifier
-                            .background(
-                                if (isApplied) accent.copy(alpha = 0.08f) else Color.Transparent
-                            )
-                            .padding(14.dp),
-                        verticalArrangement = Arrangement.spacedBy(10.dp)
-                    ) {
-                        Box(
-                            modifier = Modifier
-                                .size(42.dp)
-                                .clip(RoundedCornerShape(Radius.xl))
-                                .background(
-                                    if (isApplied) accent.copy(alpha = 0.18f)
-                                    else semanticColors.panel
-                                ),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Icon(
-                                imageVector = effectIcon(selectedCategory),
-                                contentDescription = effectType.displayName,
-                                tint = if (isApplied) accent else semanticColors.subtext,
-                                modifier = Modifier.size(20.dp)
-                            )
-                        }
-
-                        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                            Text(
-                                text = effectType.displayName,
-                                color = semanticColors.text,
-                                style = MaterialTheme.typography.titleSmall,
-                                maxLines = 2,
-                                overflow = TextOverflow.Ellipsis
-                            )
-                            Text(
-                                text = selectedCategory.displayName,
-                                color = semanticColors.subtext,
-                                style = MaterialTheme.typography.bodySmall
-                            )
-                        }
-
-                        if (isApplied) {
-                            PremiumPanelPill(
-                                text = stringResource(R.string.tool_applied),
-                                accent = ClearCutAccents.Green
-                            )
-                        }
-                    }
-                }
-            }
-        }
-    }
+        modifier = modifier,
+    )
 }
+
 
 @Composable
 fun EffectAdjustmentPanel(

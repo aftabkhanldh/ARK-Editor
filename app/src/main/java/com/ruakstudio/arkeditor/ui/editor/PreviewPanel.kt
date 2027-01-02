@@ -408,6 +408,15 @@ fun PreviewPanel(
                                 frameHeight = frameHeight,
                             )
 
+                            // Live effect visualisation. Translucent by design: it shows
+                            // what an applied effect does (and animates while scrubbing)
+                            // without ever covering the video with an opaque surface.
+                            PreviewEffectLayer(
+                                clip = currentTimelineClip,
+                                playheadMs = playheadMs,
+                                modifier = Modifier.matchParentSize(),
+                            )
+
                             if (showCompositionGuides && totalDurationMs > 0 && !showGapState) {
                                 CompositionGuidesOverlay()
                             }
@@ -1011,8 +1020,33 @@ private fun BoxScope.SplitPreviewOverlay(
     }
 
     val bmp = originalBitmap
-    if (bmp != null && !bmp.isRecycled) {
-        val imageBitmap = remember(bmp) { bmp.asImageBitmap() }
+    // A thumbnail that decodes to an all-black frame (common for stills, HDR
+    // sources and mid-GOP scrubs) used to paint a black half over the preview.
+    val usableBitmap = remember(bmp) {
+        bmp?.takeIf { candidate ->
+            !candidate.isRecycled && !isEffectivelyBlackFrame(candidate)
+        }
+    }
+    if (bmp != null && !bmp.isRecycled && usableBitmap == null) {
+        // Neutral frosted scrim + label instead of a black panel.
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(semanticColors.background.copy(alpha = 0.35f)),
+            contentAlignment = Alignment.Center,
+        ) {
+            Text(
+                text = stringResource(R.string.preview_compare_original),
+                color = semanticColors.text,
+                style = MaterialTheme.typography.labelMedium,
+                modifier = Modifier
+                    .background(semanticColors.background.copy(alpha = 0.8f), RoundedCornerShape(Radius.sm))
+                    .padding(horizontal = 10.dp, vertical = 6.dp),
+            )
+        }
+    }
+    if (usableBitmap != null) {
+        val imageBitmap = remember(usableBitmap) { usableBitmap.asImageBitmap() }
         Canvas(
             modifier = Modifier
                 .fillMaxSize()
@@ -1028,7 +1062,7 @@ private fun BoxScope.SplitPreviewOverlay(
             clipRect(right = wipeX) {
                 drawImage(
                     imageBitmap,
-                    srcSize = IntSize(bmp.width, bmp.height),
+                    srcSize = IntSize(usableBitmap.width, usableBitmap.height),
                     dstSize = IntSize(size.width.toInt(), size.height.toInt()),
                 )
             }
@@ -1099,4 +1133,32 @@ private fun BoxScope.SplitPreviewOverlay(
             )
         )
     }
+}
+
+/**
+ * Samples a coarse grid of pixels and reports whether the frame is (nearly) black.
+ * Cheap enough to run once per extracted thumbnail, and it keeps a dead thumbnail
+ * from painting a black panel over the preview.
+ */
+private fun isEffectivelyBlackFrame(bitmap: Bitmap): Boolean {
+    if (bitmap.width <= 0 || bitmap.height <= 0) return true
+    val stepX = (bitmap.width / 12).coerceAtLeast(1)
+    val stepY = (bitmap.height / 12).coerceAtLeast(1)
+    var lit = 0
+    var total = 0
+    var y = stepY / 2
+    while (y < bitmap.height) {
+        var x = stepX / 2
+        while (x < bitmap.width) {
+            val pixel = bitmap.getPixel(x, y)
+            val r = (pixel shr 16) and 0xFF
+            val g = (pixel shr 8) and 0xFF
+            val b = pixel and 0xFF
+            if (r + g + b > 24) lit++
+            total++
+            x += stepX
+        }
+        y += stepY
+    }
+    return total == 0 || lit.toFloat() / total.toFloat() < 0.02f
 }

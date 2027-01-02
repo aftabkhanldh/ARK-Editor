@@ -9,15 +9,43 @@ class ArkEditorAppearancePolicyTest {
 
     @Test
     fun theAppearanceMenuOffersOnlySchemesThatExist() {
-        // "System" used to sit in this list and resolve to DARK in both branches --
-        // a control that read the platform preference and ignored it.
+        // NextGen: Light, Dark, System and High-Contrast Dark are all real schemes.
+        // "System" is resolved against the platform setting before it is used, so it
+        // is never a control that reads a preference and ignores it.
         assertEquals(
-            listOf(AppearanceMode.DARK, AppearanceMode.HIGH_CONTRAST_DARK),
+            listOf(
+                AppearanceMode.LIGHT,
+                AppearanceMode.DARK,
+                AppearanceMode.SYSTEM,
+                AppearanceMode.HIGH_CONTRAST_DARK,
+            ),
             AppearanceMode.entries.toList(),
         )
-        AppearanceMode.entries.forEach { mode ->
-            assertEquals(mode, ClearCutThemeDefaults.resolveMode(mode))
+        listOf(AppearanceMode.LIGHT, AppearanceMode.DARK, AppearanceMode.HIGH_CONTRAST_DARK)
+            .forEach { mode -> assertEquals(mode, ClearCutThemeDefaults.resolveMode(mode)) }
+        assertEquals(AppearanceMode.DARK, ClearCutThemeDefaults.resolveMode(AppearanceMode.SYSTEM, systemDark = true))
+        assertEquals(AppearanceMode.LIGHT, ClearCutThemeDefaults.resolveMode(AppearanceMode.SYSTEM, systemDark = false))
+    }
+
+    @Test
+    fun lightModeKeepsInkReadableOnEveryGlassSurface() {
+        val colors = ClearCutThemeDefaults.colorsFor(AppearanceMode.LIGHT)
+
+        listOf(
+            colors.background,
+            colors.backgroundMid,
+            colors.panel,
+            colors.panelRaised,
+            colors.panelHighest,
+            colors.surfaceBase,
+            colors.surfaceLow,
+            colors.surface,
+            colors.surfaceHigh,
+        ).forEach { surface ->
+            assertTrue("Light text on $surface", ClearCutThemeDefaults.contrastRatio(colors.text, surface) >= 4.5)
+            assertTrue("Light subtext on $surface", ClearCutThemeDefaults.contrastRatio(colors.subtext, surface) >= 4.5)
         }
+        assertTrue(ClearCutThemeDefaults.contrastRatio(colors.accent, colors.panelRaised) >= 3.0)
     }
 
     @Test
@@ -105,6 +133,26 @@ class ArkEditorAppearancePolicyTest {
 
         assertTrue(ClearCutThemeDefaults.contrastRatio(colors.text, colors.panel) >= 4.5)
         assertTrue(ClearCutThemeDefaults.contrastRatio(colors.subtext, colors.panel) >= 4.5)
+    }
+
+    @Test
+    fun everyLiveEngineSpecHasALegibleLightTwin() {
+        // The "Off" card used to turn solid white in Dark mode because the light
+        // palette was borrowed as a placeholder. Every engine spec must now carry a
+        // pearlescent twin whose ink stays readable.
+        val engines = listOf(
+            ArkThemeCatalog.PrismFlow,
+            ArkThemeCatalog.CyberGrid,
+            ArkThemeCatalog.CinemaAurora,
+        )
+        engines.forEach { spec ->
+            val light = spec.lightVariant()
+            assertTrue("${spec.displayName} twin must be light", light.isLight)
+            val panel = light.panelRaised
+            assertTrue(ClearCutThemeDefaults.contrastRatio(light.text, panel) >= 4.5)
+            assertTrue(ClearCutThemeDefaults.contrastRatio(light.subtext, panel) >= 4.5)
+            assertTrue(ClearCutThemeDefaults.contrastRatio(light.primary, panel) >= 3.0)
+        }
     }
 
     @Test

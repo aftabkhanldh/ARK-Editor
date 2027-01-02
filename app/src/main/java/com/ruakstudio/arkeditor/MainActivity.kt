@@ -3,6 +3,7 @@ package com.ruakstudio.arkeditor
 import com.ruakstudio.arkeditor.ui.theme.LocalArkTheme
 import com.ruakstudio.arkeditor.ui.pro.ProScreen
 import com.ruakstudio.arkeditor.engine.ArkThemePreset
+import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.core.view.WindowCompat
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.Composable
@@ -63,6 +64,7 @@ import androidx.compose.foundation.layout.Box
 import com.ruakstudio.arkeditor.ui.splash.ArkSplashScreen
 import com.ruakstudio.arkeditor.ui.about.AboutScreen
 import com.ruakstudio.arkeditor.ui.developer.DeveloperScreen
+import com.ruakstudio.arkeditor.ui.glass.EditorAmbientEdges
 import com.ruakstudio.arkeditor.ui.glass.isBatterySaverActive
 import com.ruakstudio.arkeditor.ui.glass.shouldEnableGlassEffects
 import com.ruakstudio.arkeditor.ui.home.ArkHomeScreen
@@ -96,6 +98,9 @@ class MainActivity : ComponentActivity() {
     private var incomingIntentJob: Job? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        // Android 12+ splash: the platform icon hands off to the Compose splash with
+        // the same background colour, so there is no double splash and no black flash.
+        installSplashScreen()
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         // R8.3 — remove the translucent scrim Android draws under the
@@ -133,18 +138,23 @@ class MainActivity : ComponentActivity() {
                         runCatching { settingsRepository.resetLegacyPreviewProUnlock() }
                         runCatching { settingsRepository.settings.first() }
                     }
-                    startupProgress = 0.55f
+                    startupProgress = 0.34f
                     withContext(Dispatchers.IO) {
                         runCatching { projectDao.getAllProjectsSnapshot() }
                     }
-                    startupProgress = 0.88f
+                    startupProgress = 0.62f
+                    // Brand rule: the live splash stays up for at least 3.2 seconds, and the
+                    // bar keeps filling for the whole hold so it never looks frozen.
+                    val minVisibleMs = if (systemRemoveAnimations) 400L else 3_200L
                     val elapsed = SystemClock.uptimeMillis() - startMs
-                    val minVisibleMs = if (systemRemoveAnimations) 250L else 1050L
-                    val maxCapMs = 1500L
-                    val targetWait = (minVisibleMs - elapsed).coerceIn(0L, (maxCapMs - elapsed).coerceAtLeast(0L))
-                    if (targetWait > 0L) delay(targetWait)
+                    val remaining = (minVisibleMs - elapsed).coerceAtLeast(0L)
+                    val steps = (remaining / 50L).toInt().coerceAtLeast(1)
+                    repeat(steps) { index ->
+                        startupProgress = 0.62f + 0.38f * ((index + 1f) / steps)
+                        delay(50L)
+                    }
                     startupProgress = 1f
-                    delay(if (systemRemoveAnimations) 80L else 180L)
+                    delay(if (systemRemoveAnimations) 80L else 240L)
                     showSplash = false
                 }
             }
@@ -170,6 +180,8 @@ class MainActivity : ComponentActivity() {
                 systemAnimationsEnabled = !systemRemoveAnimations,
                 pauseAmbientMotion = remember { isBatterySaverActive() },
                 liveEngine = settings.liveEngine,
+                liveQuality = settings.liveQuality,
+                animatedBorders = settings.animatedBorders,
             ) {
                 val navController = rememberNavController()
                 val currentBackStackEntry by navController.currentBackStackEntryAsState()
@@ -287,7 +299,6 @@ class MainActivity : ComponentActivity() {
                                 val scope = rememberCoroutineScope()
                                 ProScreen(
                                     unlocked = settings.proUnlocked,
-                                    paymentGateway = com.ruakstudio.arkeditor.engine.UnavailablePaymentGateway,
                                     onProUnlocked = { scope.launch { settingsRepository.updateProUnlocked(true) } },
                                     onBack = { navController.popBackStack() },
                                 )
@@ -530,8 +541,15 @@ private fun EditorFrame(settings: AppSettings, content: @Composable () -> Unit) 
         animationLevel = settings.animationLevel,
         hapticStrength = settings.hapticStrength,
         uiSoundsEnabled = settings.uiSoundsEnabled,
+        liveQuality = settings.liveQuality,
+        animatedBorders = settings.animatedBorders,
     ) {
-        Box(Modifier.fillMaxSize().background(Color(0xFF04060F)).safeDrawingPadding()) { content() }
+        // The Live Canvas Engine stays out of the preview and the timeline: the editor
+        // only gets quiet luminous rails hugging the outer workspace chrome.
+        Box(Modifier.fillMaxSize().background(Color(0xFF04060F)).safeDrawingPadding()) {
+            EditorAmbientEdges(theme = LocalArkTheme.current)
+            content()
+        }
     }
 }
 

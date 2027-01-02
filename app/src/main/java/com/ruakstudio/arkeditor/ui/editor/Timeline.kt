@@ -729,7 +729,9 @@ fun Timeline(
                         playheadMs = playheadMs,
                         totalDurationMs = totalDurationMs,
                         compact = true,
-                        modifier = Modifier.weight(1f)
+                        // Never squeezed below a readable width: the toolbar scrolls
+                        // inside its own share instead of crushing "Timeline / 0:00".
+                        modifier = Modifier.widthIn(min = 136.dp)
                     )
                     TimelineToolbarControls(
                         compact = true,
@@ -749,7 +751,7 @@ fun Timeline(
                         onAddMarker = onAddMarker,
                         onCollapseAllTracks = onCollapseAllTracks,
                         onExpandAllTracks = onExpandAllTracks,
-                        modifier = Modifier
+                        modifier = Modifier.weight(1f)
                     )
                 }
             } else {
@@ -763,7 +765,7 @@ fun Timeline(
                         playheadMs = playheadMs,
                         totalDurationMs = totalDurationMs,
                         compact = false,
-                        modifier = Modifier.weight(1f)
+                        modifier = Modifier.widthIn(min = 176.dp)
                     )
                     TimelineToolbarControls(
                         compact = false,
@@ -783,6 +785,7 @@ fun Timeline(
                         onAddMarker = onAddMarker,
                         onCollapseAllTracks = onCollapseAllTracks,
                         onExpandAllTracks = onExpandAllTracks,
+                        modifier = Modifier.weight(1f),
                     )
                 }
             }

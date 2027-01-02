@@ -75,6 +75,10 @@ data class AppSettings(
     // ARK Editor v1.0 — Liquid Glass, Theme Lab, Layout, Editor, Export, Hub
     val themePreset: ArkThemePreset = ArkThemePreset.LIQUID_LIGHT,
     val liveEngine: ArkLiveEngine = ArkLiveEngine.OFF,
+    /** Frame budget for the Live Canvas Engine (2 GB RAM safe: 20 FPS low / 30 FPS balanced). */
+    val liveQuality: ArkLiveQuality = ArkLiveQuality.BALANCED_30,
+    /** Animated refractive glass borders + press-burst feedback on chrome surfaces. */
+    val animatedBorders: Boolean = true,
     val proUnlocked: Boolean = false,
     val accentOverrideHex: String = "",
     val glassIntensity: Float = 0.72f,
@@ -108,7 +112,18 @@ data class AppSettings(
     }
 }
 
-enum class ArkLiveEngine { OFF, EDIT_BAY, LENS, SCOPE }
+/**
+ * Next-gen Live Canvas Engine modes. `OFF` renders a calm, static liquid-glass
+ * depth field (never a flat box) in both light and dark themes.
+ *
+ * The legacy `EDIT_BAY` / `LENS` / `SCOPE` entries were removed on purpose: the
+ * canvas engine was rebuilt from scratch, and `enumOrNull` below maps any stored
+ * legacy value to `null` so old installs fall back to `OFF` instead of crashing.
+ */
+enum class ArkLiveEngine { OFF, LIQUID_PRISM, CYBER_GRID, CINEMA_AURORA }
+
+/** Frame cap for the Live Canvas Engine. Low is the 2 GB RAM / battery-saver default. */
+enum class ArkLiveQuality { LOW_20, BALANCED_30 }
 enum class ArkThemePreset { LIQUID_LIGHT, AURORA_GLASS, GOLDEN_HOUR, NEON_REEL }
 enum class ArkCornerStyle { SOFT, ROUND, SHARP }
 enum class ArkAnimationLevel { FULL, REDUCED, OFF }
@@ -122,7 +137,12 @@ enum class DesktopOverride { AUTO, FORCE_ON, FORCE_OFF }
  * The appearance schemes ARK Editor implements.
  */
 enum class AppearanceMode {
+    /** Airy pearlescent liquid glass with dark ink typography. */
+    LIGHT,
+    /** Deep obsidian liquid glass with luminous refractive edges. */
     DARK,
+    /** Follow the system dark/light setting at runtime. */
+    SYSTEM,
     HIGH_CONTRAST_DARK,
 }
 
@@ -157,6 +177,8 @@ internal object SettingsPreferenceKeys {
     val MEDIA_PIPE_CONSENT_VERSION = intPreferencesKey("mediapipe_consent_version")
     val THEME_PRESET = stringPreferencesKey("ark_theme_preset")
     val LIVE_ENGINE = stringPreferencesKey("ark_live_engine")
+    val LIVE_QUALITY = stringPreferencesKey("ark_live_quality")
+    val ANIMATED_BORDERS = booleanPreferencesKey("ark_animated_borders")
     val PRO_UNLOCKED = booleanPreferencesKey("ark_pro_unlocked")
     val PRO_RESET_V2_DONE = booleanPreferencesKey("ark_pro_reset_v2_done")
     val ACCENT_OVERRIDE_HEX = stringPreferencesKey("ark_accent_override_hex")
@@ -230,6 +252,9 @@ internal fun mapPreferencesToAppSettings(prefs: Preferences): AppSettings = AppS
     themePreset = prefs[SettingsPreferenceKeys.THEME_PRESET]?.enumOrNull<ArkThemePreset>()
         ?: ArkThemePreset.LIQUID_LIGHT,
     liveEngine = prefs[SettingsPreferenceKeys.LIVE_ENGINE]?.enumOrNull<ArkLiveEngine>() ?: ArkLiveEngine.OFF,
+    liveQuality = prefs[SettingsPreferenceKeys.LIVE_QUALITY]?.enumOrNull<ArkLiveQuality>()
+        ?: ArkLiveQuality.BALANCED_30,
+    animatedBorders = prefs[SettingsPreferenceKeys.ANIMATED_BORDERS] ?: true,
     proUnlocked = prefs[SettingsPreferenceKeys.PRO_UNLOCKED] ?: false,
     accentOverrideHex = prefs[SettingsPreferenceKeys.ACCENT_OVERRIDE_HEX] ?: "",
     glassIntensity = prefs[SettingsPreferenceKeys.GLASS_INTENSITY]?.coerceIn(0f, 1f) ?: 0.72f,
@@ -490,6 +515,14 @@ class SettingsRepository internal constructor(
 
     suspend fun updateLiveEngine(value: ArkLiveEngine) {
         dataStore.edit { it[SettingsPreferenceKeys.LIVE_ENGINE] = value.name }
+    }
+
+    suspend fun updateLiveQuality(value: ArkLiveQuality) {
+        dataStore.edit { it[SettingsPreferenceKeys.LIVE_QUALITY] = value.name }
+    }
+
+    suspend fun updateAnimatedBorders(value: Boolean) {
+        dataStore.edit { it[SettingsPreferenceKeys.ANIMATED_BORDERS] = value }
     }
 
     suspend fun updateProUnlocked(value: Boolean) {

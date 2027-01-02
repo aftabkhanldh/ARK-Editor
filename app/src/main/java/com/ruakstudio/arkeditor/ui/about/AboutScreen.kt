@@ -42,6 +42,7 @@ import androidx.compose.ui.window.Dialog
 import com.ruakstudio.arkeditor.ArkEditorApp
 import com.ruakstudio.arkeditor.R
 import com.ruakstudio.arkeditor.ui.glass.ArkAuroraBackground
+import com.ruakstudio.arkeditor.ui.brand.ArkBrandLogo
 import com.ruakstudio.arkeditor.ui.glass.GlassButton
 import com.ruakstudio.arkeditor.ui.glass.GlassIconButton
 import com.ruakstudio.arkeditor.ui.glass.GlassSurface
@@ -85,13 +86,10 @@ fun AboutScreen(
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
-                        Image(
-                            painter = painterResource(
-                                if (theme.spec.isLight) R.drawable.ark_logo_light else R.drawable.ark_logo_dark
-                            ),
-                            contentDescription = "ARK Editor Logo",
-                            contentScale = ContentScale.Fit,
-                            modifier = Modifier.height(140.dp),
+                        ArkBrandLogo(
+                            logoHeight = 132.dp,
+                            showPlate = true,
+                            modifier = Modifier.fillMaxWidth(),
                         )
                         Text(
                             text = "Version ${ArkEditorApp.VERSION}  •  ABI: $abi",
@@ -124,9 +122,9 @@ fun AboutScreen(
                         Text("Highlights", fontFamily = ArkFonts.Display, fontWeight = FontWeight.SemiBold, fontSize = 15.sp, color = theme.spec.text)
                         listOf(
                             "Multi-track timeline with keyframes, slip/slide/roll, undo/redo, and autosave",
-                            "Liquid Glass UI with 4 palettes & 3 live engines: Edit Bay, Cine Lens, Color Scope",
+                            "Next-gen Liquid Glass UI: Light / Dark / System, 4 palettes and the Live Canvas Engine (Liquid Prism Flow, Cyber Grid Scan, Cinema Aurora Wave)",
                             "93 GPU video effects, 37 transitions, 32 filter presets, color wheels, curves, HSL, LUTs & scopes",
-                            "33 offline JSON templates and 200-prompt offline Reel Edit Prompt Hub",
+                            "33 offline JSON templates, intro blur presets, transitions and a 200-prompt offline direct-action Prompt Hub",
                             "On-device audio mixer, 7 voice effects, 8 SFX, DeepFilterNet denoise, Whisper captions & 4K export",
                         ).forEach { line ->
                             Text("•  $line", fontFamily = ArkFonts.Body, fontSize = 12.sp, color = theme.spec.subtextStrong)

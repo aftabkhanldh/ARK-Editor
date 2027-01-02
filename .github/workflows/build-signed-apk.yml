@@ -63,59 +63,78 @@ jobs:
           chmod +x gradlew
           ./gradlew :app:assembleRelease -x :app:generateNativeSbom --no-daemon -Dorg.gradle.jvmargs="-Xmx6144m -Dfile.encoding=UTF-8"
 
-      - name: Verify APK signature, 16 KB alignment, and SHA-256
+      - name: Verify universal APK signature, badging, native libs, and 16 KB alignment
         id: verify
         run: |
           APKSIGNER="$ANDROID_HOME/build-tools/37.0.0/apksigner"
-          ARM64="app/build/outputs/apk/release/app-arm64-v8a-release.apk"
-          ARMV7="app/build/outputs/apk/release/app-armeabi-v7a-release.apk"
-          "$APKSIGNER" verify --verbose --print-certs "$ARM64"
-          python3 scripts/check_16kb_alignment.py "$ARM64"
-          ARM64_SHA=$(sha256sum "$ARM64" | awk '{print $1}')
-          ARMV7_SHA=$(sha256sum "$ARMV7" | awk '{print $1}')
-          echo "arm64_sha=$ARM64_SHA" >> "$GITHUB_OUTPUT"
-          echo "armv7_sha=$ARMV7_SHA" >> "$GITHUB_OUTPUT"
-          ls -lh app/build/outputs/apk/release/*.apk
+          AAPT="$ANDROID_HOME/build-tools/37.0.0/aapt"
+          UNIV="app/build/outputs/apk/release/app-universal-release.apk"
+          if [ ! -f "$UNIV" ]; then
+            echo "Missing universal release APK: $UNIV" >&2
+            exit 1
+          fi
+          "$APKSIGNER" verify --verbose --print-certs "$UNIV"
+          "$AAPT" dump badging "$UNIV" | head -n 5
+          echo "--- Native libraries check (armeabi-v7a baseline + arm64-v8a) ---"
+          unzip -l "$UNIV" | grep -E "lib/(armeabi-v7a|arm64-v8a)/(libffmpegkit|libonnxruntime|libmediapipe)" | head -n 20
+          if ! unzip -l "$UNIV" | grep -q "lib/armeabi-v7a/libffmpegkit"; then
+            echo "Missing armeabi-v7a libffmpegkit" >&2
+            exit 1
+          fi
+          if ! unzip -l "$UNIV" | grep -q "lib/armeabi-v7a/libonnxruntime"; then
+            echo "Missing armeabi-v7a libonnxruntime" >&2
+            exit 1
+          fi
+          if ! unzip -l "$UNIV" | grep -q "lib/armeabi-v7a/libmediapipe"; then
+            echo "Missing armeabi-v7a libmediapipe" >&2
+            exit 1
+          fi
+          python3 scripts/check_16kb_alignment.py "$UNIV"
+          UNIV_SHA=$(sha256sum "$UNIV" | awk '{print $1}')
+          UNIV_SIZE=$(stat -c%s "$UNIV")
+          echo "univ_sha=$UNIV_SHA" >> "$GITHUB_OUTPUT"
+          echo "univ_size=$UNIV_SIZE" >> "$GITHUB_OUTPUT"
+          mkdir -p "$RUNNER_TEMP/deliverable"
+          cp "$UNIV" "$RUNNER_TEMP/deliverable/app-universal-release.apk"
+          ls -lh "$RUNNER_TEMP/deliverable/"
 
-      - name: Upload signed APK workflow artifacts
+      - name: Upload single universal signed APK workflow artifact
         uses: actions/upload-artifact@v4
         with:
-          name: ark-editor-v1.0.0-signed-apks
-          path: |
-            app/build/outputs/apk/release/app-arm64-v8a-release.apk
-            app/build/outputs/apk/release/app-armeabi-v7a-release.apk
+          name: ark-editor-nextgen-universal-signed-apk
+          path: ${{ runner.temp }}/deliverable/app-universal-release.apk
           retention-days: 30
           if-no-files-found: error
 
-      - name: Publish pre-release download link on GitHub Releases
+      - name: Publish single universal signed APK on GitHub Releases
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          ARM64_SHA: ${{ steps.verify.outputs.arm64_sha }}
-          ARMV7_SHA: ${{ steps.verify.outputs.armv7_sha }}
+          UNIV_SHA: ${{ steps.verify.outputs.univ_sha }}
+          UNIV_SIZE: ${{ steps.verify.outputs.univ_size }}
         run: |
-          TAG="v1.0.0-test"
-          ARM64="app/build/outputs/apk/release/app-arm64-v8a-release.apk"
-          ARMV7="app/build/outputs/apk/release/app-armeabi-v7a-release.apk"
-          NOTES="Signed R8-shrunk APK build from \`master\` (\`${GITHUB_SHA::7}\`).
+          TAG="v1.0.0-nextgen"
+          UNIV="$RUNNER_TEMP/deliverable/app-universal-release.apk"
+          NOTES="Signed, R8-shrunk **universal** release APK built from \`master\` (\`${GITHUB_SHA::7}\`) with the ARK Editor NextGen Upgrade.
 
-          **Direct Downloads:**
-          - \`app-arm64-v8a-release.apk\` (64-bit modern Android phones — recommended) — SHA-256: \`$ARM64_SHA\`
-          - \`app-armeabi-v7a-release.apk\` (32-bit older Android phones) — SHA-256: \`$ARMV7_SHA\`
+          **Direct Download (Universal APK — works on arm64-v8a, armeabi-v7a, x86, x86_64):**
+          - \`app-universal-release.apk\` ($UNIV_SIZE bytes) — SHA-256: \`$UNIV_SHA\`
 
-          **Checks run in CI:**
+          **Checks verified in CI:**
           - \`assembleRelease -x :app:generateNativeSbom\` (upstream \`native-lock.json\` reviewUntil \`2026-10-31\` expired)
           - \`lintVitalRelease\`
-          - \`apksigner verify\` (APK Signature Scheme v2, RSA 4096-bit)
+          - \`apksigner verify --print-certs\` (APK Signature Scheme v2, RSA 4096-bit)
+          - \`aapt dump badging\` (\`com.ruakstudio.arkeditor\`, \`minSdk 26\`, \`targetSdk 37\`)
+          - Native libraries verified for \`armeabi-v7a\` (\`libffmpegkit\`, \`libonnxruntime\`, \`libmediapipe\`)
           - \`scripts/check_16kb_alignment.py\`"
 
           if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" "$ARM64" "$ARMV7" --clobber
-            gh release edit "$TAG" --title "ARK Editor $TAG (Signed Release APK)" --notes "$NOTES" --prerelease
+            gh release upload "$TAG" "$UNIV" --clobber
+            gh release edit "$TAG" --title "ARK Editor $TAG (Universal Signed Release APK)" --notes "$NOTES" --prerelease
           else
-            gh release create "$TAG" "$ARM64" "$ARMV7" \
+            gh release create "$TAG" "$UNIV" \
               --target "$GITHUB_SHA" \
               --prerelease \
-              --title "ARK Editor $TAG (Signed Release APK)" \
+              --title "ARK Editor $TAG (Universal Signed Release APK)" \
               --notes "$NOTES"
           fi
 

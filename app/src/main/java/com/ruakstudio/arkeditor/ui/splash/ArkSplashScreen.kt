@@ -1,9 +1,11 @@
 package com.ruakstudio.arkeditor.ui.splash
 
-import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
@@ -12,158 +14,356 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.ruakstudio.arkeditor.R
 import com.ruakstudio.arkeditor.ui.theme.ArkFonts
-import kotlinx.coroutines.launch
+import kotlinx.coroutines.delay
+import kotlin.math.abs
+import kotlin.math.cos
+import kotlin.math.sin
 
-private val Ink = Color(0xFF211C45)
-private val Violet = Color(0xFF5B46E8)
+private val SplashInk = Color(0xFFF4F7FF)
+private val SplashViolet = Color(0xFF8B6BFF)
+private val SplashCyan = Color(0xFF3FE0FF)
+private val SplashMagenta = Color(0xFFFF5FD2)
+private val SplashAmber = Color(0xFFFFB86B)
+private val SplashDeep = Color(0xFF05060F)
 
-/** Light liquid-glass splash: the two strokes of the "A" join, play pops, ARK types in. */
+/**
+ * Live liquid-glass splash.
+ *
+ * The 9:16 brand artwork is the backdrop; everything below the logo is live:
+ *  - a glowing waveform / timeline pulse that breathes across the lower third
+ *  - a specular light sweep that travels across the prism logo
+ *  - a smooth animated loading bar driven by real startup progress
+ *  - a frosted credit pill that eases in with the exact brand credits
+ *
+ * The screen is held for at least 3.2 s by [com.ruakstudio.arkeditor.MainActivity];
+ * `reduceMotion` freezes every layer to a static frame for reduced-motion users.
+ */
 @Composable
 fun ArkSplashScreen(
     startupProgress: Float,
     reduceMotion: Boolean,
     modifier: Modifier = Modifier,
 ) {
-    val start = if (reduceMotion) 1f else 0f
-    val strokes = remember { Animatable(start) }
-    val play = remember { Animatable(start) }
-    val letters = remember { Animatable(start) }
-    LaunchedEffect(reduceMotion) {
-        if (reduceMotion) return@LaunchedEffect
-        launch { strokes.animateTo(1f, tween(600)) }
-        launch { play.animateTo(1f, spring(Spring.DampingRatioMediumBouncy, Spring.StiffnessLow)) }
-        letters.animateTo(1f, tween(900, delayMillis = 100))
-    }
-    val progress by animateFloatAsState(startupProgress.coerceIn(0f, 1f), tween(300), label = "splash_progress")
+    val progress = startupProgress.coerceIn(0f, 1f)
+    val animatedProgress by animateFloatAsState(
+        targetValue = progress,
+        animationSpec = tween(durationMillis = 420),
+        label = "splash_progress",
+    )
 
-    Box(modifier = modifier.fillMaxSize().background(Color(0xFFEDEBFA))) {
+    val sweepPhase = if (reduceMotion) {
+        0.35f
+    } else {
+        val transition = rememberInfiniteTransition(label = "splash_sweep")
+        val value by transition.animateFloat(
+            initialValue = 0f,
+            targetValue = 1f,
+            animationSpec = infiniteRepeatable(
+                animation = tween(durationMillis = 2_400, easing = LinearEasing),
+                repeatMode = RepeatMode.Restart,
+            ),
+            label = "splash_sweep_phase",
+        )
+        value
+    }
+    val waveTime = if (reduceMotion) {
+        0.8f
+    } else {
+        val transition = rememberInfiniteTransition(label = "splash_wave")
+        val value by transition.animateFloat(
+            initialValue = 0f,
+            targetValue = 40f,
+            animationSpec = infiniteRepeatable(
+                animation = tween(durationMillis = 6_000, easing = LinearEasing),
+                repeatMode = RepeatMode.Restart,
+            ),
+            label = "splash_wave_time",
+        )
+        value
+    }
+
+    var pillVisible by remember { mutableStateOf(reduceMotion) }
+    LaunchedEffect(reduceMotion) {
+        if (reduceMotion) {
+            pillVisible = true
+        } else {
+            delay(520)
+            pillVisible = true
+        }
+    }
+    val pillAlpha by animateFloatAsState(
+        targetValue = if (pillVisible) 1f else 0f,
+        animationSpec = tween(durationMillis = 620),
+        label = "splash_pill_alpha",
+    )
+    val pillOffset by animateFloatAsState(
+        targetValue = if (pillVisible) 0f else 26f,
+        animationSpec = tween(durationMillis = 620),
+        label = "splash_pill_offset",
+    )
+
+    Box(modifier = modifier.fillMaxSize().background(SplashDeep)) {
         Image(
-            painter = painterResource(R.drawable.ark_splash_background),
+            painter = painterResource(R.drawable.ark_splash_nextgen),
             contentDescription = null,
             contentScale = ContentScale.Crop,
             modifier = Modifier.fillMaxSize(),
         )
+
+        // Frosted scrim over the lower half: hides the artwork's baked bar/credits so
+        // the live progress bar and credit pill are the only ones on screen.
+        // Stops are fractions of the height, so the fade lands in the same place on
+        // 16:9, 20:9 and 21:9 screens alike.
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(
+                    Brush.verticalGradient(
+                        0.00f to Color.Transparent,
+                        0.44f to Color.Transparent,
+                        0.60f to SplashDeep,
+                        1.00f to SplashDeep,
+                    ),
+                ),
+        )
+
+        Canvas(modifier = Modifier.fillMaxSize()) {
+            val w = size.width
+            val h = size.height
+
+            // Specular sweep across the prism logo band.
+            val bandCenter = w * (-0.25f + 1.5f * sweepPhase)
+            val bandHalf = w * 0.16f
+            val slant = h * 0.06f
+            val sweep = Path().apply {
+                moveTo(bandCenter - bandHalf, h * 0.08f)
+                lineTo(bandCenter + bandHalf, h * 0.08f)
+                lineTo(bandCenter + bandHalf + slant, h * 0.60f)
+                lineTo(bandCenter - bandHalf + slant, h * 0.60f)
+                close()
+            }
+            drawPath(
+                path = sweep,
+                brush = Brush.horizontalGradient(
+                    colors = listOf(
+                        Color.Transparent,
+                        Color.White.copy(alpha = 0.16f),
+                        Color.White.copy(alpha = 0.05f),
+                        Color.Transparent,
+                    ),
+                    startX = bandCenter - bandHalf,
+                    endX = bandCenter + bandHalf,
+                ),
+            )
+
+            // Glowing waveform / timeline pulse just above the live control block.
+            val baseY = h * 0.60f
+            val bars = 46
+            val barW = w / bars
+            drawLine(
+                color = SplashViolet.copy(alpha = 0.35f),
+                start = Offset(w * 0.06f, baseY),
+                end = Offset(w * 0.94f, baseY),
+                strokeWidth = 1.4f.dp.toPx(),
+            )
+            for (i in 0 until bars) {
+                val seed = i * 0.55f
+                val amp = abs(sin(seed * 1.7f + waveTime * 0.9f) * cos(seed * 0.6f - waveTime * 0.5f))
+                val barH = h * 0.055f * (0.18f + amp)
+                val color = when (i % 4) {
+                    0 -> SplashCyan
+                    1 -> SplashViolet
+                    2 -> SplashMagenta
+                    else -> SplashAmber
+                }
+                drawRoundRect(
+                    color = color.copy(alpha = 0.55f),
+                    topLeft = Offset(i * barW + barW * 0.28f, baseY - barH),
+                    size = Size(barW * 0.44f, barH),
+                    cornerRadius = CornerRadius(barW * 0.22f, barW * 0.22f),
+                )
+            }
+            // Travelling playhead glow along the waveform.
+            val headX = w * (0.08f + 0.84f * ((waveTime * 0.08f) % 1f))
+            drawCircle(
+                brush = Brush.radialGradient(
+                    colors = listOf(Color.White.copy(alpha = 0.85f), SplashCyan.copy(alpha = 0.35f), Color.Transparent),
+                    center = Offset(headX, baseY),
+                    radius = w * 0.10f,
+                ),
+                center = Offset(headX, baseY),
+                radius = w * 0.10f,
+            )
+            drawLine(
+                color = Color.White.copy(alpha = 0.8f),
+                start = Offset(headX, baseY - h * 0.07f),
+                end = Offset(headX, baseY + h * 0.02f),
+                strokeWidth = 2f.dp.toPx(),
+            )
+
+            // Slow drifting dust so the frame never feels frozen.
+            for (i in 0 until 22) {
+                val seed = i * 1.13f
+                val x = w * ((seed * 0.29f + waveTime * 0.004f) % 1f)
+                val y = h * (0.10f + 0.55f * ((seed * 0.61f) % 1f))
+                val twinkle = 0.18f + 0.32f * abs(sin(waveTime * 0.7f + seed))
+                drawCircle(Color.White.copy(alpha = twinkle), (1f + (i % 3) * 0.6f).dp.toPx(), Offset(x, y))
+            }
+        }
+
         Column(
-            modifier = Modifier.fillMaxSize().safeDrawingPadding().padding(28.dp),
+            modifier = Modifier
+                .fillMaxSize()
+                .safeDrawingPadding()
+                .padding(horizontal = 24.dp, vertical = 20.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Spacer(Modifier.weight(1f))
-            val tile = RoundedCornerShape(48.dp)
-            Box(
-                modifier = Modifier
-                    .size(190.dp)
-                    .clip(tile)
-                    .background(Color.White.copy(alpha = 0.55f))
-                    .border(2.dp, Color.White, tile),
-            ) {
-                Canvas(Modifier.fillMaxSize()) {
-                    // Same 724-unit tile geometry as the brand artwork.
-                    val u = size.width / 724f
-                    fun p(x: Float, y: Float) = Offset((x - 150f) * u, (y - 150f) * u)
-                    val slide = (1f - strokes.value) * 220f * u
-                    drawLine(
-                        brush = Brush.verticalGradient(listOf(Color(0xFFA996FF), Violet)),
-                        start = p(292f, 742f) + Offset(-slide, slide),
-                        end = p(512f, 282f) + Offset(-slide, slide),
-                        strokeWidth = 128f * u,
-                        cap = StrokeCap.Round,
-                        alpha = strokes.value,
-                    )
-                    drawLine(
-                        brush = Brush.verticalGradient(listOf(Color(0xFF7FE3DE), Color(0xFF249DB4))),
-                        start = p(512f, 282f) + Offset(slide, -slide),
-                        end = p(732f, 742f) + Offset(slide, -slide),
-                        strokeWidth = 128f * u,
-                        cap = StrokeCap.Round,
-                        alpha = strokes.value,
-                    )
-                    val tri = Path().apply {
-                        val a = p(448f, 551f)
-                        val b = p(600f, 640f)
-                        val c = p(448f, 729f)
-                        moveTo(a.x, a.y); lineTo(b.x, b.y); lineTo(c.x, c.y); close()
-                    }
-                    scale(scale = play.value, pivot = p(500f, 640f)) {
-                        drawPath(tri, Brush.linearGradient(listOf(Color(0xFFFFB6CF), Color(0xFFB98CFF))))
-                    }
-                }
-            }
-            Spacer(Modifier.height(24.dp))
-            Row {
-                "ARK".forEachIndexed { i, ch ->
-                    val t = (letters.value * 3f - i).coerceIn(0f, 1f)
-                    Text(
-                        text = ch.toString(),
-                        fontFamily = ArkFonts.Display,
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 52.sp,
-                        letterSpacing = 3.sp,
-                        color = Ink,
-                        modifier = Modifier.graphicsLayer { alpha = t; translationY = (1f - t) * 30f },
-                    )
-                }
-            }
-            Text("EDITOR", fontFamily = ArkFonts.Display, fontWeight = FontWeight.SemiBold, fontSize = 16.sp, letterSpacing = 8.sp, color = Violet)
-            Spacer(Modifier.height(36.dp))
-            Box(
-                Modifier.fillMaxWidth(0.72f).height(7.dp).clip(RoundedCornerShape(4.dp)).background(Color.White.copy(alpha = 0.8f)),
-            ) {
-                Box(
-                    Modifier.fillMaxWidth(progress).fillMaxHeight()
-                        .background(Brush.horizontalGradient(listOf(Color(0xFFA996FF), Violet))),
-                )
-            }
-            Spacer(Modifier.height(8.dp))
-            Text("Loading your studio… ${(progress * 100).toInt()}%", fontFamily = ArkFonts.Body, fontSize = 12.sp, color = Ink.copy(alpha = 0.75f))
-            Spacer(Modifier.weight(1f))
-            val card = RoundedCornerShape(24.dp)
+
+            Text(
+                text = "Initializing Live Engine… ${(animatedProgress * 100).toInt()}%",
+                fontFamily = ArkFonts.Body,
+                fontWeight = FontWeight.Medium,
+                fontSize = 13.sp,
+                color = SplashInk.copy(alpha = 0.86f),
+            )
+            Spacer(Modifier.height(12.dp))
+            SplashProgressBar(progress = animatedProgress, reduceMotion = reduceMotion)
+            Spacer(Modifier.height(22.dp))
+
+            // Frosted credit pill — exact brand/legal copy.
+            val pillShape = RoundedCornerShape(26.dp)
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(card)
-                    .background(Color.White.copy(alpha = 0.6f))
-                    .border(1.dp, Color.White, card)
-                    .padding(16.dp),
+                    .graphicsLayer {
+                        alpha = pillAlpha
+                        translationY = pillOffset.dp.toPx()
+                    }
+                    .clip(pillShape)
+                    .background(
+                        Brush.verticalGradient(
+                            colors = listOf(Color.White.copy(alpha = 0.16f), Color.White.copy(alpha = 0.06f)),
+                        ),
+                    )
+                    .border(1.dp, Color.White.copy(alpha = 0.28f), pillShape)
+                    .padding(horizontal = 18.dp, vertical = 16.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(3.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
-                Text("Presented by", fontFamily = ArkFonts.Body, fontSize = 12.sp, color = Ink.copy(alpha = 0.7f))
-                Text("RUAK STUDIO", fontFamily = ArkFonts.Display, fontWeight = FontWeight.Bold, fontSize = 18.sp, letterSpacing = 1.sp, color = Violet)
-                Text("Developed by Aftab Khan", fontFamily = ArkFonts.Body, fontWeight = FontWeight.Medium, fontSize = 13.sp, color = Ink)
-                Text("ARK Editor\u2122 \u00A9 2027 Ruak Studio", fontFamily = ArkFonts.Body, fontSize = 11.sp, color = Ink.copy(alpha = 0.65f))
+                Text(
+                    text = "Presented by",
+                    fontFamily = ArkFonts.Body,
+                    fontSize = 12.sp,
+                    color = SplashInk.copy(alpha = 0.72f),
+                )
+                Text(
+                    text = "RUAK STUDIO",
+                    fontFamily = ArkFonts.Display,
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 18.sp,
+                    letterSpacing = 1.2.sp,
+                    color = SplashAmber,
+                )
+                Text(
+                    text = "Developed by Aftab Khan",
+                    fontFamily = ArkFonts.Body,
+                    fontWeight = FontWeight.Medium,
+                    fontSize = 13.sp,
+                    color = SplashInk,
+                )
+                Text(
+                    text = "ARK Editor\u2122 \u00A9 2027 Ruak Studio",
+                    fontFamily = ArkFonts.Body,
+                    fontSize = 11.sp,
+                    color = SplashInk.copy(alpha = 0.66f),
+                )
             }
+            Spacer(Modifier.height(10.dp))
         }
+    }
+}
+
+/** Glass loading bar with a travelling shimmer; static when motion is reduced. */
+@Composable
+private fun SplashProgressBar(progress: Float, reduceMotion: Boolean) {
+    val shimmer = if (reduceMotion) {
+        0.5f
+    } else {
+        val transition = rememberInfiniteTransition(label = "splash_bar_shimmer")
+        val value by transition.animateFloat(
+            initialValue = 0f,
+            targetValue = 1f,
+            animationSpec = infiniteRepeatable(
+                animation = tween(durationMillis = 1_400, easing = LinearEasing),
+                repeatMode = RepeatMode.Restart,
+            ),
+            label = "splash_bar_shimmer_phase",
+        )
+        value
+    }
+    val density = LocalDensity.current
+    val trackShape = RoundedCornerShape(8.dp)
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(10.dp)
+            .clip(trackShape)
+            .background(Color.White.copy(alpha = 0.10f))
+            .border(1.dp, Color.White.copy(alpha = 0.22f), trackShape),
+    ) {
+        Box(
+            modifier = Modifier
+                .fillMaxWidth(progress.coerceIn(0.02f, 1f))
+                .height(10.dp)
+                .background(
+                    Brush.horizontalGradient(
+                        colors = listOf(SplashCyan, SplashViolet, SplashMagenta, SplashAmber),
+                    ),
+                ),
+        )
+        Box(
+            modifier = Modifier
+                .fillMaxWidth(0.28f)
+                .height(10.dp)
+                .graphicsLayer { translationX = (shimmer * 1.4f - 0.2f) * 340f * density.density }
+                .background(
+                    Brush.horizontalGradient(
+                        colors = listOf(Color.Transparent, Color.White.copy(alpha = 0.55f), Color.Transparent),
+                    ),
+                ),
+        )
     }
 }

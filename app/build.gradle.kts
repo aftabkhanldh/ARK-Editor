@@ -740,6 +740,8 @@ dependencies {
     implementation(platform("org.jetbrains.kotlinx:kotlinx-serialization-bom:1.8.1"))
     // Core
     implementation(libs.androidx.core.ktx)
+    // Android 12+ SplashScreen API: one platform splash that hands off to the Compose splash.
+    implementation(libs.androidx.core.splashscreen)
     implementation(libs.androidx.exifinterface)
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.window)

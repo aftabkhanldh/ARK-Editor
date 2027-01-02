@@ -1460,6 +1460,7 @@
     <string name="editor_text_track">Text Track</string>
     <string name="editor_text_track_cd">Text track</string>
     <string name="editor_export">Export</string>
+    <string name="editor_rename_cd">Rename project %1$s</string>
     <string name="editor_timeline_status_empty">No media yet</string>
     <string name="editor_timeline_status_format">%1$d clips · %2$s</string>
     <string name="editor_timeline_status_cd">Timeline status: %1$s</string>
@@ -3934,9 +3935,6 @@
     <string name="pro_active">Pro is active</string>
     <string name="pro_get_button">Get Pro - ₹49</string>
     <string name="pro_pay_button">Pay ₹49</string>
-    <string name="pro_payment_unavailable">Payment is not available yet</string>
-    <string name="pro_payment_cancelled">Payment cancelled</string>
-    <string name="pro_payment_failed">Payment failed. Please try again.</string>
     <string name="pro_sheet_title">Unlock ARK Editor Pro</string>
     <string name="pro_sheet_price_note">One-time unlock (payment backend pending)</string>
     <string name="pro_benefit_daily_prompt">Daily curated Pro edit prompt</string>

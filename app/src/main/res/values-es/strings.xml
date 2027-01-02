@@ -3659,9 +3659,6 @@
     <string name="pro_active">Pro está activo</string>
     <string name="pro_get_button">Obtener Pro - ₹49</string>
     <string name="pro_pay_button">Pagar ₹49</string>
-    <string name="pro_payment_unavailable">El pago aún no está disponible</string>
-    <string name="pro_payment_cancelled">Pago cancelado</string>
-    <string name="pro_payment_failed">Error en el pago. Inténtalo de nuevo.</string>
     <string name="pro_sheet_title">Desbloquear ARK Editor Pro</string>
     <string name="pro_sheet_price_note">Pago único (pasarela pendiente)</string>
     <string name="pro_benefit_daily_prompt">Prompt Pro diario seleccionado</string>
@@ -3687,4 +3684,5 @@
     <string name="home_exit_body">Tus proyectos están guardados.</string>
     <string name="home_exit_ok">Aceptar</string>
     <string name="home_exit_cancel">Cancelar</string>
+    <string name="editor_rename_cd">Renombrar proyecto %1$s</string>
 </resources>

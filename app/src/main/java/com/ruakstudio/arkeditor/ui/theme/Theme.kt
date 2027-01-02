@@ -5,6 +5,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Shapes
 import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.lightColorScheme
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.staticCompositionLocalOf
@@ -14,6 +16,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import com.ruakstudio.arkeditor.engine.AppearanceMode
+import com.ruakstudio.arkeditor.engine.ArkLiveQuality
 
 // Catppuccin Mocha palette
 object Mocha {
@@ -79,6 +82,43 @@ object ClearCutAccents {
     val Flamingo = Mocha.Flamingo
     val Rosewater = Mocha.Rosewater
 }
+
+private val ClearCutLightColorScheme = lightColorScheme(
+    primary = Color(0xFF5B46E8),
+    onPrimary = Color.White,
+    primaryContainer = Color(0xFFE4E0FF),
+    onPrimaryContainer = Color(0xFF2A1E86),
+    secondary = Color(0xFF12828F),
+    onSecondary = Color.White,
+    secondaryContainer = Color(0xFFD6F2F4),
+    onSecondaryContainer = Color(0xFF06414A),
+    tertiary = Color(0xFFC0407A),
+    onTertiary = Color.White,
+    tertiaryContainer = Color(0xFFFBDCE9),
+    onTertiaryContainer = Color(0xFF6E1B41),
+    error = Color(0xFFC62850),
+    onError = Color.White,
+    errorContainer = Color(0xFFFBDCE4),
+    onErrorContainer = Color(0xFF7A1230),
+    background = Color(0xFFF3F1FC),
+    onBackground = Color(0xFF1D1940),
+    surface = Color(0xFFF6F4FE),
+    onSurface = Color(0xFF1D1940),
+    surfaceVariant = Color(0xFFFFFFFF),
+    onSurfaceVariant = Color(0xFF393459),
+    outline = Color(0xFF6B64A8),
+    outlineVariant = Color(0xFFC9C4E8),
+    inverseSurface = Color(0xFF1D1940),
+    inverseOnSurface = Color(0xFFF3F1FC),
+    inversePrimary = Color(0xFFB7A9FF),
+    surfaceDim = Color(0xFFE6E8F8),
+    surfaceBright = Color(0xFFFFFFFF),
+    surfaceContainerLowest = Color(0xFFFFFFFF),
+    surfaceContainerLow = Color(0xFFF6F4FE),
+    surfaceContainer = Color(0xFFEFEDFB),
+    surfaceContainerHigh = Color(0xFFEAE8FA),
+    surfaceContainerHighest = Color(0xFFE1DEF6),
+)
 
 private val ClearCutDarkColorScheme = darkColorScheme(
     primary = Mocha.Sky,
@@ -196,14 +236,55 @@ object ClearCutThemeDefaults {
      * resolves to its own implemented scheme; there is no unsupported system-following
      * or light-mode branch hidden behind the settings control.
      */
-    fun resolveMode(mode: AppearanceMode): AppearanceMode = mode
+    /**
+     * Resolves a user-facing appearance choice to a concrete scheme. `SYSTEM` follows
+     * the platform dark/light setting, which is the one thing a stored preference
+     * cannot know ahead of time.
+     */
+    fun resolveMode(mode: AppearanceMode, systemDark: Boolean = false): AppearanceMode = when (mode) {
+        AppearanceMode.SYSTEM -> if (systemDark) AppearanceMode.DARK else AppearanceMode.LIGHT
+        else -> mode
+    }
 
     fun colorSchemeFor(resolvedMode: AppearanceMode) = when (resolvedMode) {
         AppearanceMode.HIGH_CONTRAST_DARK -> ClearCutHighContrastColorScheme
         AppearanceMode.DARK -> ClearCutDarkColorScheme
+        // SYSTEM is resolved before it reaches here; LIGHT is the safe default.
+        AppearanceMode.LIGHT, AppearanceMode.SYSTEM -> ClearCutLightColorScheme
     }
 
     fun colorsFor(resolvedMode: AppearanceMode): ClearCutSemanticColors = when (resolvedMode) {
+        AppearanceMode.LIGHT, AppearanceMode.SYSTEM -> ClearCutSemanticColors(
+            mode = AppearanceMode.LIGHT,
+            highContrast = false,
+            background = Color(0xFFF3F1FC),
+            backgroundMid = Color(0xFFE6E8F8),
+            panel = Color(0xFFF6F4FE),
+            panelRaised = Color(0xFFFFFFFF),
+            panelHighest = Color(0xFFEAE8FA),
+            cardStroke = Color(0x335B46E8),
+            cardStrokeStrong = Color(0x665B46E8),
+            text = Color(0xFF1D1940),
+            subtext = Color(0xFF5F5A82),
+            subtextStrong = Color(0xFF393459),
+            disabledText = Color(0xFF8A85A8),
+            accent = Color(0xFF5B46E8),
+            accentSecondary = Color(0xFF12828F),
+            success = Color(0xFF1B7F4B),
+            warning = Color(0xFF9A6200),
+            danger = Color(0xFFC62850),
+            focusRing = Color(0xFF5B46E8),
+            canvas = Color(0xFF0B0B14),
+            selectedSurface = Color(0xFF5B46E8),
+            disabledSurface = Color(0xFFE3E1F2),
+            surfaceBase = Color(0xFFF3F1FC),
+            surfaceLow = Color(0xFFF6F4FE),
+            surface = Color(0xFFFFFFFF),
+            surfaceHigh = Color(0xFFEAE8FA),
+            overlay = Color(0xFF8A85A8),
+            overlayStrong = Color(0xFF5F5A82),
+            onAccent = Color(0xFFFFFFFF),
+        )
         AppearanceMode.HIGH_CONTRAST_DARK -> ClearCutSemanticColors(
             mode = resolvedMode,
             highContrast = true,
@@ -404,12 +485,18 @@ fun ClearCutTheme(
     systemAnimationsEnabled: Boolean = true,
     pauseAmbientMotion: Boolean = false,
     liveEngine: com.ruakstudio.arkeditor.engine.ArkLiveEngine = com.ruakstudio.arkeditor.engine.ArkLiveEngine.OFF,
+    liveQuality: ArkLiveQuality = ArkLiveQuality.BALANCED_30,
+    animatedBorders: Boolean = true,
     content: @Composable () -> Unit
 ) {
-    val resolvedMode = ClearCutThemeDefaults.resolveMode(appearanceMode)
+    val systemDark = isSystemInDarkTheme()
+    val resolvedMode = ClearCutThemeDefaults.resolveMode(appearanceMode, systemDark)
     val highContrast = resolvedMode == AppearanceMode.HIGH_CONTRAST_DARK
     val engineSpec = ArkThemeCatalog.forEngine(liveEngine)
-    val spec = engineSpec ?: ArkThemeCatalog.forPreset(themePreset)
+    val baseSpec = engineSpec ?: ArkThemeCatalog.forPreset(themePreset)
+    // Light mode is a first-class look: every palette (and every Live Engine mode)
+    // gets its pearlescent liquid-glass twin instead of a dark card on a light page.
+    val spec = if (resolvedMode == AppearanceMode.LIGHT) baseSpec.lightVariant() else baseSpec
     val accent = engineSpec?.primary ?: ArkThemeCatalog.parseColorOrNull(accentOverrideHex) ?: spec.primary
     val runtime = ArkRuntimeTheme(
         spec = spec,
@@ -425,6 +512,8 @@ fun ClearCutTheme(
         systemAnimationsEnabled = systemAnimationsEnabled,
         pauseAmbientMotion = pauseAmbientMotion,
         liveEngine = liveEngine,
+        liveQuality = liveQuality,
+        animatedBorders = animatedBorders,
     )
     val semanticColors = ClearCutSemanticColors(
         mode = resolvedMode,

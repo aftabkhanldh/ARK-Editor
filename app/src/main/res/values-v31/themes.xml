@@ -1,12 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <color name="ark_splash_background">#FF05060F</color>
+
+    <!-- Android 12+ : the platform splash uses the same colours as the Compose splash. -->
+    <style name="Theme.ArkEditor.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/ark_splash_background</item>
+        <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_foreground</item>
+        <item name="windowSplashScreenAnimationDuration">220</item>
+        <item name="postSplashScreenTheme">@style/Theme.ArkEditor</item>
+        <item name="android:windowSplashScreenBackground">@color/ark_splash_background</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_foreground</item>
+        <item name="android:windowSplashScreenIconBackgroundColor">@color/ark_splash_background</item>
+    </style>
+
     <style name="Theme.ArkEditor" parent="android:Theme.Material.NoActionBar">
         <item name="android:colorBackground">@color/base</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
-        <item name="android:windowBackground">#FFEDEBFA</item>
-        <item name="android:windowSplashScreenBackground">#FFEDEBFA</item>
-        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_foreground</item>
-        <item name="android:windowSplashScreenIconBackgroundColor">#FFEDEBFA</item>
+        <item name="android:windowBackground">@color/ark_splash_background</item>
+        <item name="android:windowLightStatusBar">false</item>
     </style>
 </resources>

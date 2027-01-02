@@ -110,11 +110,14 @@ fun BoxScope.EditorOverlayHost(
         )
     }
 
+    // Toast sits top-centre, clear of the preview's corner controls (fullscreen,
+    // scopes, guides, compare) that used to be covered by the "Saved" chip.
     AutoSaveIndicator(
         state = state.saveIndicator,
         modifier = Modifier
-            .align(Alignment.TopEnd)
-            .padding(top = autoSaveTopPadding, end = 8.dp)
+            .align(Alignment.TopCenter)
+            .zIndex(6f)
+            .padding(top = autoSaveTopPadding, start = 72.dp, end = 72.dp)
     )
 
     if (state.panels.isOpen(PanelId.KEYFRAME_EDITOR) && state.selectedClipId != null) {

@@ -21,6 +21,7 @@ import com.ruakstudio.arkeditor.engine.ArkAnimationLevel
 import com.ruakstudio.arkeditor.engine.ArkCornerStyle
 import com.ruakstudio.arkeditor.engine.ArkHapticStrength
 import com.ruakstudio.arkeditor.engine.ArkLiveEngine
+import com.ruakstudio.arkeditor.engine.ArkLiveQuality
 import com.ruakstudio.arkeditor.engine.ArkThemePreset
 
 enum class ArkIconStyle {
@@ -84,7 +85,22 @@ data class ArkRuntimeTheme(
     val systemAnimationsEnabled: Boolean,
     val pauseAmbientMotion: Boolean,
     val liveEngine: ArkLiveEngine = ArkLiveEngine.OFF,
+    /** Frame budget for the Live Canvas Engine; 2 GB RAM devices default to LOW_20. */
+    val liveQuality: ArkLiveQuality = ArkLiveQuality.BALANCED_30,
+    /** Animated refractive glass borders + press-burst feedback on chrome surfaces. */
+    val animatedBorders: Boolean = true,
 ) {
+    /** Milliseconds between Live Canvas Engine frames, honouring the quality cap. */
+    val liveFrameIntervalMs: Long
+        get() = when (liveQuality) {
+            ArkLiveQuality.LOW_20 -> 50L
+            ArkLiveQuality.BALANCED_30 -> 33L
+        }
+
+    /** True when the canvas may animate at all (off-screen, battery saver, reduced motion). */
+    val liveCanvasAnimating: Boolean
+        get() = ambientMotionEnabled && liveEngine != ArkLiveEngine.OFF
+
     val cardCorner: Dp
         get() = when (cornerStyle) {
             ArkCornerStyle.SHARP -> (spec.baseCornerDp * 0.45f).coerceAtLeast(6.dp)
@@ -169,120 +185,123 @@ object ArkThemeCatalog {
         isLight = true,
     )
 
-    val EditBay = ArkThemeSpec(
+    /** Liquid Prism Flow — iridescent glass light ribbons, refractive bokeh, floating dust. */
+    val PrismFlow = ArkThemeSpec(
         preset = ArkThemePreset.AURORA_GLASS,
-        displayName = "Edit Bay",
-        tagline = "Live multitrack timeline",
-        background = Color(0xFF15161A),
-        backgroundDeep = Color(0xFF0C0D10),
-        auroraA = Color(0xFFFF8A3D),
-        auroraB = Color(0xFF2EC4B6),
-        auroraC = Color(0xFFFFC857),
-        auroraD = Color(0xFF4D7CFE),
-        glassBase = Color(0xFF1F2128),
-        glassBorderTop = Color(0x55FFFFFF),
-        glassBorderBottom = Color(0x22FFFFFF),
-        panel = Color(0xFF17181D),
-        panelRaised = Color(0xFF22242B),
-        panelHighest = Color(0xFF2E313A),
-        cardStroke = Color(0x33FFFFFF),
-        cardStrokeStrong = Color(0x66FF8A3D),
-        text = Color(0xFFF6F4F0),
-        subtext = Color(0xFFA7A9B4),
-        subtextStrong = Color(0xFFD8DAE2),
-        primary = Color(0xFFFF8A3D),
-        secondary = Color(0xFF2EC4B6),
-        tertiary = Color(0xFFFFC857),
-        success = Color(0xFF6EE7A8),
-        warning = Color(0xFFFFC857),
-        danger = Color(0xFFFF5A5F),
-        onPrimary = Color(0xFF170A02),
-        baseCornerDp = 8.dp,
-        sheetCornerDp = 12.dp,
+        displayName = "Liquid Prism Flow",
+        tagline = "Iridescent glass ribbons and refractive bokeh",
+        background = Color(0xFF0B0A24),
+        backgroundDeep = Color(0xFF05041A),
+        auroraA = Color(0xFF8B6BFF),
+        auroraB = Color(0xFF3FE0FF),
+        auroraC = Color(0xFFFF5FD2),
+        auroraD = Color(0xFF7CFFCB),
+        glassBase = Color(0xFF17143A),
+        glassBorderTop = Color(0x99FFFFFF),
+        glassBorderBottom = Color(0x338B6BFF),
+        panel = Color(0xFF100E2C),
+        panelRaised = Color(0xFF191640),
+        panelHighest = Color(0xFF241F58),
+        cardStroke = Color(0x338B6BFF),
+        cardStrokeStrong = Color(0x993FE0FF),
+        text = Color(0xFFF7F4FF),
+        subtext = Color(0xFFA79FD8),
+        subtextStrong = Color(0xFFD9D2FA),
+        primary = Color(0xFF8B6BFF),
+        secondary = Color(0xFF3FE0FF),
+        tertiary = Color(0xFFFF5FD2),
+        success = Color(0xFF7CFFCB),
+        warning = Color(0xFFFFD166),
+        danger = Color(0xFFFF5F8F),
+        onPrimary = Color(0xFF0B0620),
+        baseCornerDp = 22.dp,
+        sheetCornerDp = 30.dp,
         iconStyle = ArkIconStyle.FROSTED,
-        motionDurationMs = 200,
-        springDamping = 0.75f,
+        motionDurationMs = 220,
+        springDamping = 0.78f,
         springStiffness = Spring.StiffnessMediumLow,
         filmStripAccent = false,
-        outlineGlowAlpha = 0.35f,
+        outlineGlowAlpha = 0.5f,
         isLight = false,
     )
 
-    val Lens = ArkThemeSpec(
+    /** Cyber Grid Scan — perspective neon grid, sweeping scan beam, pulsing data nodes. */
+    val CyberGrid = ArkThemeSpec(
         preset = ArkThemePreset.AURORA_GLASS,
-        displayName = "Cine Lens",
-        tagline = "Live camera viewfinder",
-        background = Color(0xFF07090A),
-        backgroundDeep = Color(0xFF010202),
-        auroraA = Color(0xFFC6FF3D),
-        auroraB = Color(0xFFFF3B3B),
-        auroraC = Color(0xFF3DFFD2),
-        auroraD = Color(0xFF8AA0A8),
-        glassBase = Color(0xFF11181A),
-        glassBorderTop = Color(0x66C6FF3D),
-        glassBorderBottom = Color(0x22C6FF3D),
-        panel = Color(0xFF0A0F10),
-        panelRaised = Color(0xFF121A1C),
-        panelHighest = Color(0xFF1C282B),
-        cardStroke = Color(0x33C6FF3D),
-        cardStrokeStrong = Color(0x88C6FF3D),
-        text = Color(0xFFF2FBF4),
-        subtext = Color(0xFF93A8A0),
-        subtextStrong = Color(0xFFCFE0D8),
-        primary = Color(0xFFC6FF3D),
-        secondary = Color(0xFFFF4D4D),
-        tertiary = Color(0xFF3DFFD2),
-        success = Color(0xFF6EE7A8),
-        warning = Color(0xFFFFD84D),
-        danger = Color(0xFFFF3B3B),
-        onPrimary = Color(0xFF0B1200),
-        baseCornerDp = 28.dp,
-        sheetCornerDp = 32.dp,
-        iconStyle = ArkIconStyle.FROSTED,
-        motionDurationMs = 200,
-        springDamping = 0.75f,
-        springStiffness = Spring.StiffnessMediumLow,
-        filmStripAccent = false,
-        outlineGlowAlpha = 0.35f,
+        displayName = "Cyber Grid Scan",
+        tagline = "Perspective neon grid with a sweeping scan beam",
+        background = Color(0xFF04100F),
+        backgroundDeep = Color(0xFF010807),
+        auroraA = Color(0xFF00E5FF),
+        auroraB = Color(0xFFB6FF3D),
+        auroraC = Color(0xFF00FFA6),
+        auroraD = Color(0xFF2D6BFF),
+        glassBase = Color(0xFF0A1A1C),
+        glassBorderTop = Color(0x7700E5FF),
+        glassBorderBottom = Color(0x2200FFA6),
+        panel = Color(0xFF061416),
+        panelRaised = Color(0xFF0C2226),
+        panelHighest = Color(0xFF123034),
+        cardStroke = Color(0x3300E5FF),
+        cardStrokeStrong = Color(0x9900E5FF),
+        text = Color(0xFFF2FFFD),
+        subtext = Color(0xFF8FB6B2),
+        subtextStrong = Color(0xFFCDEDE8),
+        primary = Color(0xFF00E5FF),
+        secondary = Color(0xFFB6FF3D),
+        tertiary = Color(0xFF00FFA6),
+        success = Color(0xFF00FFA6),
+        warning = Color(0xFFFFD166),
+        danger = Color(0xFFFF4D6D),
+        onPrimary = Color(0xFF02100F),
+        baseCornerDp = 10.dp,
+        sheetCornerDp = 16.dp,
+        iconStyle = ArkIconStyle.NEON,
+        motionDurationMs = 150,
+        springDamping = 0.7f,
+        springStiffness = Spring.StiffnessMedium,
+        filmStripAccent = true,
+        outlineGlowAlpha = 0.6f,
         isLight = false,
     )
 
-    val Scope = ArkThemeSpec(
+    /** Cinema Aurora Wave — sweeping cinema spectrum waves with audio-pulse shimmer. */
+    val CinemaAurora = ArkThemeSpec(
         preset = ArkThemePreset.AURORA_GLASS,
-        displayName = "Color Scope",
-        tagline = "Live colorist monitors",
-        background = Color(0xFF0B0820),
-        backgroundDeep = Color(0xFF05030F),
-        auroraA = Color(0xFF33F5A5),
+        displayName = "Cinema Aurora Wave",
+        tagline = "Sweeping cinema spectrum with audio-pulse shimmer",
+        background = Color(0xFF050A1C),
+        backgroundDeep = Color(0xFF02040F),
+        auroraA = Color(0xFF35F5A5),
         auroraB = Color(0xFFFF4FD8),
         auroraC = Color(0xFF4FC3FF),
         auroraD = Color(0xFF9B6BFF),
-        glassBase = Color(0xFF161038),
-        glassBorderTop = Color(0x66FF4FD8),
-        glassBorderBottom = Color(0x3333F5A5),
-        panel = Color(0xFF100C28),
-        panelRaised = Color(0xFF191338),
-        panelHighest = Color(0xFF241C4C),
-        cardStroke = Color(0x44FF4FD8),
-        cardStrokeStrong = Color(0x8833F5A5),
-        text = Color(0xFFF7F2FF),
-        subtext = Color(0xFFA79CCF),
-        subtextStrong = Color(0xFFDDD4FA),
-        primary = Color(0xFF33F5A5),
-        secondary = Color(0xFFFF4FD8),
-        tertiary = Color(0xFF4FC3FF),
-        success = Color(0xFF33F5A5),
-        warning = Color(0xFFFFD84D),
+        glassBase = Color(0xFF0D1630),
+        glassBorderTop = Color(0x7735F5A5),
+        glassBorderBottom = Color(0x334FC3FF),
+        panel = Color(0xFF08101F),
+        panelRaised = Color(0xFF0E1A31),
+        panelHighest = Color(0xFF152442),
+        cardStroke = Color(0x3335F5A5),
+        cardStrokeStrong = Color(0x994FC3FF),
+        text = Color(0xFFF4F8FF),
+        subtext = Color(0xFF93A6CC),
+        subtextStrong = Color(0xFFC9D8F5),
+        primary = Color(0xFF35F5A5),
+        secondary = Color(0xFF4FC3FF),
+        tertiary = Color(0xFFFF4FD8),
+        success = Color(0xFF35F5A5),
+        warning = Color(0xFFFFD166),
         danger = Color(0xFFFF4F7A),
-        onPrimary = Color(0xFF03120B),
-        baseCornerDp = 3.dp,
-        sheetCornerDp = 6.dp,
+        onPrimary = Color(0xFF02120B),
+        baseCornerDp = 20.dp,
+        sheetCornerDp = 28.dp,
         iconStyle = ArkIconStyle.FROSTED,
         motionDurationMs = 200,
-        springDamping = 0.75f,
+        springDamping = 0.76f,
         springStiffness = Spring.StiffnessMediumLow,
         filmStripAccent = false,
-        outlineGlowAlpha = 0.35f,
+        outlineGlowAlpha = 0.45f,
         isLight = false,
     )
 
@@ -409,11 +428,16 @@ object ArkThemeCatalog {
         ArkThemePreset.NEON_REEL -> NeonReel
     }
 
+    /**
+     * Full-environment sync: picking a Live Canvas Engine mode swaps the whole
+     * palette (backdrop, glass tints, borders, accent, motion feel), not just a
+     * wallpaper layer. `OFF` keeps the user's chosen Theme Lab preset.
+     */
     fun forEngine(engine: ArkLiveEngine): ArkThemeSpec? = when (engine) {
         ArkLiveEngine.OFF -> null
-        ArkLiveEngine.EDIT_BAY -> EditBay
-        ArkLiveEngine.LENS -> Lens
-        ArkLiveEngine.SCOPE -> Scope
+        ArkLiveEngine.LIQUID_PRISM -> PrismFlow
+        ArkLiveEngine.CYBER_GRID -> CyberGrid
+        ArkLiveEngine.CINEMA_AURORA -> CinemaAurora
     }
 
     val accentSwatches: List<Pair<String, Color>> = listOf(
@@ -434,6 +458,47 @@ object ArkThemeCatalog {
     }
 }
 
+/**
+ * Pearlescent light-mode twin of any spec. Accent hues are preserved (so a
+ *     * Live Engine mode still reads as itself in Light mode) while every
+ *     * structural token flips to airy frosted glass with dark ink typography.
+ */
+fun ArkThemeSpec.lightVariant(): ArkThemeSpec {
+    if (isLight) return this
+    return copy(
+        background = Color(0xFFF3F1FC),
+        backgroundDeep = Color(0xFFE6E8F8),
+        glassBase = Color(0xFFFFFFFF),
+        glassBorderTop = Color(0xFFFFFFFF),
+        glassBorderBottom = Color(0x66FFFFFF),
+        panel = Color(0xFFF6F4FE),
+        panelRaised = Color(0xFFFFFFFF),
+        panelHighest = Color(0xFFEAE8FA),
+        cardStroke = Color(0x335B46E8),
+        cardStrokeStrong = Color(0x665B46E8),
+        text = Color(0xFF1D1940),
+        subtext = Color(0xFF5F5A82),
+        subtextStrong = Color(0xFF393459),
+        primary = primary.readableOnLight(),
+        secondary = secondary.readableOnLight(),
+        tertiary = tertiary.readableOnLight(),
+        success = Color(0xFF1B7F4B),
+        warning = Color(0xFF9A6200),
+        danger = Color(0xFFC62850),
+        onPrimary = Color(0xFFFFFFFF),
+        outlineGlowAlpha = 0.35f,
+        isLight = true,
+    )
+}
+
+/** Darkens a neon accent just enough to stay legible on pearlescent glass. */
+fun Color.readableOnLight(): Color {
+    val luma = 0.2126f * red + 0.7152f * green + 0.0722f * blue
+    if (luma <= 0.45f) return this
+    val scale = 0.45f / luma
+    return Color(red * scale, green * scale, blue * scale, alpha)
+}
+
 val LocalArkTheme = staticCompositionLocalOf {
     ArkRuntimeTheme(
         spec = ArkThemeCatalog.AuroraGlass,
@@ -448,6 +513,8 @@ val LocalArkTheme = staticCompositionLocalOf {
         allowGlassEffects = true,
         systemAnimationsEnabled = true,
         pauseAmbientMotion = false,
+        liveQuality = ArkLiveQuality.BALANCED_30,
+        animatedBorders = true,
     )
 }
 

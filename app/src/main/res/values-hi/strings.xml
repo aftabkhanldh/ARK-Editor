@@ -42,9 +42,6 @@
     <string name="pro_active">Pro चालू है</string>
     <string name="pro_get_button">Pro लें - ₹49</string>
     <string name="pro_pay_button">₹49 भुगतान करें</string>
-    <string name="pro_payment_unavailable">भुगतान अभी उपलब्ध नहीं है</string>
-    <string name="pro_payment_cancelled">भुगतान रद्द कर दिया गया</string>
-    <string name="pro_payment_failed">भुगतान विफल रहा। कृपया फिर कोशिश करें।</string>
     <string name="pro_sheet_title">ARK Editor Pro अनलॉक करें</string>
     <string name="pro_sheet_price_note">एक बार का अनलॉक (पेमेंट बैकएंड अभी जुड़ना बाकी है)</string>
     <string name="pro_benefit_daily_prompt">हर दिन खास Pro एडिट प्रॉम्प्ट</string>
@@ -70,4 +67,5 @@
     <string name="home_exit_body">आपके प्रोजेक्ट सेव हैं।</string>
     <string name="home_exit_ok">ठीक है</string>
     <string name="home_exit_cancel">रद्द करें</string>
+    <string name="editor_rename_cd">प्रोजेक्ट का नाम बदलें %1$s</string>
 </resources>

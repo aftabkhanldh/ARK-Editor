@@ -1,0 +1,274 @@
+================================================================================
+ARK EDITOR — NEXT-GEN LIQUID GLASS FULL UPGRADE · DROP-IN PACKAGE
+Repository : github.com/aftabkhanldh/ARK-Editor  (branch: arena/62efa0de-ark-editor)
+Package    : com.ruakstudio.arkeditor   ·   Kotlin + Jetpack Compose, minSdk 26
+Target     : compileSdk/targetSdk 37, AGP 9 (android.newDsl=true, android.builtInKotlin=true)
+================================================================================
+
+WHAT THIS ZIP IS
+----------------
+A complete, already-written drop-in overlay for the ARK Editor repo. Every file
+inside is 100% finished code — no truncation, no "// ... existing code", no TODO
+stubs. Your job is NOT to rewrite the upgrade. Your job is:
+
+  1. apply the overlay,
+  2. verify the glue (Gradle / manifest / resources / assets),
+  3. fix any remaining compile / Kotlin / Compose / lint / resource / Media3 /
+     shader error ON THE SPOT,
+  4. run a clean Gradle verification build,
+  5. hand back exactly ONE clean, signed, installable APK.
+
+Do not redesign, do not "improve" the delivered screens, do not re-add features
+that were deliberately deleted (see FORBIDDEN below).
+
+--------------------------------------------------------------------------------
+STEP 0 — GROUND RULES
+--------------------------------------------------------------------------------
+* Work inside the repo root. Never touch `.git/`, never rewrite history, never
+  force-push. Commit on the current branch only if you are asked to.
+* Preserve every core engine: Media3 Transformer 1.11.1, FFmpegKit (LGPL,
+  vendored AAR), Whisper ONNX, MediaPipe, offline project storage, autosave,
+  import/export pipelines. Nothing in this package removes or stubs them.
+* Hardware baseline that must keep working: 32-bit armeabi-v7a, 2 GB RAM,
+  Android 9–15, plus modern 64-bit devices. No new heavy dependency, no
+  per-frame bitmap allocation in the Live Canvas Engine, no `RenderEffect` below
+  API 31 (the code already guards it).
+* Every file you touch must stay a complete drop-in file.
+
+--------------------------------------------------------------------------------
+STEP 1 — APPLY THE OVERLAY
+--------------------------------------------------------------------------------
+Extract this ZIP **into the repository root** so that paths line up:
+
+    unzip -o ARK-Editor-NextGen-Upgrade.zip -d <repo-root>
+
+The ZIP root contains:
+    ANTIGRAVITY_PROMPT.txt          <- this file
+    app/build.gradle.kts            <- + core-splashscreen dependency
+    gradle/libs.versions.toml       <- + androidx-core-splashscreen = 1.1.0
+    app/src/main/AndroidManifest.xml<- theme -> @style/Theme.ArkEditor.Starting
+    app/src/main/assets/prompts.json<- 200 offline direct-action prompts (v3)
+    app/src/main/res/...            <- themes, mipmaps, drawable-nodpi webp, strings
+    app/src/main/java/...           <- all Kotlin changes (see STEP 2)
+    brand/...                       <- processed branding assets (icon/logo/splash)
+    scripts/nextgen_*.py            <- reference patchers + static checkers (optional)
+
+Files overwrite existing ones; new files are added. There are no deletions in
+this package, so a plain overlay is safe.
+
+--------------------------------------------------------------------------------
+STEP 2 — VERIFY PLACEMENTS (all must exist after extraction)
+--------------------------------------------------------------------------------
+New Kotlin files
+    app/src/main/java/com/ruakstudio/arkeditor/ui/glass/LiquidGlassNextGen.kt
+    app/src/main/java/com/ruakstudio/arkeditor/ui/glass/LiveCanvasEngine.kt
+    app/src/main/java/com/ruakstudio/arkeditor/ui/brand/ArkBrand.kt
+    app/src/main/java/com/ruakstudio/arkeditor/ui/editor/EffectsGridPanel.kt
+    app/src/main/java/com/ruakstudio/arkeditor/ui/editor/PreviewEffectLayer.kt
+    app/src/main/java/com/ruakstudio/arkeditor/ui/templates/TemplatePresets.kt
+    app/src/main/java/com/ruakstudio/arkeditor/ui/pro/ProComingSoonSheet.kt
+
+Rewritten Kotlin files (full-file replacements)
+    ui/glass/LiveEngine.kt            ui/splash/ArkSplashScreen.kt
+    ui/home/ArkHomeScreen.kt          ui/themelab/ThemeLabScreen.kt
+    ui/developer/DeveloperScreen.kt   ui/prompthub/PromptHubScreen.kt
+    ui/templates/TemplatesScreen.kt   ui/theme/ArkTheme.kt · ui/theme/Theme.kt
+    engine/SettingsRepository.kt      MainActivity.kt
+
+Patched Kotlin files (targeted edits, keep the rest of the file intact)
+    ui/about/AboutScreen.kt           ui/pro/ProScreen.kt
+    ui/settings/ArkSettingsHub.kt     ui/settings/SettingsScreen.kt
+    ui/editor/ToolPanel.kt            ui/editor/PreviewPanel.kt
+    ui/editor/EditorScreen.kt         ui/editor/Timeline.kt
+    ui/editor/AutoSaveIndicator.kt    ui/editor/EditorOverlayHost.kt
+
+Resources / assets / build
+    app/src/main/res/values/themes.xml            (rewritten)
+    app/src/main/res/values-v31/themes.xml        (rewritten)
+    app/src/main/res/drawable-nodpi/ark_logo_nextgen.webp
+    app/src/main/res/drawable-nodpi/ark_splash_nextgen.webp
+    app/src/main/res/mipmap-*/ic_launcher*.png    (regenerated, all densities)
+    app/src/main/res/values/strings.xml           (+ editor_rename_cd, - pro_payment_*)
+    app/src/main/res/values-{es,hi,zh-rCN}/strings.xml (- pro_payment_*)
+    app/src/main/assets/prompts.json              (200 prompts, v3 schema)
+    app/build.gradle.kts · gradle/libs.versions.toml · app/src/main/AndroidManifest.xml
+    brand/icon · brand/logo · brand/splash · brand/android
+
+Sanity check you can run before building (no JDK needed):
+
+    python3 scripts/nextgen_static_check.py          # balance / R refs / imports
+    python3 scripts/nextgen_call_sites_check.py      # named args vs declarations
+    python3 scripts/nextgen_missing_imports_check.py # missing imports heuristic
+
+All three pass on the delivered tree; the only lines they print are known
+false positives (android.R.drawable.*, generated BuildConfig/R, wildcard imports,
+extension properties, and one pre-existing file `engine/TimelineExchangeEngine.kt`
+that this package does not touch).
+
+--------------------------------------------------------------------------------
+STEP 3 — VERIFY THE GLUE
+--------------------------------------------------------------------------------
+Gradle
+  * gradle/libs.versions.toml must contain:
+        coreSplashscreen = "1.1.0"
+        androidx-core-splashscreen = { group = "androidx.core", name = "core-splashscreen", version.ref = "coreSplashscreen" }
+  * app/build.gradle.kts must contain `implementation(libs.androidx.core.splashscreen)`.
+  * Do NOT bump any other version. Compose BOM 2026.08.00, media3 1.11.1,
+    hilt 2.60.1, room 3.0.1, navigation 2.9.8, activity 1.13.0, window 1.5.1,
+    coreKtx 1.19.0, onnxruntime 1.28.0, mediapipe 1.0.0, lottie 6.7.1,
+    deepfilternet 0.0.8 stay exactly as they are.
+  * FFmpegKit stays the vendored AAR
+    `third_party/ffmpeg-kit-next/ffmpeg-kit-next-8.1.0.aar` with the pinned
+    SHA256 `7971240aff84ce59a4ab28400bb4af59d24c20ce68c25525d41d910246ccff62`.
+    Never replace it with a Maven coordinate.
+
+Manifest / themes
+  * AndroidManifest.xml: `android:theme="@style/Theme.ArkEditor.Starting"` on
+    the launcher activity. All 10 intent-filters, ExportService, FileProvider and
+    the WorkManager initializer removal stay untouched.
+  * values/themes.xml defines `ark_splash_background`, `Theme.ArkEditor.Starting`
+    (parent `Theme.SplashScreen`, `postSplashScreenTheme` = `@style/Theme.ArkEditor`)
+    and `Theme.ArkEditor`. values-v31/themes.xml adds the
+    `android:windowSplashScreen*` attributes.
+  * `MainActivity.onCreate` calls `installSplashScreen()` BEFORE `super.onCreate`
+    and keeps the splash visible for >= 3200 ms (400 ms when animations are off).
+
+Assets
+  * app/src/main/assets/prompts.json: `{"version":3,"categories":[{category,prompts:[...]}]}`
+    with exactly 200 prompts — 50 Cartoons, 50 Gemini Video Gen, 100 Social Media
+    across 8 occasion sub-categories. `PromptHubRepository` reads `subcategory`
+    and `tools` with safe defaults, so older files still parse.
+
+--------------------------------------------------------------------------------
+STEP 4 — BUILD ENVIRONMENT
+--------------------------------------------------------------------------------
+* JDK 17, Android SDK with compileSdk 37 platform + build-tools, Gradle wrapper
+  from the repo (`./gradlew`). AGP 9 uses built-in Kotlin — do not add the
+  legacy `kotlin-android` plugin or `kotlinOptions`.
+* Lint runs with `abortOnError = true` and `lint-baseline.xml`. New *errors*
+  fail the build; new warnings do not. Fix errors properly, never by deleting
+  the check.
+
+--------------------------------------------------------------------------------
+STEP 5 — COMPILE-FIX LOOP (fix on the spot, do not stub)
+--------------------------------------------------------------------------------
+Run, read the FIRST error, fix it, repeat:
+
+    ./gradlew :app:compileReleaseKotlin --stacktrace
+
+Expect these classes of issue and fix them directly in the delivered files:
+
+  a) Missing / unused imports in the rewritten screens. Prefer removing the
+     unused import over suppressing the warning.
+  b) Compose API drift against BOM 2026.08.00 (e.g. `FilterChip` colours,
+     `DialogProperties`, `LazyVerticalGrid` span, `graphicsLayer`,
+     `drawWithCache`). Use the API that exists in this BOM; do not downgrade.
+  c) Material3 `FilterChip` vs the project's own wrapper: the effects panel
+     imports `androidx.compose.material3.FilterChip` explicitly — keep that
+     explicit import so it does not resolve to a same-package wrapper.
+  d) Resource errors: every `R.string.*` / `R.drawable.*` referenced must exist.
+     `editor_rename_cd` was added to values/strings.xml; `pro_payment_*` were
+     removed from all four locales and must not be referenced anywhere.
+  e) R8 / resource shrinking on release: if a class is stripped that the app
+     needs (Media3, FFmpegKit JNI, ONNX Runtime, MediaPipe, Coil, Hilt),
+     add a narrow `proguard-rules.pro` keep rule — never disable minification.
+  f) AGSL / `RenderEffect` / `RuntimeShader` paths are already guarded by
+     `Build.VERSION.SDK_INT >= 31/33`; keep the guards, never move them.
+
+After the Kotlin compile is green:
+
+    ./gradlew :app:lintRelease
+    ./gradlew :app:testReleaseUnitTest        # or :app:testDebugUnitTest if the
+                                              # release unit-test task is not wired
+
+Fix every error. If a *pre-existing* test fails for a reason unrelated to this
+package (for example `ArkEditorFeaturesTest.unavailablePaymentGatewayNeverUnlocksPro`,
+which asserts on `engine/PaymentGateway.kt`), leave that test and that file
+alone — see KNOWN INTENTIONAL LEFTOVERS.
+
+--------------------------------------------------------------------------------
+STEP 6 — CLEAN VERIFICATION BUILD
+--------------------------------------------------------------------------------
+Release is minified + shrunk + signed from `keystore.properties` (keys:
+storeFile, storePassword, keyAlias, keyPassword) or from the environment
+(CLEARCUT_STORE_FILE, CLEARCUT_STORE_PASSWORD / CLEARCUT_KS_PASS,
+CLEARCUT_KEY_ALIAS, CLEARCUT_KEY_PASSWORD / CLEARCUT_KEY_PASS).
+
+If no signing material exists in the environment, generate a throwaway keystore
+and export those four variables so the release build still signs:
+
+    keytool -genkeypair -v -keystore /tmp/ark-verify.jks -alias arkverify \
+      -keyalg RSA -keysize 2048 -validity 10000 \
+      -storepass arkverify123 -keypass arkverify123 \
+      -dname "CN=ARK Verify, OU=CI, O=Ruak Studio, L=Patna, C=IN"
+    export CLEARCUT_STORE_FILE=/tmp/ark-verify.jks
+    export CLEARCUT_STORE_PASSWORD=arkverify123
+    export CLEARCUT_KEY_ALIAS=arkverify
+    export CLEARCUT_KEY_PASSWORD=arkverify123
+
+Then:
+
+    ./gradlew clean :app:assembleRelease --stacktrace
+
+ABI splits are enabled (`armeabi-v7a`, `arm64-v8a`, `x86`, `x86_64`) with
+`isUniversalApk = true`, so this task produces per-ABI APKs plus one universal
+APK under `app/build/outputs/apk/release/`.
+
+--------------------------------------------------------------------------------
+STEP 7 — THE ONE APK YOU HAND BACK
+--------------------------------------------------------------------------------
+* Deliver exactly ONE APK: the **universal, signed, minified release** APK
+  (`app-release-universal.apk` or the equivalent `*-universal-*.apk`).
+* Delete from the deliverable folder every per-ABI split, every `*-debug*.apk`,
+  every `*-unsigned*.apk`, and every `*.apk.idsig` side file. Do not ship a
+  debug or unsigned build "as a fallback".
+* Verify before you report:
+
+    apksigner verify --print-certs <apk>
+    aapt dump badging <apk> | head -5        # package com.ruakstudio.arkeditor,
+                                             # minSdk 26, targetSdk 37
+    unzip -l <apk> | grep -E "lib/.*/(libffmpegkit|libonnxruntime|libmediapipe)" | head
+
+  The native check must show the vendored FFmpegKit + ONNX + MediaPipe libraries
+  for armeabi-v7a (the 2 GB baseline device). If they are missing, the build is
+  wrong — fix it, do not ship.
+
+--------------------------------------------------------------------------------
+STEP 8 — FORBIDDEN (do not reintroduce any of these)
+--------------------------------------------------------------------------------
+* No Hand / Dock mode, no "Layout and dock" settings entry, no `handedness` UI.
+* No "Payment not available" / "Payment cancelled" / "Payment failed" strings,
+  toasts, errors or dead-end billing sheets. Every Pro badge / Upgrade / locked
+  item opens `ProComingSoonSheet` ("ARK Pro — Coming Soon").
+* No old "open Claude and get an edit plan" prompts. The prompt hub is 200
+  offline direct-action prompts only.
+* No black editor preview: `PreviewEffectLayer` is translucent by design and
+  `SplitPreviewOverlay` refuses to paint an all-black thumbnail.
+* No Live Canvas Engine inside the editor preview/timeline — only
+  `EditorAmbientEdges` on the outer editor chrome.
+* No truncation markers, no `// ... existing code`, no TODO/FIXME stubs, no
+  commented-out screens, no disabled engines, no deleted tests to make a build
+  pass.
+
+--------------------------------------------------------------------------------
+STEP 9 — KNOWN INTENTIONAL LEFTOVERS (leave them alone)
+--------------------------------------------------------------------------------
+* `engine/PaymentGateway.kt` still declares `PaymentGateway`, `PurchaseResult`
+  and `UnavailablePaymentGateway`. No UI path calls them any more; the file and
+  `ArkEditorFeaturesTest.unavailablePaymentGatewayNeverUnlocksPro` are kept so
+  the existing unit test keeps compiling and passing. Do not delete either.
+* `EditorMode.PRO` / `EditorMode.EASY` (Pro vs Easy editor modes) are a
+  different feature from the deleted Hand/Dock mode. They stay.
+* `ui/glass/LiquidGlass.kt` (the original glass layer) stays as the low-level
+  primitive set; `LiquidGlassNextGen.kt` builds the new surfaces on top of it.
+
+--------------------------------------------------------------------------------
+STEP 10 — WHAT TO REPORT BACK
+--------------------------------------------------------------------------------
+Reply in natural, clean Hinglish (no forced slang) with:
+  1. what you applied and what you had to fix to make it compile/lint/test green,
+  2. the exact path + size + sha256 of the ONE verified APK,
+  3. the key ZIP files that carried each upgrade area,
+  4. the exact 2–3 steps you ran (extract → verify → build),
+  5. anything you deliberately did NOT change and why.
+================================================================================
